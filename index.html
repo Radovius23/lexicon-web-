@@ -21646,16 +21646,17 @@ document.addEventListener("click", ev => { const t = ev.target; if (!t.closest |
   if (t.closest("#jr-side") && t.closest(".jr-ti,[data-jlib],[data-jgw],[data-jzones],[data-jdash],[data-jsg],[data-jleg],[data-jcrm],[data-jlhub],[data-jho],[data-jplan],[data-jtasks],[data-jstudy],[data-jgraph],[data-jproj]")) setTimeout(() => { try { jSheet(false); window.scrollTo({top: 0}); } catch (e) {} }, 0); }, true);
 
 /* ===== Orbit task filters: chips in the list header, a two-ring dial (double-tap the centre) on the wheel ===== */
-var ORBF = (() => { const d = {when: "all", st: "open", type: "all", pri: 0, pr: "all"}; try { return Object.assign(d, JSON.parse(localStorage.getItem("lx:orbf") || "{}")); } catch (e) { return d; } })();
+var ORBF = (() => { const d = {when: "all", st: "open", type: "all", pri: 0, pr: "all", leg: "all"}; try { return Object.assign(d, JSON.parse(localStorage.getItem("lx:orbf") || "{}")); } catch (e) { return d; } })();
 ORBF.total = 0;
-function orbFSave() { try { const {when, st, type, pri, pr} = ORBF; localStorage.setItem("lx:orbf", JSON.stringify({when, st, type, pri, pr})); } catch (e) {} }
-function orbFActive() { return (ORBF.when !== "all") + (ORBF.st !== "open") + (ORBF.type !== "all") + (ORBF.pri > 0) + (ORBF.pr !== "all"); }
+function orbFSave() { try { const {when, st, type, pri, pr, leg} = ORBF; localStorage.setItem("lx:orbf", JSON.stringify({when, st, type, pri, pr, leg})); } catch (e) {} }
+function orbFActive() { return (ORBF.when !== "all") + (ORBF.st !== "open") + (ORBF.type !== "all") + (ORBF.pri > 0) + (ORBF.pr !== "all") + ((ORBF.leg || "all") !== "all"); }
 function orbFOk(x) { const t = x.task; if (!t) return true; const F = ORBF;
   if (F.when !== "all") { if (F.when === "week" ? !["today", "tom", "week"].includes(x.b) : F.when === "later" ? x.b !== "later" : x.b !== F.when) return false; }
   if (F.st !== "open" && (t.st || "todo") !== F.st) return false;
   if (F.type !== "all") { const ty = t.rp ? "sys" : jOpk(t) ? "op" : "reg"; if (ty !== F.type) return false; }
   if (F.pri && (t.pri || 0) < F.pri) return false;
   if (F.pr !== "all") { if (F.pr === "none" ? !!t.pr : t.pr !== F.pr) return false; }
+  if (F.leg && F.leg !== "all" && !(t.g || []).includes(F.leg)) return false;
   return true; }
 { const _oi = orbItems; orbItems = function () { const a = _oi.apply(this, arguments); if (ORB.sec !== "tasks") return a; ORBF.total = a.length; return a.filter(orbFOk); }; }
 function orbFProjects() { const ids = new Set(); try { jtAll().forEach(t => { if (t.st !== "done" && t.pr) ids.add(t.pr); }); } catch (e) {} return [...ids].map(id => jProject(id)).filter(Boolean).slice(0, 6); }
@@ -21665,9 +21666,12 @@ function orbFGroups() { const P = orbFProjects();
     {k: "st", cap: "STATUS", ring: 0, o: [["open", "All open"], ["todo", "To do"], ["doing", "In progress"], ["wait", "Waiting"]]},
     {k: "type", cap: "TYPE", ring: 1, o: [["all", "All types"], ["sys", "⚙ System"], ["op", "◆ Ops"], ["reg", "Regular"]]},
     {k: "pri", cap: "PRIORITY", ring: 1, o: [[0, "Any"], [1, "! +"], [2, "!! +"], [3, "!!!"]]},
-    {k: "pr", cap: "PROJECT", ring: 1, o: [["all", "All"], ...P.map(p => [p.id, (p.icon || "◆") + " " + orbCut(p.name, 9)]), ["none", "None"]]}]; }
+    {k: "pr", cap: "PROJECT", ring: 1, o: [["all", "All"], ...P.map(p => [p.id, (p.icon || "◆") + " " + orbCut(p.name, 9)]), ["none", "None"]]}].concat(orbFLegs()); }
+function orbFLegs() { let L = []; try { legNumber(); L = legPlansAll().slice().sort((a, b) => legNo(b) - legNo(a)); } catch (e) {} if (!L.length) { ORBF.leg = "all"; return []; }
+  if (ORBF.leg !== "all" && !L.some(p => legTagOf(p) === ORBF.leg)) ORBF.leg = "all"; const sel = L.find(p => legTagOf(p) === ORBF.leg); L = L.slice(0, 5); if (sel && !L.includes(sel)) L[4] = sel;
+  return [{k: "leg", cap: "LEG", ring: 0, o: [["all", "All plans", "All LEG"], ...L.map(p => [legTagOf(p), legLabel(p) + " · " + orbCut(String(p.title || "Plan").trim(), 22), legLabel(p)])]}]; }
 function orbFSet(k, v) { ORBF[k] = k === "pri" ? +v : v; orbFSave(); ORB.key = null; ORB.pos = ORB.tgt = 0; orbRefresh(); orbFPaint(); }
-function orbFReset() { Object.assign(ORBF, {when: "all", st: "open", type: "all", pri: 0, pr: "all"}); orbFSave(); ORB.key = null; ORB.pos = ORB.tgt = 0; orbRefresh(); orbFPaint(); }
+function orbFReset() { Object.assign(ORBF, {when: "all", st: "open", type: "all", pri: 0, pr: "all", leg: "all"}); orbFSave(); ORB.key = null; ORB.pos = ORB.tgt = 0; orbRefresh(); orbFPaint(); }
 /* list header chips */
 function orbFChips() { if (ORB.sec !== "tasks") return ""; const G = orbFGroups(); const n = orbFActive();
   return '<div class="orb-lf">' + G.map(g => '<div class="orb-lfr"><span class="orb-lfc">' + g.cap + "</span>" + g.o.map(([v, l]) => '<button type="button" class="orb-lfb' + (String(ORBF[g.k]) === String(v) ? " on" : "") + '" data-orbf="' + g.k + '" data-v="' + esc(String(v)) + '">' + esc(l) + "</button>").join("") + "</div>").join("") +
@@ -21680,9 +21684,9 @@ function orbFDialSVG() { const G = orbFGroups(); const RINGS = [[100, 146], [152
   for (const ring of [0, 1]) { const gs = G.filter(g => g.ring === ring); const tot = gs.reduce((s, g) => s + g.o.length, 0); const gapG = 7, gap = 1.6; const per = (360 - gapG * gs.length) / tot; let a = -90 - (gs[0].o.length * per) / 2 + (ring ? 40 : 0);
     const [r0, r1] = RINGS[ring];
     for (const g of gs) { const ga0 = a;
-      for (const [v, l] of g.o) { const a0 = a + gap / 2, a1 = a + per - gap / 2, am = (a0 + a1) / 2, rm = (r0 + r1) / 2; const on = String(ORBF[g.k]) === String(v);
+      for (const [v, l, ld] of g.o) { const a0 = a + gap / 2, a1 = a + per - gap / 2, am = (a0 + a1) / 2, rm = (r0 + r1) / 2; const on = String(ORBF[g.k]) === String(v);
         const tx = (rm * Math.sin(am * Math.PI / 180)).toFixed(1), ty = (-rm * Math.cos(am * Math.PI / 180)).toFixed(1);
-        h += '<g class="orbf-s' + (on ? " on" : "") + '" data-orbf="' + g.k + '" data-v="' + esc(String(v)) + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(g.cap + ": " + l) + '" style="--i:' + (idx++) + '"><path d="' + orbFSec(r0, r1, a0, a1) + '"/><text x="' + tx + '" y="' + ty + '">' + esc(l) + "</text></g>"; a += per; }
+        h += '<g class="orbf-s' + (on ? " on" : "") + '" data-orbf="' + g.k + '" data-v="' + esc(String(v)) + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(g.cap + ": " + l) + '" style="--i:' + (idx++) + '"><path d="' + orbFSec(r0, r1, a0, a1) + '"/><text x="' + tx + '" y="' + ty + '">' + esc(ld || l) + "</text></g>"; a += per; }
       const gm = (ga0 + a) / 2, rc = ring ? 211 : 92; const cx = (rc * Math.sin(gm * Math.PI / 180)).toFixed(1), cy = (-rc * Math.cos(gm * Math.PI / 180)).toFixed(1);
       if (ring) h += '<text class="orbf-cap" x="' + cx + '" y="' + cy + '">' + g.cap + "</text>"; a += gapG; } }
   const n = orbFActive();
@@ -21990,6 +21994,44 @@ var HD_LP = null; document.addEventListener("pointerdown", ev => { HD_LP = [ev.c
     const ring = document.createElement("div"); ring.className = "pz-ring"; ring.style.setProperty("--ox", o[0] + "px"); ring.style.setProperty("--oy", o[1] + "px"); document.body.appendChild(ring); setTimeout(() => ring.remove(), 750); } } catch (e) {}
   return r; }; }
 { const _pc = pzClose; pzClose = function () { const r = _pc.apply(this, arguments); try { if (hdOn()) hdPaint(); } catch (e) {} return r; }; }
+
+/* ===== LEG numbers: every LEG 1 plan folder gets a permanent number (LEG 001, LEG 002 …) and its tasks carry the tag #LEG002 ===== */
+const LEG_TAG_RE = /^LEG\d{3,}$/;
+function legPlansAll() { return (J.meta && J.meta.leg1 && J.meta.leg1.plans) || []; }
+/* numbers are given once and never reused: plans that existed before keep the number their folder already showed */
+function legNumberObj(m) { if (!m || !Array.isArray(m.plans)) return false; let ch = false; const first = !(+m.legSeq > 0);
+  const used = new Set(m.plans.map(p => +p.no).filter(n => n > 0)); let seq = Math.max(+m.legSeq || 0, 0, ...used);
+  m.plans.forEach((p, i) => { if (+p.no > 0) return; const n = first && !used.has(i + 1) ? i + 1 : ++seq; p.no = n; used.add(n); seq = Math.max(seq, n); ch = true; });
+  if ((+m.legSeq || 0) !== seq) { m.legSeq = seq; ch = true; } return ch; }
+function legNumber() { const m = J.meta && J.meta.leg1; const ch = legNumberObj(m); if (ch) try { jMarkMeta(); } catch (e) {} return ch; }
+function legNo(p) { if (!(+p.no > 0)) legNumber(); return +p.no || 0; }
+function legTagOf(p) { return "LEG" + String(legNo(p)).padStart(3, "0"); }
+function legLabel(p) { return "LEG " + String(legNo(p)).padStart(3, "0"); }
+function legPlanByTag(tag) { return legPlansAll().find(p => legTagOf(p) === tag); }
+function legTaskIds(p) { const s = new Set(); for (const d of p.days || []) for (const ph of d.phases || []) for (const t of ph.tasks || []) if (t.eid) s.add(t.eid); return s; }
+/* keep tags in step with the plans: a task inside a plan gets its tag, a task moved out loses it */
+function legTagSync() { if (!J.unlocked || !J.meta || !J.meta.leg1) return; legNumber(); const want = new Map();
+  for (const p of legPlansAll()) { const tg = legTagOf(p); for (const id of legTaskIds(p)) { if (!want.has(id)) want.set(id, new Set()); want.get(id).add(tg); } }
+  let n = 0;
+  for (const e of J.entries.values()) { if (e.kind !== "task" || e._p) continue; const g = e.g || []; const w = want.get(e.id);
+    const keep = g.filter(x => !LEG_TAG_RE.test(x)); const nx = keep.concat(w ? [...w].sort() : []);
+    if (nx.length !== g.length || nx.some((x, i) => x !== g[i])) { if (!w && keep.length === g.length) continue; e.g = nx; jTouch(e); n++; } }
+  return n; }
+var LEG_SIG = "";
+function legSig() { try { return legPlansAll().map(p => p.id + ":" + (+p.no || 0) + ":" + [...legTaskIds(p)].join(",")).join("|"); } catch (e) { return ""; } }
+setInterval(() => { try { if (!J.unlocked) return; const s = legSig(); if (s === LEG_SIG) return; LEG_SIG = s; if (legTagSync() && S.view === "journal" && J.f.tasks && !J.sel) jtPaintBody(); } catch (e) {} }, 1500);
+/* Tasks page: a LEG filter — pick a plan folder by its name, see the tasks tagged with its number */
+if (!("leg" in JK)) { JK.leg = ""; try { const s = JSON.parse(localStorage.getItem("lx:jtk-leg") || '""'); if (typeof s === "string") JK.leg = s; } catch (e) {} }
+{ const _sp = jtSavePrefs; jtSavePrefs = function () { _sp.apply(this, arguments); try { localStorage.setItem("lx:jtk-leg", JSON.stringify(JK.leg || "")); } catch (e) {} }; }
+{ const _jf = jtFiltered; jtFiltered = function () { const r = _jf.apply(this, arguments); return JK.leg ? r.filter(t => (t.g || []).includes(JK.leg)) : r; }; }
+function legFilterSel() { const P = legPlansAll(); if (!P.length) return ""; if (JK.leg && !legPlanByTag(JK.leg)) JK.leg = "";
+  const o = (v, n) => '<option value="' + esc(v) + '"' + (v === (JK.leg || "") ? " selected" : "") + ">" + esc(n) + "</option>";
+  return '<select class="inp jk-leg" data-jtc="leg" aria-label="LEG plan">' + o("", "All LEG plans") + P.slice().sort((a, b) => legNo(a) - legNo(b)).map(p => o(legTagOf(p), legLabel(p) + " · " + String(p.title || "Plan").trim())).join("") + "</select>"; }
+{ const _pt = jPaintTasks; jPaintTasks = function (el) { legNumber(); const r = _pt.apply(this, arguments);
+  try { const bar = el.querySelector(".jk-bar"); if (bar && !bar.querySelector(".jk-leg")) { const pj = bar.querySelector('[data-jtc="proj"]'); const h = legFilterSel(); if (h) { if (pj) pj.insertAdjacentHTML("afterend", h); else bar.insertAdjacentHTML("beforeend", h); } }
+    /* the plain tag list hides LEG tags — they have their own filter */
+    const tg = bar && bar.querySelector('[data-jtc="tag"]'); if (tg) [...tg.options].forEach(o => { if (LEG_TAG_RE.test(o.value)) o.remove(); }); } catch (e) { console.error(e); }
+  return r; }; }
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
@@ -25220,7 +25262,7 @@ const LEG_COL=[{bg:"#263a55",ink:"#dfe7f0",dark:1},{bg:"#e6e1d2",ink:"#1f1d18"},
 function legStats(p){let n=0,d=0;(p.days||[]).forEach(x=>(x.phases||[]).forEach(ph=>(ph.tasks||[]).forEach(t=>{const e=J.entries.get(t.eid);if(!e||e.del)return;n++;if(e.st==="done")d++})));return{n,d,pct:n?Math.round(d/n*100):0}}
 function legDue(p){if(p.kind==="day"&&p.date)return p.date.slice(8,10)+"."+p.date.slice(5,7);const d=(p.days||[]).map(x=>x.date).filter(x=>/^\d{1,2}\.\d{1,2}/.test(x||""));return d.length?d[d.length-1].slice(0,5):"--.--"}
 function legFolder(p,i,n){const sd=cabSeed(p.id),C=LEG_COL[sd%LEG_COL.length],St=legStats(p);const done=St.n&&St.d===St.n;const st=done?"done":p.kind==="day"?"prep":"active";
-  const stN=done?"COMPLETE":p.kind==="day"?"DAY PLAN":"ACTIVE";const code="LEG-"+String(i-1).padStart(3,"0");const nm=String(p.title||"Plan").trim();const tt=34+(sd>>>8)%6*30;
+  const stN=done?"COMPLETE":p.kind==="day"?"DAY PLAN":"ACTIVE";const code="LEG-"+String(legNo(p)).padStart(3,"0");const nm=String(p.title||"Plan").trim();const tt=34+(sd>>>8)%6*30;
   const unit=p.kind==="day"?(p.days||[]).length+" ZONES":(p.days||[]).length+" DAYS";
   return '<div class="cab-f pj-f st-'+st+(C.dark?" dark":"")+'" data-legplan="'+esc(p.id)+'" data-ci="'+i+'" role="button" tabindex="0" aria-label="'+esc(nm)+'" style="--fb:'+C.bg+";--fi:"+C.ink+";--tt:"+tt+"px;--i:"+i+";--z:"+(n-i)+";--pct:"+St.pct+'">'+
     '<span class="cab-face"><span class="pj-grid" aria-hidden="true"></span><span class="cab-big" dir="auto">'+esc(nm.toUpperCase())+"</span>"+
@@ -25600,7 +25642,7 @@ R.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[
   if(el.dataset.rt==='pick'){rtPick(+el.dataset.i);return}
   const t=D()[cur].phases[+el.dataset.i]&&D()[cur].phases[+el.dataset.i].tasks[+el.dataset.j];if(!t)return;save();const id=t.eid;if(id&&J.entries.get(id)){try{jOpenEntry(id)}catch(e){console.error(e)}}});
 function dePlan(p){const o=JSON.parse(JSON.stringify(p));o.missions=(p.missions||[]).map(m=>m&&m.__b?m.id:null).filter(Boolean);return o}
-function dehydrate(){return{cp:S.cp,detail:S.detail,mv1:S.mv1?1:0,noproj:1,plans:S.plans.map(dePlan)}}
+function dehydrate(){try{legNumberObj(S)}catch(e){}return{legSeq:S.legSeq,cp:S.cp,detail:S.detail,mv1:S.mv1?1:0,noproj:1,plans:S.plans.map(dePlan)}}
 function projPlans(){return S.plans.map((p,i)=>[p,i]).filter(([p])=>LEG.all||(p.proj||'')===curProj())}
 function ensureProj(){S.cpBy=S.cpBy||{};if(LEG.all){if(!S.plans.length)S.plans.push(blank('Plan'));if(!S.plans[S.cp])S.cp=0;return}const L=projPlans();if(!L.length){const pj=jProject(curProj());S.plans.push(Object.assign(blank(pj?pj.name+' plan':'Plan'),{proj:curProj()}));S.cp=S.plans.length-1;cur=0;S.cpBy[curProj()]=S.plans[S.cp].id;return}
   if(!S.plans[S.cp]||(S.plans[S.cp].proj||'')!==curProj()){const id=S.cpBy[curProj()];const k=L.find(([p])=>p.id===id);S.cp=k?k[1]:L[0][1];cur=0}S.cpBy[curProj()]=S.plans[S.cp].id}
