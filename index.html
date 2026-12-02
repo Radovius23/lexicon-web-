@@ -288,6 +288,99 @@ html:root body.jr-stu .orb .orb-seg.tk-sys:not(.on) .sdk-sb{fill:#26313d!importa
 html:root body.jr-stu .orb .orb-seg.tk-sys:not(.on) .sdk-si,html:root body.jr-stu .orb .orb-seg.tk-sys:not(.on) .sdk-sc{fill:#9cc6ec!important}
 html:root body.jr-stu .orb .orb-seg.tk-sys.on .sdk-sb{fill:#dbe8f5!important}
 html:root body.jr-stu .orb .orb-seg.tk-run .sdk-stab{fill:#3ecf8e!important}
+</style><style id="pz-css">/* ===== Planning mode ===== */
+.pz{position:fixed;inset:0;z-index:2147480500;display:flex;flex-direction:column;background:var(--paper,#f3efe6);color:var(--ink,#1d1b17);font-family:var(--f-ui,system-ui,sans-serif);animation:pzIn .28s ease-out}
+@keyframes pzIn{from{opacity:0;transform:translateY(10px)}}
+body.pz-on{overflow:hidden}
+.pz button{font:inherit;color:inherit;cursor:pointer}
+.pz-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line,#d8d1c2);background:var(--surface,#fbf8f1)}
+.pz-tl{display:flex;flex-direction:column;line-height:1.1;margin-right:6px}.pz-tl b{font:700 20px var(--f-head,inherit);letter-spacing:-.01em}.pz-tl span{font:500 12px var(--f-mono,ui-monospace,monospace);color:var(--muted,#7a7366)}
+.pz-nav,.pz-seg{display:flex;border:1px solid var(--line,#d8d1c2);border-radius:10px;overflow:hidden}
+.pz-nav button,.pz-seg button{border:0;background:transparent;padding:7px 12px;font-weight:600;font-size:13px}
+.pz-nav button+button,.pz-seg button+button{border-left:1px solid var(--line,#d8d1c2)}
+.pz-seg button[aria-selected="true"]{background:var(--ink,#1d1b17);color:var(--paper,#f3efe6)}
+.pz-cap{display:flex;align-items:center;gap:6px;font:500 12px var(--f-ui);color:var(--muted,#7a7366)}
+.pz-cap select{font:600 12.5px var(--f-ui);padding:5px 6px;border-radius:8px;border:1px solid var(--line,#d8d1c2);background:var(--paper,#fff);color:var(--ink,#1d1b17)}
+.pz-top>button{border:1px solid var(--line,#d8d1c2);background:transparent;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+.pz-top .pz-fill{background:var(--ink,#1d1b17);color:var(--paper,#fff);border-color:var(--ink,#1d1b17)}
+.pz-sp{flex:1}.pz-wk{font:600 12px var(--f-mono,monospace);color:var(--muted,#7a7366)}
+.pz-top .pz-x{width:38px;height:38px;padding:0;border-radius:50%;font-size:15px}
+.pz-main{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr)}
+.pz-back{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line,#d8d1c2);background:var(--sunk,rgba(0,0,0,.03))}
+.pz-bh{padding:12px 12px 6px;display:flex;flex-direction:column;gap:8px}
+.pz-q{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line,#d8d1c2);background:var(--surface,#fff);color:var(--ink);font:500 14px var(--f-ui)}
+.pz-tabs{display:flex;gap:4px;flex-wrap:wrap}.pz-tabs button{border:1px solid var(--line,#d8d1c2);background:transparent;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.pz-tabs button.on{background:var(--ink,#1d1b17);color:var(--paper,#fff);border-color:var(--ink)}
+.pz-hint{margin:0;font:500 11.5px var(--f-ui);color:var(--muted,#7a7366)}
+.pz-list{flex:1;min-height:0;overflow:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:8px}
+.pz-empty{color:var(--muted);text-align:center;padding:30px 0}
+.pz-c{position:relative;border:1px solid var(--line,#d8d1c2);border-left:4px solid var(--line,#d8d1c2);border-radius:12px;background:var(--surface,#fff);padding:10px 12px;display:flex;flex-direction:column;gap:6px;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .15s,transform .15s}
+.pz-c:hover{box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
+.pz-c.pick{outline:2px solid var(--accent,#b0893b);outline-offset:2px;transform:scale(1.01)}
+.pz-c.k-op{border-left-color:#d2843f}.pz-c.k-sys{border-left-color:#5f97cc}
+.pz-ct{display:flex;gap:8px;align-items:flex-start}.pz-ct b{flex:1;font:600 14.5px/1.3 var(--f-ui)}
+.pz-pri{font-style:normal;font-weight:800;color:var(--bad,#b5503f)}
+.pz-cm{display:flex;flex-wrap:wrap;gap:4px 8px}
+.pz-cm i{font-style:normal;font:500 11.5px var(--f-ui);color:var(--muted,#7a7366);white-space:nowrap}
+.pz-cm .pz-due.bad,.pz-cm .pz-sch.bad{color:var(--bad,#b5503f);font-weight:700}.pz-cm .pz-due.warn{color:var(--warn,#a8721c);font-weight:700}
+.pz-cm .pz-est{cursor:pointer;border:1px dashed var(--line,#cfc6b4);border-radius:6px;padding:0 5px}
+.pz-cm .pz-k.op{color:#b9651f}.pz-cm .pz-k.sys{color:#3f77ab}
+.pz-ca{display:flex;gap:4px}.pz-ca button{border:1px solid var(--line,#d8d1c2);background:transparent;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600}
+.pz-ca button:first-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pz-cal{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pz-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 10px;border-bottom:1px solid var(--line,#d8d1c2)}
+.pz-strip button{border:1px solid transparent;background:transparent;border-radius:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pz-strip button span{font:600 10px var(--f-ui);color:var(--muted)}.pz-strip button b{font:700 16px var(--f-ui)}
+.pz-strip button i{width:28px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ok,#5d8a4e) calc(var(--p)*100%),var(--line,#ddd) 0)}
+.pz-strip button i.high{background:linear-gradient(90deg,var(--warn,#c0892b) calc(var(--p)*100%),var(--line,#ddd) 0)}.pz-strip button i.over{background:var(--bad,#b5503f)}
+.pz-strip button.on{background:var(--ink);color:var(--paper)}.pz-strip button.on span{color:inherit;opacity:.7}
+.pz-strip button.today b{text-decoration:underline;text-underline-offset:3px}
+.pz-grid{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.pz-gin{display:grid;grid-template-columns:52px minmax(0,1fr);min-width:0}
+.pz-hours{position:sticky;left:0;z-index:3;background:var(--paper)}
+.pz-chs{height:var(--chh,96px)}
+.pz-hb{position:relative}.pz-hb span{position:absolute;right:8px;transform:translateY(-6px);font:500 10.5px var(--f-mono,monospace);color:var(--muted)}
+.pz-cols{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr))}.pz-cols.n1{grid-template-columns:1fr}
+.pz-col{border-left:1px solid var(--line,#ddd5c5);min-width:0}
+.pz-col.past{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(0,0,0,.025) 8px 9px)}
+.pz-col.today .pz-ch{background:color-mix(in oklab,var(--accent,#b0893b) 12%,var(--surface,#fff))}
+.pz-col.hov{background:color-mix(in oklab,var(--accent,#b0893b) 8%,transparent)}
+.pz-ch{position:sticky;top:0;z-index:2;height:96px;box-sizing:border-box;padding:7px 8px;background:var(--surface,#fbf8f1);border-bottom:1px solid var(--line,#d8d1c2);display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.pz-cd{display:flex;align-items:baseline;gap:6px}.pz-cd b{font:700 14px var(--f-ui)}.pz-cd span{font:500 12px var(--f-ui);color:var(--muted)}
+.pz-ld{height:6px;border-radius:3px;background:var(--line,#e2dccf);overflow:hidden}.pz-ld i{display:block;height:100%;background:var(--ok,#5d8a4e);border-radius:3px}
+.pz-ld.mid i{background:#8aa04c}.pz-ld.high i{background:var(--warn,#c0892b)}.pz-ld.over i{background:var(--bad,#b5503f)}
+.pz-lt{font:600 11.5px var(--f-ui)}.pz-lt em{font-style:normal;font-weight:500;color:var(--muted)}.pz-lt em.bad{color:var(--bad);font-weight:700}
+.pz-ad{display:flex;flex-wrap:wrap;gap:3px;overflow:hidden;max-height:36px}
+.pz-chip{font:600 10.5px var(--f-ui);padding:2px 6px;border-radius:5px;background:var(--sunk,rgba(0,0,0,.06));border:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.pz-chip.k-op{border-color:#d2843f}.pz-chip.k-sys{border-color:#5f97cc}.pz-chip.due{color:var(--bad,#b5503f);background:transparent;border-style:dashed;cursor:default}
+.pz-cb{position:relative;background-image:repeating-linear-gradient(to bottom,var(--line,#e2dccf) 0 1px,transparent 1px var(--h)),repeating-linear-gradient(to bottom,transparent 0 calc(var(--h)/2),color-mix(in oklab,var(--line,#e2dccf) 45%,transparent) calc(var(--h)/2) calc(var(--h)/2 + 1px),transparent calc(var(--h)/2 + 1px) var(--h))}
+.pz-b{position:absolute;left:3px;right:3px;box-sizing:border-box;border-radius:8px;padding:4px 7px;background:var(--ink,#1d1b17);color:var(--paper,#fff);overflow:hidden;cursor:grab;display:flex;flex-direction:column;gap:1px;box-shadow:0 4px 10px -6px rgba(0,0,0,.5);z-index:1}
+.pz-b b{font:600 12px/1.25 var(--f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-b span{font:500 10.5px var(--f-ui);opacity:.75}
+.pz-b.k-op{background:#b9651f;color:#fff}.pz-b.k-sys{background:#3f77ab;color:#fff}.pz-b.late{box-shadow:inset 3px 0 0 var(--bad,#e0604c)}
+.pz-b.it{background:var(--sunk,rgba(0,0,0,.07));color:var(--ink);border:1px dashed var(--line,#c9c0ad);box-shadow:none;cursor:pointer}
+.pz-rz{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}
+.pz-b:hover .pz-rz{background:linear-gradient(transparent 3px,rgba(255,255,255,.5) 3px 5px,transparent 5px)}
+.pz-now{position:absolute;left:0;right:0;height:2px;background:var(--bad,#d0533f);z-index:2}.pz-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:inherit}
+.pz-hl{position:absolute;left:3px;right:3px;border-radius:8px;border:2px dashed var(--accent,#b0893b);background:color-mix(in oklab,var(--accent,#b0893b) 14%,transparent);pointer-events:none;z-index:3}
+body.pz-dragging,body.pz-dragging *{cursor:grabbing!important;user-select:none}
+.pz-ghost{position:fixed;z-index:2147483000;pointer-events:none;max-width:240px;padding:8px 12px;border-radius:10px;background:var(--ink,#1d1b17);color:var(--paper,#fff);font:600 13px var(--f-ui,system-ui);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-ghost[data-at]:not([data-at=""])::after{content:attr(data-at);display:block;font:500 11px var(--f-ui,system-ui);opacity:.75;margin-top:2px}
+.pz-pop{position:absolute;z-index:20;width:290px;box-sizing:border-box;padding:12px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line,#d8d1c2);box-shadow:0 20px 50px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px}
+.pz-pop>b{font:600 14px var(--f-ui)}.pz-pop>span{font:500 12px var(--f-ui);color:var(--muted)}
+.pz-pd,.pz-pa{display:flex;flex-wrap:wrap;gap:4px}.pz-pd button,.pz-pa button{border:1px solid var(--line,#d8d1c2);background:transparent;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:600}
+.pz-pd button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pz-open{white-space:nowrap}
+.dp-mode .pz-open{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:inherit}
+@media (max-width:760px){
+  .pz-top{padding:10px 10px;padding-top:calc(10px + env(safe-area-inset-top,0px));gap:6px}
+  .pz-tl b{font-size:18px}.pz-cap,.pz-wk{display:none}.pz-top>.pz-fill{font-size:12px;padding:7px 10px}
+  .pz-main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 40%}
+  .pz-back{order:2;border-right:0;border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(0,0,0,.4)}
+  .pz-bh{padding:8px 10px 4px}.pz-list{padding:4px 10px calc(14px + env(safe-area-inset-bottom,0px))}
+  .pz-c{cursor:pointer}.pz-ca button{padding:6px 10px}
+  .pz-cols{grid-template-columns:1fr}.pz-ch{height:72px}.pz-chs{height:72px}
+}
+.pz-b.short{flex-direction:row;align-items:center;gap:6px;padding:2px 7px}.pz-b.short b{flex:1;min-width:0}.pz-b.short span{flex:none}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -21570,6 +21663,155 @@ function orbTaskBlock(t) { const ms = jtSpentMs(t); const cl = t.cl || []; const
 document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-orbrun]"); if (!b) return; ev.stopPropagation(); ev.preventDefault();
   const t = J.entries.get(b.dataset.orbrun); if (!t) return; t.st = t.run ? "todo" : "doing"; jtTrack(t); jTouch(t); toast(t.run ? "▶ Timer started · " + (t.t || "Task") : "■ Stopped · " + jtFmtSpent(jtSpentMs(t)) + " in total"); orbRefresh(); }, true);
 setInterval(() => { document.querySelectorAll(".orb-tspent.run[data-tid]").forEach(el => { const t = J.entries.get(el.dataset.tid); if (t) el.textContent = "● " + jtFmtSpent(jtSpentMs(t)); }); }, 20e3);
+
+/* ===== Planning mode: backlog of tasks + week/day grid with load, drag (mouse) or tap-to-place (touch) ===== */
+var PZ = {open: false, view: "week", day: null, w0: null, pick: null, q: "", tab: "un", drag: null, undo: null,
+  cfg: (() => { const d = {cap: 480, a: 7, b: 22}; try { return Object.assign(d, JSON.parse(localStorage.getItem("lx:pz") || "{}")); } catch (e) { return d; } })()};
+const PZ_H = () => (window.innerWidth < 760 ? 52 : 46);
+function pzSaveCfg() { try { localStorage.setItem("lx:pz", JSON.stringify(PZ.cfg)); } catch (e) {} }
+function pzMon(k) { const d = new Date(k + "T12:00:00"); return jpShift(k, -((d.getDay() + 6) % 7)); }
+function pzHM(m) { m = Math.max(0, Math.min(1439, Math.round(m))); return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+function pzDur(t) { return Math.max(15, +t.pdur || 30); }
+function pzFmt(m) { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? " " + r + "m" : "") : r + "m"; }
+function pzOpen() { return jtAll().filter(t => t.st !== "done"); }
+function pzBusy(day) { const out = [];
+  for (const t of pzOpen()) if (t.pd === day && jMin(t.ptm) != null) { const s = jMin(t.ptm); out.push({s, e: s + pzDur(t), t}); }
+  const e = jpDayE(day); for (const it of (e && e.items) || []) { if (it.st !== "plan" || jMin(it.tm) == null) continue; const s = jMin(it.tm); out.push({s, e: s + Math.max(15, +it.dur || 30), it}); }
+  return out.sort((a, b) => a.s - b.s); }
+function pzLoad(day) { let m = 0; for (const b of pzBusy(day)) m += b.e - b.s; for (const t of pzOpen()) if (t.pd === day && jMin(t.ptm) == null) m += pzDur(t); return m; }
+function pzFree(day, dur, from) { const a = Math.max(PZ.cfg.a * 60, from || 0), b = PZ.cfg.b * 60; let cur = Math.ceil(a / 15) * 15;
+  for (const x of pzBusy(day)) { if (x.e <= cur) continue; if (x.s - cur >= dur) break; cur = Math.max(cur, Math.ceil(x.e / 15) * 15); }
+  return cur + dur <= b ? cur : null; }
+function pzAuto(t, quiet) { const today = dayKey(); const dur = pzDur(t); const last = t.due && t.due >= today ? t.due : jpShift(today, 13);
+  for (let d = today, i = 0; d <= jpShift(last, 0) && i < 30; d = jpShift(d, 1), i++) {
+    if (pzLoad(d) + dur > PZ.cfg.cap) continue; const nowM = d === today ? new Date().getHours() * 60 + new Date().getMinutes() + 10 : 0; const s = pzFree(d, dur, nowM);
+    if (s != null) { pzSet(t, d, pzHM(s)); if (!quiet) toast("🗓 " + (t.t || "Task") + " → " + jDateLabel(d) + " " + pzHM(s)); return true; } }
+  if (!quiet) toast("No free slot before " + (t.due ? "the deadline" : "two weeks from now") + " — raise the day capacity or move something", true); return false; }
+function pzSet(t, day, tm, dur) { if (!PZ.undo || PZ.undo.batch !== true) PZ.undo = {list: [[t.id, t.pd || "", t.ptm || "", t.pdur || 0]]}; else PZ.undo.list.push([t.id, t.pd || "", t.ptm || "", t.pdur || 0]);
+  t.pd = day || ""; t.ptm = tm || ""; if (dur) t.pdur = dur; jTouch(t); }
+function pzUndo() { const u = PZ.undo; if (!u) return; for (const [id, pd, ptm, pdur] of u.list.slice().reverse()) { const t = J.entries.get(id); if (!t) continue; t.pd = pd; t.ptm = ptm; if (pdur) t.pdur = pdur; else delete t.pdur; jTouch(t); } PZ.undo = null; toast("Undone"); pzPaint(); }
+function pzFill() { const end = jpShift(PZ.w0, 6); const L = pzOpen().filter(t => !t.pd && t.due && t.due <= end).sort((a, b) => a.due.localeCompare(b.due) || (b.pri || 0) - (a.pri || 0));
+  if (!L.length) { toast("Nothing due this week waits for a slot"); return; } PZ.undo = {batch: true, list: []}; let n = 0; for (const t of L) if (pzAuto(t, true)) n++; PZ.undo.batch = false;
+  toast("🗓 Planned " + n + " of " + L.length + " tasks due this week" + (n < L.length ? " — no room for " + (L.length - n) : "")); pzPaint(); }
+/* ---------- render ---------- */
+function pzKind(t) { return t.rp ? "sys" : jOpk(t) ? "op" : ""; }
+function pzBack() { const today = dayKey(), q = PZ.q.toLowerCase(), wk = jpShift(today, 7); let L = pzOpen();
+  if (PZ.tab === "un") L = L.filter(t => !t.pd || t.pd < today);
+  else if (PZ.tab === "late") L = L.filter(t => (t.due && t.due < today) || (t.pd && t.pd < today));
+  else if (PZ.tab === "week") L = L.filter(t => t.due && t.due <= wk);
+  if (q) L = L.filter(t => (t.t || "").toLowerCase().includes(q));
+  return L.sort((a, b) => { const la = (a.due && a.due < today) ? 0 : 1, lb = (b.due && b.due < today) ? 0 : 1; return la - lb || (a.due || "9").localeCompare(b.due || "9") || (b.pri || 0) - (a.pri || 0) || (b.u || 0) - (a.u || 0); }); }
+function pzCard(t) { const today = dayKey(); const p = t.pr && jProject(t.pr); const k = pzKind(t); const cl = t.cl || []; const dn = cl.filter(x => x.d).length; const ms = jtSpentMs(t);
+  const due = t.due ? (t.due < today ? '<i class="pz-due bad">overdue · ' + esc(jDateLabel(t.due)) + "</i>" : t.due <= jpShift(today, 2) ? '<i class="pz-due warn">due ' + esc(jDateLabel(t.due)) + "</i>" : '<i class="pz-due">due ' + esc(jDateLabel(t.due)) + "</i>") : "";
+  const sch = t.pd ? '<i class="pz-sch' + (t.pd < today ? " bad" : "") + '">🗓 ' + esc(jDateLabel(t.pd)) + (t.ptm ? " " + esc(t.ptm) : "") + "</i>" : "";
+  return '<div class="pz-c' + (k ? " k-" + k : "") + (PZ.pick === t.id ? " pick" : "") + '" data-pzt="' + t.id + '" tabindex="0" role="button" aria-label="' + esc(t.t || "Task") + '">' +
+    '<div class="pz-ct"><b dir="auto">' + esc(t.t || "Untitled") + "</b>" + (t.pri ? '<i class="pz-pri">' + "!".repeat(t.pri) + "</i>" : "") + "</div>" +
+    '<div class="pz-cm">' + due + sch + '<i class="pz-est" data-pzest="' + t.id + '" title="Estimate — tap to change">◷ ' + pzFmt(pzDur(t)) + "</i>" + (ms >= 60e3 ? "<i>⏱ " + pzFmt(ms / 60e3) + "</i>" : "") + (cl.length ? "<i>☑ " + dn + "/" + cl.length + "</i>" : "") + (p ? '<i class="pz-pj">' + esc((p.icon || "◆") + " " + p.name) + "</i>" : "") + (k === "sys" ? '<i class="pz-k sys">⚙ system</i>' : k === "op" ? '<i class="pz-k op">◆ operational</i>' : "") + "</div>" +
+    '<div class="pz-ca"><button type="button" data-pza="auto" data-v="' + t.id + '" title="Put it in the first free slot before the deadline">⚡ Auto</button><button type="button" data-pza="today" data-v="' + t.id + '">Today</button><button type="button" data-pza="tom" data-v="' + t.id + '">Tomorrow</button></div></div>'; }
+function pzDays() { if (PZ.view === "day") return [PZ.day]; const o = []; for (let i = 0; i < 7; i++) o.push(jpShift(PZ.w0, i)); return o; }
+function pzCol(day) { const today = dayKey(), H = PZ_H(), a = PZ.cfg.a, b = PZ.cfg.b; const load = pzLoad(day), cap = PZ.cfg.cap, pct = Math.min(1.2, load / cap);
+  const lv = pct >= 1 ? "over" : pct >= .8 ? "high" : pct >= .5 ? "mid" : "low"; const d = new Date(day + "T12:00:00");
+  const loose = pzOpen().filter(t => t.pd === day && jMin(t.ptm) == null); const dues = pzOpen().filter(t => t.due === day);
+  let blocks = "";
+  for (const x of pzBusy(day)) { const top = (x.s - a * 60) / 60 * H, hgt = Math.max(18, (x.e - x.s) / 60 * H - 2); if (x.e <= a * 60 || x.s >= b * 60) continue;
+    if (x.t) { const k = pzKind(x.t); blocks += '<div class="pz-b' + (hgt < 36 ? " short" : "") + (k ? " k-" + k : "") + (x.t.due && x.t.due < day ? " late" : "") + '" data-pzb="' + x.t.id + '" style="top:' + top + "px;height:" + hgt + 'px" title="' + esc((x.t.t || "") + " · " + pzHM(x.s) + "–" + pzHM(x.e)) + '"><b dir="auto">' + esc(x.t.t || "Task") + "</b><span>" + pzHM(x.s) + " · " + pzFmt(x.e - x.s) + '</span><i class="pz-rz" data-pzrz="' + x.t.id + '"></i></div>'; }
+    else blocks += '<div class="pz-b it' + (hgt < 36 ? " short" : "") + '" data-pzit="' + day + '" style="top:' + top + "px;height:" + hgt + 'px"><b dir="auto">' + esc(x.it.t || x.it.ty || "Plan") + "</b><span>" + pzHM(x.s) + " · day plan</span></div>"; }
+  if (day === today) { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); if (m > a * 60 && m < b * 60) blocks += '<i class="pz-now" style="top:' + ((m - a * 60) / 60 * H) + 'px"></i>'; }
+  return '<div class="pz-col' + (day === today ? " today" : "") + (day < today ? " past" : "") + '" data-pzday="' + day + '">' +
+    '<div class="pz-ch"><div class="pz-cd"><b>' + d.toLocaleDateString("en-GB", {weekday: "short"}) + "</b><span>" + d.getDate() + " " + d.toLocaleDateString("en-GB", {month: "short"}) + "</span></div>" +
+    '<div class="pz-ld ' + lv + '" title="Planned ' + pzFmt(load) + " of " + pzFmt(cap) + '"><i style="width:' + Math.min(100, pct * 100) + '%"></i></div><div class="pz-lt">' + (load ? pzFmt(load) : "free") + (load < cap ? ' <em>· ' + pzFmt(cap - load) + " free</em>" : load > cap ? ' <em class="bad">· +' + pzFmt(load - cap) + "</em>" : "") + "</div>" +
+    '<div class="pz-ad" data-pzad="' + day + '">' + loose.map(t => '<span class="pz-chip' + (pzKind(t) ? " k-" + pzKind(t) : "") + '" data-pzb="' + t.id + '">' + esc(orbCut(t.t || "Task", 18)) + "</span>").join("") + dues.map(t => '<span class="pz-chip due" data-pzt2="' + t.id + '" title="Deadline">◆ ' + esc(orbCut(t.t || "Task", 16)) + "</span>").join("") + "</div></div>" +
+    '<div class="pz-cb" style="height:' + ((b - a) * H) + 'px">' + blocks + "</div></div>"; }
+function pzPaint() { const R = document.getElementById("pz"); if (!R) return; const today = dayKey(); const days = pzDays(); const H = PZ_H(); const a = PZ.cfg.a, b = PZ.cfg.b;
+  const back = pzBack(); const w1 = jpShift(PZ.w0, 6);
+  const rng = PZ.view === "day" ? new Date(PZ.day + "T12:00:00").toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"}) : new Date(PZ.w0 + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short"}) + " – " + new Date(w1 + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short"});
+  let wkLoad = 0; for (let i = 0; i < 7; i++) wkLoad += pzLoad(jpShift(PZ.w0, i));
+  const strip = PZ.view === "day" ? '<div class="pz-strip">' + Array.from({length: 7}, (_, i) => { const d = jpShift(PZ.w0, i), l = pzLoad(d), p = Math.min(1, l / PZ.cfg.cap); return '<button type="button" class="' + (d === PZ.day ? "on" : "") + (d === today ? " today" : "") + '" data-pza="pickday" data-v="' + d + '"><span>' + new Date(d + "T12:00:00").toLocaleDateString("en-GB", {weekday: "narrow"}) + "</span><b>" + new Date(d + "T12:00:00").getDate() + '</b><i style="--p:' + p + '" class="' + (l > PZ.cfg.cap ? "over" : l >= PZ.cfg.cap * .8 ? "high" : "") + '"></i></button>'; }).join("") + "</div>" : "";
+  const keep = R.querySelector(".pz-grid"); const st = keep ? keep.scrollTop : null; const bl = R.querySelector(".pz-list"); const bst = bl ? bl.scrollTop : 0;
+  R.innerHTML = '<div class="pz-top"><div class="pz-tl"><b>Planning</b><span>' + esc(rng) + '</span></div><div class="pz-nav"><button type="button" data-pza="prev" aria-label="Previous">‹</button><button type="button" data-pza="now">Today</button><button type="button" data-pza="next" aria-label="Next">›</button></div>' +
+    '<div class="pz-seg" role="tablist"><button type="button" data-pza="view" data-v="day" aria-selected="' + (PZ.view === "day") + '">Day</button><button type="button" data-pza="view" data-v="week" aria-selected="' + (PZ.view === "week") + '">Week</button></div>' +
+    '<label class="pz-cap">Day capacity <select data-pzcfg="cap">' + [240, 300, 360, 420, 480, 540, 600, 720].map(m => '<option value="' + m + '"' + (m === PZ.cfg.cap ? " selected" : "") + ">" + pzFmt(m) + "</option>").join("") + '</select></label>' +
+    '<label class="pz-cap">Hours <select data-pzcfg="a">' + [5, 6, 7, 8, 9, 10].map(h => '<option value="' + h + '"' + (h === a ? " selected" : "") + ">" + h + ":00</option>").join("") + '</select>–<select data-pzcfg="b">' + [17, 18, 19, 20, 21, 22, 23, 24].map(h => '<option value="' + h + '"' + (h === b ? " selected" : "") + ">" + h + ":00</option>").join("") + "</select></label>" +
+    '<button type="button" class="pz-fill" data-pza="fill" title="Put every unplanned task that is due this week into free slots">⚡ Plan due this week</button>' + (PZ.undo ? '<button type="button" data-pza="undo">↶ Undo</button>' : "") + '<span class="pz-sp"></span><span class="pz-wk">Week: ' + pzFmt(wkLoad) + " / " + pzFmt(PZ.cfg.cap * 7) + '</span><button type="button" class="pz-x" data-pza="close" aria-label="Close planning">✕</button></div>' +
+    '<div class="pz-main"><aside class="pz-back"><div class="pz-bh"><input type="search" class="pz-q" placeholder="Search tasks…" value="' + esc(PZ.q) + '" aria-label="Search tasks"><div class="pz-tabs">' +
+    [["un", "To plan"], ["late", "Overdue"], ["week", "Due ≤ 7 days"], ["all", "All"]].map(([k, n]) => '<button type="button" data-pza="tab" data-v="' + k + '" class="' + (PZ.tab === k ? "on" : "") + '">' + n + "</button>").join("") + "</div>" +
+    '<p class="pz-hint">' + (PZ.pick ? "Now tap a time in the grid to put the task there · Esc to cancel" : window.matchMedia("(pointer:coarse)").matches ? "Tap a task, then tap a time in the grid" : "Drag a task onto a day and hour · drag its lower edge to change the length") + "</p></div>" +
+    '<div class="pz-list">' + (back.length ? back.slice(0, 150).map(pzCard).join("") : '<p class="pz-empty">Nothing to plan here 🎉</p>') + "</div></aside>" +
+    '<section class="pz-cal">' + strip + '<div class="pz-grid"><div class="pz-gin" style="--h:' + H + 'px"><div class="pz-hours"><div class="pz-ch pz-chs"></div><div class="pz-hb" style="height:' + ((b - a) * H) + 'px">' + Array.from({length: b - a}, (_, i) => '<span style="top:' + (i * H) + 'px">' + String(a + i).padStart(2, "0") + ":00</span>").join("") + "</div></div>" +
+    '<div class="pz-cols n' + days.length + '">' + days.map(pzCol).join("") + "</div></div></div></section></div>";
+  const g = R.querySelector(".pz-grid"); if (g) { if (st != null) g.scrollTop = st; else { const n = new Date(); g.scrollTop = Math.max(0, ((Math.max(a, n.getHours() - 1)) - a) * H); } }
+  const nl = R.querySelector(".pz-list"); if (nl) nl.scrollTop = bst;
+  const q = R.querySelector(".pz-q"); q.addEventListener("input", () => { PZ.q = q.value; const L = R.querySelector(".pz-list"); const back2 = pzBack(); L.innerHTML = back2.length ? back2.slice(0, 150).map(pzCard).join("") : '<p class="pz-empty">Nothing to plan here 🎉</p>'; }); }
+function pzOpenUI(day) { if (!document.getElementById("pz")) { const R = document.createElement("div"); R.id = "pz"; R.className = "pz"; R.setAttribute("role", "dialog"); R.setAttribute("aria-label", "Planning");
+    (document.querySelector(".jr") || document.body).appendChild(R); pzWire(R); }
+  PZ.open = true; PZ.day = day || PZ.day || dayKey(); PZ.w0 = pzMon(PZ.day); if (window.innerWidth < 760) PZ.view = "day"; PZ.pick = null; document.body.classList.add("pz-on"); pzPaint(); }
+function pzClose() { const R = document.getElementById("pz"); if (R) R.remove(); PZ.open = false; PZ.pick = null; document.body.classList.remove("pz-on"); try { if (S.view === "journal" && J.unlocked) { if (J.f.plan) jpRefresh(); else jPaintDoc(); } } catch (e) {} }
+/* ---------- interaction ---------- */
+function pzAt(x, y) { const el = document.elementFromPoint(x, y); const col = el && el.closest && el.closest(".pz-col"); if (!col) return null; const cb = col.querySelector(".pz-cb").getBoundingClientRect();
+  if (y < cb.top) return {day: col.dataset.pzday, tm: ""}; const m = PZ.cfg.a * 60 + (y - cb.top) / PZ_H() * 60; return {day: col.dataset.pzday, tm: pzHM(Math.max(PZ.cfg.a * 60, Math.floor(m / 15) * 15))}; }
+function pzWire(R) {
+  R.addEventListener("click", ev => { const t = ev.target;
+    const a = t.closest("[data-pza]"); if (a) { ev.stopPropagation(); const v = a.dataset.v, x = v && J.entries.get(v);
+      switch (a.dataset.pza) {
+        case "close": pzClose(); return; case "undo": pzUndo(); return; case "fill": pzFill(); return;
+        case "prev": if (PZ.view === "day") { PZ.day = jpShift(PZ.day, -1); PZ.w0 = pzMon(PZ.day); } else PZ.w0 = jpShift(PZ.w0, -7); break;
+        case "next": if (PZ.view === "day") { PZ.day = jpShift(PZ.day, 1); PZ.w0 = pzMon(PZ.day); } else PZ.w0 = jpShift(PZ.w0, 7); break;
+        case "now": PZ.day = dayKey(); PZ.w0 = pzMon(PZ.day); break;
+        case "view": PZ.view = v; if (v === "day" && (PZ.day < PZ.w0 || PZ.day > jpShift(PZ.w0, 6))) PZ.day = PZ.w0; break;
+        case "pickday": PZ.day = v; break; case "tab": PZ.tab = v; break;
+        case "auto": if (x) pzAuto(x); break;
+        case "today": case "tom": if (x) { const d = a.dataset.pza === "today" ? dayKey() : jpShift(dayKey(), 1); const nowM = d === dayKey() ? new Date().getHours() * 60 + new Date().getMinutes() + 10 : 0; const s = pzFree(d, pzDur(x), nowM); pzSet(x, d, s != null ? pzHM(s) : ""); toast("🗓 " + (x.t || "Task") + " → " + jDateLabel(d) + (s != null ? " " + pzHM(s) : " (no free hour — kept without time)")); } break;
+      } pzPaint(); return; }
+    const est = t.closest("[data-pzest]"); if (est) { ev.stopPropagation(); const x = J.entries.get(est.dataset.pzest); if (!x) return; const L = [15, 30, 45, 60, 90, 120, 180, 240]; const i = L.indexOf(pzDur(x)); x.pdur = L[(i + 1) % L.length]; jTouch(x); pzPaint(); return; }
+    const card = t.closest("[data-pzt]"); if (card && !PZ.drag) { ev.stopPropagation(); PZ.pick = PZ.pick === card.dataset.pzt ? null : card.dataset.pzt; pzPaint(); return; }
+    const blk = t.closest("[data-pzb]"); if (blk && !PZ.pick) { ev.stopPropagation(); pzPop(blk.dataset.pzb, blk); return; }
+    if (t.closest("[data-pzit]")) { ev.stopPropagation(); const d = t.closest("[data-pzit]").dataset.pzit; pzClose(); try { J.sel = null; J.f.plan = true; DP.day = d; jPaintDoc(); } catch (e) {} return; }
+    if (PZ.pick) { const at = pzAt(ev.clientX, ev.clientY); const x = J.entries.get(PZ.pick); if (at && x) { pzSet(x, at.day, at.tm); toast("🗓 " + (x.t || "Task") + " → " + jDateLabel(at.day) + (at.tm ? " " + at.tm : "")); PZ.pick = null; pzPaint(); } return; }
+    if (!t.closest(".pz-pop")) { const p = R.querySelector(".pz-pop"); if (p) p.remove(); } });
+  R.addEventListener("change", ev => { const s = ev.target.closest("[data-pzcfg]"); if (!s) return; PZ.cfg[s.dataset.pzcfg] = +s.value; if (PZ.cfg.b <= PZ.cfg.a) PZ.cfg.b = PZ.cfg.a + 8; pzSaveCfg(); pzPaint(); });
+  /* mouse drag (touch uses tap-to-place, so scrolling stays natural) */
+  R.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button !== 0) return; const t = ev.target; if (t.closest("button,input,select,[data-pzest]")) return;
+    const rz = t.closest("[data-pzrz]"); const src = rz || t.closest("[data-pzt],[data-pzb]"); if (!src) return;
+    const id = rz ? rz.dataset.pzrz : (src.dataset.pzt || src.dataset.pzb); const x = J.entries.get(id); if (!x) return;
+    PZ.drag = {id, x0: ev.clientX, y0: ev.clientY, on: false, rz: !!rz, dur0: pzDur(x), el: src}; });
+  window.addEventListener("pointermove", ev => { const D = PZ.drag; if (!D || !PZ.open) return; const dx = ev.clientX - D.x0, dy = ev.clientY - D.y0;
+    if (!D.on) { if (Math.hypot(dx, dy) < 6) return; D.on = true; document.body.classList.add("pz-dragging");
+      if (!D.rz) { const g = document.createElement("div"); g.className = "pz-ghost"; g.textContent = (J.entries.get(D.id) || {}).t || "Task"; document.body.appendChild(g); D.g = g; } }
+    if (D.rz) { const blk = D.el.closest(".pz-b"); const nd = Math.max(15, Math.round((D.dur0 + dy / PZ_H() * 60) / 15) * 15); blk.style.height = (nd / 60 * PZ_H() - 2) + "px"; D.nd = nd; blk.querySelector("span").textContent = pzFmt(nd); return; }
+    D.g.style.left = ev.clientX + 12 + "px"; D.g.style.top = ev.clientY + 8 + "px";
+    const at = pzAt(ev.clientX, ev.clientY); document.querySelectorAll(".pz-col.hov").forEach(c => c.classList.remove("hov")); const hl = document.querySelector(".pz-hl"); if (hl) hl.remove();
+    if (at) { const col = document.querySelector('.pz-col[data-pzday="' + at.day + '"]'); col.classList.add("hov"); D.g.dataset.at = at.tm || "no time"; D.g.setAttribute("data-at", jDateLabel(at.day) + " " + (at.tm || "· no time"));
+      if (at.tm) { const x = J.entries.get(D.id); const m = jMin(at.tm); const s = document.createElement("i"); s.className = "pz-hl"; s.style.top = ((m - PZ.cfg.a * 60) / 60 * PZ_H()) + "px"; s.style.height = (pzDur(x) / 60 * PZ_H() - 2) + "px"; col.querySelector(".pz-cb").appendChild(s); } }
+    else D.g.setAttribute("data-at", document.elementFromPoint(ev.clientX, ev.clientY) && document.elementFromPoint(ev.clientX, ev.clientY).closest(".pz-back") ? "unschedule" : ""); });
+  window.addEventListener("pointerup", ev => { const D = PZ.drag; if (!D) return; PZ.drag = null; document.body.classList.remove("pz-dragging"); if (D.g) D.g.remove(); if (!D.on) return;
+    ev.stopPropagation(); const x = J.entries.get(D.id); if (!x) return; setTimeout(() => {}, 0);
+    if (D.rz) { if (D.nd) { pzSet(x, x.pd, x.ptm, D.nd); } pzPaint(); return; }
+    const at = pzAt(ev.clientX, ev.clientY);
+    if (at) { pzSet(x, at.day, at.tm); toast("🗓 " + (x.t || "Task") + " → " + jDateLabel(at.day) + (at.tm ? " " + at.tm : "")); }
+    else { const el = document.elementFromPoint(ev.clientX, ev.clientY); if (el && el.closest(".pz-back") && x.pd) { pzSet(x, "", ""); toast("Back to the list · " + (x.t || "Task")); } }
+    PZ.suppress = Date.now(); pzPaint(); }, true);
+  R.addEventListener("click", ev => { if (PZ.suppress && Date.now() - PZ.suppress < 300) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+}
+function pzPop(id, el) { const R = document.getElementById("pz"); const x = J.entries.get(id); if (!R || !x) return; const old = R.querySelector(".pz-pop"); if (old) old.remove();
+  const p = document.createElement("div"); p.className = "pz-pop"; const r = el.getBoundingClientRect(), rr = R.getBoundingClientRect();
+  p.innerHTML = '<b dir="auto">' + esc(x.t || "Task") + "</b><span>" + (x.pd ? esc(jDateLabel(x.pd)) + (x.ptm ? " · " + esc(x.ptm) : " · no time") : "") + " · " + pzFmt(pzDur(x)) + "</span>" +
+    '<div class="pz-pd">' + [15, 30, 45, 60, 90, 120, 180].map(m => '<button type="button" class="' + (m === pzDur(x) ? "on" : "") + '" data-pzpd="' + m + '">' + pzFmt(m) + "</button>").join("") + "</div>" +
+    '<div class="pz-pa"><button type="button" data-pzpo="open">Open task</button><button type="button" data-pzpo="tom">+1 day</button><button type="button" data-pzpo="auto">⚡ Re-plan</button><button type="button" data-pzpo="un">Unschedule</button><button type="button" data-pzpo="done">✓ Done</button></div>';
+  p.style.left = Math.min(rr.width - 300, Math.max(8, r.left - rr.left)) + "px"; p.style.top = Math.min(rr.height - 190, r.bottom - rr.top + 6) + "px"; R.appendChild(p);
+  p.addEventListener("click", ev => { ev.stopPropagation(); const d = ev.target.closest("[data-pzpd]"); if (d) { pzSet(x, x.pd, x.ptm, +d.dataset.pzpd); pzPaint(); return; }
+    const o = ev.target.closest("[data-pzpo]"); if (!o) return; const k = o.dataset.pzpo;
+    if (k === "open") { pzClose(); setTimeout(() => jOpenEntry(x.id), 30); return; }
+    if (k === "tom") pzSet(x, jpShift(x.pd || dayKey(), 1), x.ptm); if (k === "un") pzSet(x, "", ""); if (k === "auto") { pzSet(x, "", ""); pzAuto(x); }
+    if (k === "done") { x.st = "done"; x.dn = Date.now(); try { jtTrack(x); } catch (e) {} jTouch(x); toast("✓ " + (x.t || "Task")); }
+    pzPaint(); }); }
+window.addEventListener("keydown", ev => { if (!PZ.open || ev.key !== "Escape") return; ev.stopPropagation(); ev.preventDefault(); const p = document.querySelector("#pz .pz-pop"); if (p) { p.remove(); return; } if (PZ.pick) { PZ.pick = null; pzPaint(); return; } pzClose(); }, true);
+window.addEventListener("resize", () => { if (PZ.open) pzPaint(); });
+/* entry buttons: on the Tasks page and the Day page */
+function pzInject() { if (PZ.open) return;
+  const h = document.querySelector("#jr-doc .jk-head"); if (h && !h.querySelector("[data-pzopen]")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm jk-fbtn pz-open"; b.dataset.pzopen = "1"; b.innerHTML = "🗓 Plan"; b.title = "Planning mode — put tasks into days and hours"; const f = h.querySelector(".jk-fbtn"); if (f) f.before(b); else h.appendChild(b); }
+  const m = document.querySelector("#jr-doc .dp-mode"); if (m && !m.querySelector("[data-pzopen]")) { const b = document.createElement("button"); b.type = "button"; b.dataset.pzopen = "1"; b.className = "pz-open"; b.textContent = "🗓 Planning"; m.appendChild(b); } }
+new MutationObserver(() => { try { pzInject(); } catch (e) {} }).observe(document.documentElement, {childList: true, subtree: true});
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-pzopen]"); if (!b) return; ev.stopPropagation(); ev.preventDefault(); let d = null; try { if (J.f.plan && typeof DP !== "undefined" && DP.day) d = DP.day; } catch (e) {} pzOpenUI(d); }, true);
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
