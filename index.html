@@ -492,6 +492,342 @@ body.jr-orb .bk-ghost i,body.jr-orb .bk-ghost b{background:#1d1d21;border-color:
 #cn-bar{flex-wrap:wrap;max-width:min(96vw,980px)}
 @media (max-width:760px){html body #cn-bar{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;width:calc(100vw - 24px)!important;max-width:none!important;padding:8px 10px!important;border-radius:16px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;scrollbar-width:none}
   html body #cn-bar>*{flex:0 0 auto!important;width:auto!important;white-space:nowrap}html body #cn-bar .btn{min-height:36px!important;padding:0 12px!important;font-size:13px!important}html body #cn-bar>b{font-size:14px!important}}
+</style><style id="cl-css">/* ===================== CLEAR · white minimal ===================== */
+body.cl-on{overflow:hidden}
+body.cl-on :is(#jr-ol,#help-btn,.help-btn,.jr-dsedge,#orb-way,.orb-way,#cn-bar,#bk-zone){display:none!important}
+body.jr-clr #main>.jr{position:fixed!important;inset:0!important;visibility:hidden!important;pointer-events:none!important;overflow:hidden!important}
+body.jr-clr #main>.jr #pz{visibility:visible;pointer-events:auto}
+body.jr-clr #main>.jr-warnbar{display:none}
+#cl{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#424245;--mute:#6e6e73;--faint:#86868b;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--fill:rgba(0,0,0,.045);--fill2:rgba(0,0,0,.07);
+  --acc:#0071e3;--acc2:#0077ed;--accs:rgba(0,113,227,.1);--op:#ff9500;--ops:rgba(255,149,0,.12);--sys:#5856d6;--syss:rgba(88,86,214,.11);--ok:#28a745;--bad:#e5352b;--bads:rgba(229,53,43,.09);
+  --glass:rgba(255,255,255,.72);--sh1:0 1px 2px rgba(0,0,0,.05),0 1px 1px rgba(0,0,0,.03);--sh2:0 8px 30px -10px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.04);--r:14px;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;--fm:"SF Mono",ui-monospace,Menlo,"IBM Plex Mono",monospace;
+  position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:244px minmax(0,1fr);background:var(--bg);color:var(--ink);font:14px/1.45 var(--f);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;text-align:left}
+#cl.insp{grid-template-columns:244px minmax(0,1fr) 392px}
+#cl *,#cl *::before,#cl *::after{box-sizing:border-box}
+#cl :is(button,input,select,textarea){font:inherit;color:inherit;letter-spacing:inherit;margin:0;text-transform:none;text-shadow:none}
+#cl button{background:none;border:0;padding:0;cursor:pointer;border-radius:0;box-shadow:none;min-height:0;min-width:0;text-align:inherit}
+#cl :is(input,select,textarea){background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:6px 10px;min-height:32px;outline:none;box-shadow:none;width:auto}
+#cl :is(input,select,textarea):focus{border-color:var(--acc);box-shadow:0 0 0 3.5px rgba(0,113,227,.18)}
+#cl :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#cl .mono{font-family:var(--fm);font-variant-numeric:tabular-nums;letter-spacing:0}
+#cl .cl-i{width:18px;height:18px;flex:none}
+#cl kbd{font:500 11px var(--fm);color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:0 5px;background:var(--card)}
+#cl h1,#cl h2,#cl h3,#cl h4{margin:0;font-family:var(--f);color:var(--ink);text-transform:none;letter-spacing:-.015em;text-shadow:none}
+#cl p{margin:0}
+#cl em{font-style:normal}
+/* ---- sidebar (glass) ---- */
+#cl .cl-nav{display:flex;flex-direction:column;gap:6px;padding:18px 12px 14px;background:rgba(246,246,248,.78);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-right:1px solid var(--line);overflow:auto}
+#cl .cl-brand{display:flex;align-items:baseline;justify-content:space-between;padding:2px 10px 10px}
+#cl .cl-brand b{font-size:17px;font-weight:650;letter-spacing:-.02em}#cl .cl-brand span{font-size:12px;color:var(--faint)}
+#cl .cl-find{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:10px;background:var(--fill);color:var(--mute);margin-bottom:10px}
+#cl .cl-find span{flex:1}#cl .cl-find:hover{background:var(--fill2)}
+#cl .cl-secs{display:flex;flex-direction:column;gap:2px}
+#cl .cl-sec{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:10px;color:var(--ink2);font-weight:500;transition:background .15s}
+#cl .cl-sec span{flex:1}#cl .cl-sec em{font:500 12px var(--fm);color:var(--faint)}
+#cl .cl-sec:hover{background:var(--fill)}
+#cl .cl-sec.on{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}#cl .cl-sec.on .cl-i{color:var(--acc)}
+#cl .cl-navfoot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+#cl .cl-quick{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:11px;background:var(--acc);color:#fff;font-weight:600}
+#cl .cl-quick span{flex:1}#cl .cl-quick kbd{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}#cl .cl-quick:hover{background:var(--acc2)}
+#cl .cl-navrow{display:flex;align-items:center;gap:4px}
+#cl .cl-navrow button{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--mute)}#cl .cl-navrow button:hover{background:var(--fill);color:var(--ink)}
+#cl .cl-sync{font-size:11px;color:var(--faint);margin-left:auto}
+/* ---- main ---- */
+#cl .cl-main{overflow:auto;padding:30px clamp(20px,3.2vw,44px) 120px;outline:none;scroll-behavior:smooth}
+#cl .cl-main>*{max-width:1180px;margin-left:auto;margin-right:auto}
+#cl .cl-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+#cl .cl-h h1{font-size:30px;font-weight:650;line-height:1.1;letter-spacing:-.025em}
+#cl .cl-sub{color:var(--mute);margin-top:4px;font-size:14px}
+#cl .cl-hacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cl .cl-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:var(--card);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-weight:500;font-size:13px;color:var(--ink);white-space:nowrap;transition:transform .08s,background .15s}
+#cl .cl-btn .cl-i{width:16px;height:16px}
+#cl .cl-btn:hover{background:#fafafa}#cl .cl-btn:active{transform:scale(.97)}
+#cl .cl-btn.pri{background:var(--acc);color:#fff;box-shadow:0 1px 2px rgba(0,113,227,.3)}#cl .cl-btn.pri:hover{background:var(--acc2)}
+#cl .cl-btn.on{background:var(--ink);color:#fff;box-shadow:none}
+#cl .cl-btn.bad{color:var(--bad)}#cl .cl-btn.ghost{background:none;box-shadow:none}#cl .cl-btn.ghost:hover{background:var(--fill)}
+#cl .cl-btn.sm{height:28px;padding:0 10px;font-size:12.5px}#cl .cl-btn.sq{width:32px;padding:0;justify-content:center}
+#cl .cl-btn.live{background:var(--bads);color:var(--bad);box-shadow:none}
+#cl label.cl-btn input{border:0;padding:0;min-height:0;height:24px;background:none;box-shadow:none;font-size:13px;width:auto}
+#cl .cl-seg{display:inline-flex;padding:2px;border-radius:10px;background:var(--fill2);gap:2px}
+#cl .cl-seg button{height:28px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center;gap:5px;transition:background .15s}
+#cl .cl-seg button .cl-i{width:15px;height:15px}
+#cl .cl-seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+#cl .cl-seg.sm button{height:26px;padding:0 9px}#cl .cl-seg.full{display:flex}#cl .cl-seg.full button{flex:1;justify-content:center}
+#cl .cl-sel{height:32px;border-radius:999px;padding:0 30px 0 13px;font-size:13px;font-weight:500;appearance:none;-webkit-appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center/14px;border:0;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);max-width:240px}
+#cl .cl-srch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;background:var(--fill);color:var(--mute);min-width:180px}
+#cl .cl-srch input{border:0;background:none;padding:0;min-height:0;box-shadow:none;flex:1;min-width:0;color:var(--ink)}#cl .cl-srch input:focus{box-shadow:none}
+#cl .cl-empty{color:var(--mute);padding:40px 0;text-align:center}
+#cl .cl-hint{color:var(--faint);font-size:12.5px;line-height:1.5;padding:4px 2px}
+#cl .cl-backl{display:inline-flex;align-items:center;gap:2px;color:var(--acc);font-weight:500;margin-bottom:10px}#cl .cl-backl .cl-i{width:17px;height:17px}
+/* KPI strip — measured like a drawing */
+#cl .cl-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-radius:var(--r);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);margin-bottom:18px}
+#cl .cl-kpi>div{padding:14px 16px 13px;border-left:1px solid var(--line);position:relative;min-width:0}#cl .cl-kpi>div:first-child{border-left:0}
+#cl .cl-kpi span{display:block;font:600 10.5px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+#cl .cl-kpi b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin:3px 0 1px;font-variant-numeric:tabular-nums}
+#cl .cl-kpi b small{font-size:14px;color:var(--faint);font-weight:500}#cl .cl-kpi b.bad{color:var(--bad)}
+#cl .cl-kpi small{font-size:12px;color:var(--mute)}
+#cl .cl-kb{position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:var(--fill2);overflow:hidden}
+#cl .cl-kb::after{content:"";position:absolute;inset:0;width:calc(var(--p)*100%);background:var(--acc);border-radius:3px}#cl .cl-kb.over::after{background:var(--bad)}
+/* ---- TODAY ---- */
+#cl .cl-week{display:flex;gap:6px;margin:-4px 0 16px}
+#cl .cl-wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 9px;border-radius:12px;position:relative;color:var(--ink2)}
+#cl .cl-wd span{font-size:11px;color:var(--faint);font-weight:600}#cl .cl-wd b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+#cl .cl-wd i{position:absolute;left:28%;right:28%;bottom:4px;height:3px;border-radius:2px;background:var(--fill2);overflow:hidden}
+#cl .cl-wd i::after{content:"";position:absolute;inset:0;width:calc(var(--p)*100%);background:var(--ink2)}
+#cl .cl-wd:hover{background:var(--fill)}#cl .cl-wd.now b{color:var(--acc)}
+#cl .cl-wd.on{background:var(--card);box-shadow:var(--sh1),inset 0 0 0 1px var(--line)}#cl .cl-wd.on i::after{background:var(--acc)}
+#cl .cl-today{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+#cl .cl-tl{background:var(--card);border-radius:var(--r);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);max-height:calc(100vh - 330px);min-height:420px;overflow:auto;padding:14px 14px 18px 0;position:relative}
+#cl .cl-grid{position:relative;margin-left:64px;cursor:copy}
+#cl .cl-hr{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}
+#cl .cl-hr span{position:absolute;left:-58px;top:-8px;font:500 11px var(--fm);color:var(--faint)}
+#cl .cl-q{position:absolute;left:0;right:0;border-top:1px dashed rgba(0,0,0,.045)}#cl .cl-q.half{border-top:1px solid rgba(0,0,0,.05)}
+#cl .cl-lane{position:absolute;inset:0 8px 0 4px}
+#cl .cl-bk{position:absolute;display:flex;gap:8px;align-items:flex-start;padding:6px 8px 6px 7px;border-radius:9px;background:#f2f2f4;border-left:3px solid #8e8e93;cursor:grab;overflow:hidden;transition:box-shadow .15s;touch-action:none;user-select:none;-webkit-user-select:none}
+#cl .cl-bk:hover{box-shadow:var(--sh2)}#cl .cl-bk.lift{box-shadow:0 14px 34px -10px rgba(0,0,0,.35);z-index:5;cursor:grabbing;opacity:.95}
+#cl .cl-bk.k-op{background:var(--ops);border-left-color:var(--op)}#cl .cl-bk.k-sys{background:var(--syss);border-left-color:var(--sys)}
+#cl .cl-bk.doing{box-shadow:inset 0 0 0 1.5px var(--acc)}#cl .cl-bk.on{box-shadow:0 0 0 2px var(--acc)}
+#cl .cl-bk.done{opacity:.5}#cl .cl-bk.done b{text-decoration:line-through}
+#cl .cl-bkt{min-width:0;display:flex;flex-direction:column}
+#cl .cl-bkt b{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cl .cl-bkt span{font:500 11px var(--fm);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cl .cl-bk.tight{align-items:center;padding-top:0;padding-bottom:0}#cl .cl-bk.tight .cl-bkt{flex-direction:row;gap:8px;align-items:baseline}
+#cl .cl-rz{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}#cl .cl-rz::after{content:"";position:absolute;left:50%;bottom:2px;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:rgba(0,0,0,.18);opacity:0;transition:opacity .15s}
+#cl .cl-bk:hover .cl-rz::after{opacity:1}
+#cl .cl-mk{position:absolute;left:-6px;right:0;border-top:1px dotted var(--faint);pointer-events:none}
+#cl .cl-mk span{position:absolute;right:6px;top:-9px;font:500 10.5px var(--fm);color:var(--faint);background:var(--card);padding:0 4px}
+#cl .cl-now{position:absolute;left:-8px;right:0;border-top:1.5px solid var(--bad);pointer-events:none;z-index:4}
+#cl .cl-now::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+#cl .cl-now span{position:absolute;left:-60px;top:-9px;font:600 11px var(--fm);color:var(--bad);background:var(--card);padding:0 3px}
+#cl .cl-slot{position:absolute;left:0;right:8px;z-index:6;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;background:var(--card);box-shadow:var(--sh2),0 0 0 1.5px var(--acc);transform:translateY(-2px)}
+#cl .cl-slot span{font:600 12px var(--fm);color:var(--acc)}#cl .cl-slot input{flex:1;border:0;min-height:26px;padding:0;box-shadow:none}
+#cl .cl-ck{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #b0b0b5;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;margin-top:1px;transition:background .15s}
+#cl .cl-ck:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+#cl .done>.cl-ck,#cl .cl-cli.d .cl-ck{background:var(--ok);box-shadow:none}
+#cl .cl-ck.sm{width:16px;height:16px;border-radius:5px}
+#cl .cl-side{display:flex;flex-direction:column;gap:14px}
+#cl .cl-ls h3,#cl .cl-grp h3,#cl .cl-pnotes h3,#cl .cl-rvl h3,#cl details>summary{display:flex;align-items:baseline;gap:8px;font:600 11px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:0 4px 6px;list-style:none;cursor:default}
+#cl details>summary{cursor:pointer}#cl details>summary::-webkit-details-marker{display:none}
+#cl :is(h3,summary) em{font:500 11px var(--fm);letter-spacing:0;color:var(--faint)}
+#cl .cl-li{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--card);border-radius:11px;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);margin-bottom:6px;position:relative}
+#cl .cl-li.k-op{box-shadow:var(--sh1),inset 3px 0 0 var(--op),inset 0 0 0 1px var(--line)}#cl .cl-li.k-sys{box-shadow:var(--sh1),inset 3px 0 0 var(--sys),inset 0 0 0 1px var(--line)}
+#cl .cl-li.on{box-shadow:0 0 0 2px var(--acc)}#cl .cl-li.done .cl-lit b{text-decoration:line-through;color:var(--faint)}
+#cl .cl-lit{flex:1;min-width:0;display:flex;flex-direction:column}#cl .cl-lit b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cl .cl-lit span{font-size:12px;color:var(--mute)}
+#cl .cl-grip{font-style:normal;color:#c7c7cc;cursor:grab;letter-spacing:-2px;font-size:13px;padding:4px 2px;touch-action:none;user-select:none}#cl .cl-li:hover .cl-grip{color:var(--mute)}
+.cl-ghost{position:fixed;left:0;top:0;z-index:2147480700;pointer-events:none;padding:7px 12px;border-radius:10px;background:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);font:600 13px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#1d1d1f;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-ghost.ok{box-shadow:0 12px 30px -8px rgba(0,0,0,.35),0 0 0 2px #0071e3;color:#0071e3}
+/* ---- TASKS ---- */
+#cl .cl-qa{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;background:var(--card);border-radius:13px;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);margin-bottom:14px;color:var(--faint)}
+#cl .cl-qa input{flex:1;border:0;box-shadow:none;padding:0;min-height:34px;font-size:15px;background:none}
+#cl .cl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#cl .cl-thead,#cl .cl-row{display:grid;grid-template-columns:30px minmax(0,1fr) 150px 150px 110px 36px 64px;gap:10px;align-items:center}
+#cl .cl-thead{padding:0 14px 6px;font:600 10.5px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+#cl .cl-grp{margin-top:16px}
+#cl .cl-grp.late h3{color:var(--bad)}
+#cl .cl-grp>.cl-row:first-of-type{border-radius:12px 12px 0 0}#cl .cl-grp>.cl-row:last-child{border-radius:0 0 12px 12px;border-bottom:0}#cl .cl-grp>h3+.cl-row:last-child{border-radius:12px}
+#cl .cl-row{padding:9px 14px;background:var(--card);border-bottom:1px solid var(--line);cursor:default;position:relative;min-height:44px}
+#cl .cl-grp{border-radius:12px}
+#cl .cl-grp>.cl-row{box-shadow:inset 1px 0 0 var(--line),inset -1px 0 0 var(--line)}
+#cl .cl-row:hover{background:#fbfbfd}
+#cl .cl-row.k-op::before,#cl .cl-row.k-sys::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--op)}#cl .cl-row.k-sys::before{background:var(--sys)}
+#cl .cl-row.on{background:var(--accs)}#cl .cl-row.sel{background:rgba(0,113,227,.07)}
+#cl .cl-row.done .cl-rt b{text-decoration:line-through;color:var(--faint)}
+#cl .cl-row.doing .cl-rt b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:1px;animation:clPulse 1.6s infinite}
+@keyframes clPulse{50%{opacity:.35}}
+#cl .cl-rt{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap;overflow:hidden}
+#cl .cl-rt b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+#cl .cl-sub2{font:500 11px var(--fm);color:var(--faint);flex:none}
+#cl .cl-og,#cl .cl-tg{flex:none;font-size:11px;font-weight:500;padding:1px 7px;border-radius:6px;background:var(--fill);color:var(--mute);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#cl .cl-og.leg{background:#1d1d1f;color:#fff;font-family:var(--fm);font-size:10.5px}#cl .cl-og.goal{background:rgba(40,167,69,.1);color:#1d7f36}#cl .cl-og.ev{background:rgba(255,149,0,.1);color:#b36200}
+#cl .cl-rp{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cl .cl-pd{flex:none;width:8px;height:8px;border-radius:50%;background:hsl(var(--h) 62% 52%);display:inline-block}
+#cl .cl-rw,#cl .cl-rd,#cl .cl-rs{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cl .cl-rw small{color:var(--faint)}
+#cl .cl-rd.bad{color:var(--bad);font-weight:600}
+#cl .cl-rpri{display:flex;gap:2px}#cl .cl-rpri i{width:5px;height:12px;border-radius:2px;background:var(--bad);opacity:.75}
+#cl .cl-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bad);animation:clPulse 1.2s infinite}
+#cl .cl-sb{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #b0b0b5}
+#cl .cl-sb[aria-pressed=true]{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:none}
+#cl .cl-more{display:block;margin:16px auto 0;color:var(--acc);font-weight:500}
+#cl .cl-bulk{position:fixed;left:calc(50% + 122px);bottom:22px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 16px 40px -12px rgba(0,0,0,.3),0 0 0 1px var(--line);animation:clUp .25s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 300px);overflow-x:auto}
+#cl .cl-bulk[hidden]{display:none}
+#cl .cl-bulk>b{white-space:nowrap;margin-right:4px}
+#cl .cl-grab{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;background:var(--bad);color:#fff;font-weight:600;font-size:13px;cursor:grab;touch-action:none;user-select:none;white-space:nowrap}
+@keyframes clUp{from{opacity:0;transform:translate(-50%,12px)}}
+#cl-trash{position:fixed;right:0;top:50%;transform:translate(0,-50%);z-index:2147480200;width:92px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:22px 0 0 22px;background:rgba(255,59,48,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:2px dashed #ff3b30;border-right:0;color:#e5352b;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;text-align:center;animation:bkIn .3s cubic-bezier(.2,.8,.2,1);transition:width .2s,background .2s}
+#cl-trash .bk-can{font-size:30px;transition:transform .2s}#cl-trash b{font-size:22px}#cl-trash small{font-size:11px;line-height:1.3;opacity:.8}
+body.bk-dragging #cl-trash{width:130px;background:rgba(255,59,48,.14)}#cl-trash.hot{width:150px;background:#ff3b30;color:#fff;border-style:solid}#cl-trash.hot .bk-can{transform:scale(1.35) rotate(-8deg)}
+/* ---- INSPECTOR (glass) ---- */
+#cl .cl-insp{grid-column:3;overflow:auto;padding:16px 20px 40px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);border-left:1px solid var(--line);animation:clIn .28s cubic-bezier(.2,.8,.2,1)}
+#cl .cl-insp[hidden]{display:none}
+@keyframes clIn{from{opacity:0;transform:translateX(16px)}}
+#cl .cl-ih{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#cl .cl-ik{font:600 10.5px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}#cl .cl-ik.k-op{color:var(--op)}#cl .cl-ik.k-sys{color:var(--sys)}
+#cl .cl-x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--mute);background:var(--fill)}#cl .cl-x:hover{background:var(--fill2);color:var(--ink)}#cl .cl-x.sm{width:24px;height:24px;background:none}#cl .cl-x .cl-i{width:15px;height:15px}
+#cl .cl-it{width:100%;border:0;background:none;box-shadow:none;padding:4px 0;font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.2;resize:none;overflow:hidden;margin-bottom:12px}
+#cl .cl-it:focus{box-shadow:none}
+#cl .cl-timer{display:flex;align-items:center;gap:10px;margin:12px 0 6px}#cl .cl-timer span{font-size:12px;color:var(--mute)}
+#cl .cl-props{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px 10px;align-items:center;margin:16px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cl .cl-props dt{font-size:12.5px;color:var(--mute)}#cl .cl-props dd{margin:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
+#cl .cl-props :is(input,select){height:32px;font-size:13px;min-width:0}
+#cl .cl-props input[type=date]{width:140px}#cl .cl-props input[type=time]{width:96px}#cl .cl-props select{max-width:100%}
+#cl .cl-props input[data-clp=g]{flex:1;min-width:120px}
+#cl .cl-tog{display:inline-flex;align-items:center;gap:7px;font-size:13px}#cl .cl-tog input{min-height:0;width:16px;height:16px;accent-color:var(--op)}
+#cl .cl-note{color:var(--faint);font-size:11.5px}
+#cl .cl-insp h4{font:600 11px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px;display:flex;gap:8px}
+#cl .cl-cl{display:flex;flex-direction:column;gap:2px}
+#cl .cl-cli{display:flex;align-items:center;gap:8px}#cl .cl-cli input{flex:1;border:0;background:none;box-shadow:none;padding:4px 0;min-height:28px}#cl .cl-cli.d input{text-decoration:line-through;color:var(--faint)}
+#cl .cl-cladd input{width:100%;border:0;background:none;box-shadow:none;padding:4px 0 4px 24px;color:var(--mute)}
+#cl .cl-in{width:100%;resize:none;overflow:hidden;line-height:1.5;padding:10px 12px;background:var(--card)}
+#cl .cl-ifoot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;color:var(--faint);font-size:12px}
+/* ---- PROJECTS ---- */
+#cl .cl-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+#cl .cl-pc{display:flex;flex-direction:column;gap:9px;padding:16px 16px 14px;background:var(--card);border-radius:16px;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);text-align:left;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+#cl .cl-pc::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:hsl(var(--h) 62% 55%)}
+#cl .cl-pc:hover{transform:translateY(-2px);box-shadow:var(--sh2),inset 0 0 0 1px var(--line)}
+#cl .cl-pch{display:flex;align-items:center;justify-content:space-between}
+#cl .cl-pic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:hsl(var(--h) 70% 95%);font-size:16px}
+#cl .cl-pst{font-size:11.5px;font-weight:500;color:var(--mute);background:var(--fill);padding:2px 8px;border-radius:999px}
+#cl .cl-pc>b{font-size:16.5px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+#cl .cl-prog{height:5px;border-radius:5px;background:var(--fill2);overflow:hidden}#cl .cl-prog i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .4s}
+#cl .cl-pc .cl-prog i{background:hsl(var(--h) 55% 48%)}#cl .cl-prog.big{height:6px;margin-top:10px;width:min(420px,70vw)}
+#cl .cl-pcm{display:flex;gap:12px;font-size:12.5px;color:var(--mute)}#cl .cl-pcm b{color:var(--ink);font-weight:600}#cl .cl-pcm .bad,#cl .cl-pcm .bad b{color:var(--bad)}
+#cl .cl-pnx{font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cl .cl-ph{font-size:30px;font-weight:650;letter-spacing:-.025em;border:0;background:none;box-shadow:none;padding:0;width:min(640px,80vw);min-height:0}#cl .cl-ph:focus{box-shadow:none}
+#cl .cl-pcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+#cl .cl-pcols .cl-thead{display:none}
+#cl .cl-pnotes{display:flex;flex-direction:column;gap:6px;position:sticky;top:0}
+#cl .cl-nr{display:flex;flex-direction:column;gap:1px;width:100%;padding:9px 12px;border-radius:11px;text-align:left;transition:background .12s}
+#cl .cl-nr b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cl .cl-nr span{font-size:12px;color:var(--faint)}
+#cl .cl-nr small{font-size:12.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;margin-top:2px}
+#cl .cl-nr:hover{background:var(--fill)}#cl .cl-nr.on{background:var(--card);box-shadow:var(--sh1),inset 0 0 0 1px var(--line)}
+#cl .cl-pnotes .cl-nr{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+/* ---- NOTEBOOKS ---- */
+#cl .cl-nbw{display:grid;grid-template-columns:210px 300px minmax(0,1fr);gap:0;height:calc(100vh - 60px);margin:-30px calc(-1*clamp(20px,3.2vw,44px)) -120px;max-width:none!important}
+#cl .cl-nbs{padding:28px 10px;border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;gap:1px}
+#cl .cl-nbs h2{font-size:20px;font-weight:650;padding:0 10px 12px}
+#cl .cl-nbs hr{border:0;border-top:1px solid var(--line);margin:8px 10px}
+#cl .cl-nb{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px 0 calc(10px + var(--d,0)*14px);border-radius:9px;color:var(--ink2);font-weight:500}
+#cl .cl-nb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cl .cl-nb em{font:500 11.5px var(--fm);color:var(--faint)}
+#cl .cl-nb:hover{background:var(--fill)}#cl .cl-nb.on{background:var(--card);box-shadow:var(--sh1);color:var(--ink)}
+#cl .cl-nl{border-right:1px solid var(--line);overflow:auto;padding:22px 10px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.4)}
+#cl .cl-nlh{display:flex;gap:6px;padding:0 2px 10px}#cl .cl-nlh .cl-srch{flex:1;min-width:0}
+#cl .cl-noed{overflow:auto;padding:26px clamp(20px,4vw,64px) 80px;background:var(--card)}
+#cl .cl-noed.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--faint)}
+#cl .cl-noh{display:flex;align-items:center;gap:8px;margin-bottom:16px}#cl .cl-noh .cl-seg{margin-right:auto}
+#cl .cl-noh h2{font-size:20px;font-weight:650;margin-right:auto}
+#cl .cl-nt{width:100%;border:0;box-shadow:none;padding:0;font-size:28px;font-weight:650;letter-spacing:-.025em;min-height:0;background:none}#cl .cl-nt:focus{box-shadow:none}
+#cl .cl-nmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#cl .cl-nmeta :is(input,select){height:28px;font-size:12.5px;border-radius:999px;padding:0 10px;background:var(--fill);border-color:transparent}
+#cl .cl-saved{font-size:11.5px;color:var(--faint);margin-left:auto}
+#cl .cl-nb2{width:100%;border:0;box-shadow:none;padding:0;resize:none;overflow:hidden;min-height:50vh;font-size:16px;line-height:1.7;background:none;max-width:760px}#cl .cl-nb2:focus{box-shadow:none}
+#cl .cl-md{font-size:16px;line-height:1.7;max-width:760px;color:var(--ink)}
+#cl .cl-md :is(h1,h2,h3){font-size:19px;font-weight:650;margin:22px 0 8px;letter-spacing:-.015em;text-transform:none;color:var(--ink)}
+#cl .cl-md p{margin:0 0 10px}#cl .cl-md ul{padding-left:20px;margin:0 0 12px}#cl .cl-md blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--line2);color:var(--mute)}
+#cl .cl-md a{color:var(--acc)}
+#cl .only-m{display:none}
+/* ---- REVIEW ---- */
+#cl .cl-auto2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;padding:18px 20px;margin-bottom:18px;border-radius:16px;background:linear-gradient(135deg,rgba(0,113,227,.07),rgba(88,86,214,.06));box-shadow:inset 0 0 0 1px rgba(0,113,227,.12)}
+#cl .cl-auto2 b{font-size:15px}#cl .cl-auto2 p{color:var(--ink2);margin-top:4px;font-size:13.5px;line-height:1.55}
+#cl .cl-algo{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:6px}
+#cl .cl-algo li{counter-increment:a;display:flex;gap:10px;font-size:13px;color:var(--ink2);align-items:baseline}
+#cl .cl-algo li::before{content:counter(a);flex:none;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;font:600 11px var(--fm);color:var(--acc)}
+#cl .cl-algo b{font-size:13px;color:var(--ink)}
+#cl .cl-rvg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+#cl .cl-card{background:var(--card);border-radius:16px;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);padding:16px 18px}
+#cl .cl-card>h3{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:baseline;gap:8px}#cl .cl-card>h3 small{font-size:12px;color:var(--faint);font-weight:500}
+#cl .cl-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end}
+#cl .cl-bd{display:flex;flex-direction:column;align-items:center;gap:3px}
+#cl .cl-bdc{height:120px;width:100%;display:flex;gap:3px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line2)}
+#cl .cl-bdc i{width:min(14px,40%);border-radius:4px 4px 0 0;min-height:2px}#cl .cl-bdc i.pl{background:#d2d2d7}#cl .cl-bdc i.dn{background:var(--acc)}
+#cl .cl-bd b{font-size:12px;font-weight:600;margin-top:4px}#cl .cl-bd.now b{color:var(--acc)}#cl .cl-bd span{font:500 11px var(--fm);color:var(--mute)}#cl .cl-bd small{font:500 10.5px var(--fm);color:var(--faint)}
+#cl .cl-legend{font-size:12px;color:var(--faint);margin-top:12px;display:flex;align-items:center;gap:6px}
+#cl .cl-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}#cl .cl-legend i.pl{background:#d2d2d7}#cl .cl-legend i.dn{background:var(--acc);margin-left:6px}
+#cl .cl-hb{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:6px 0}
+#cl .cl-hb span{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cl .cl-hb i{height:8px;border-radius:4px;background:var(--fill);position:relative;overflow:hidden}#cl .cl-hb i::after{content:"";position:absolute;inset:0;width:calc(var(--p)*100%);border-radius:4px;background:hsl(var(--h,215) 60% 52%)}
+#cl .cl-hb b{text-align:right;font-size:12px;font-weight:500}
+#cl .cl-rvw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+#cl .cl-rvl{display:flex;flex-direction:column;gap:2px}
+#cl .cl-rvd .cl-md{max-width:none}
+/* ---- LEG ---- */
+#cl .cl-lrs{display:flex;flex-direction:column;background:var(--card);border-radius:16px;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);overflow:hidden}
+#cl .cl-lr{display:grid;grid-template-columns:84px minmax(0,1fr) 160px 56px 18px;gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+#cl .cl-lr:last-child{border-bottom:0}#cl .cl-lr:hover{background:#fbfbfd}
+#cl .cl-legno{font:600 12px var(--fm);background:var(--ink);color:#fff;border-radius:7px;padding:4px 8px;text-align:center;white-space:nowrap}
+#cl .cl-lrt{display:flex;flex-direction:column;min-width:0}#cl .cl-lrt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cl .cl-lrt span{font-size:12.5px;color:var(--mute)}
+#cl .cl-lrn{font-size:12px;color:var(--mute);text-align:right}#cl .cl-lr>.cl-i{color:#c7c7cc}
+#cl .cl-legbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}#cl .cl-legbar .cl-backl{margin:0}#cl .cl-legbar b{font-size:20px;font-weight:650;letter-spacing:-.02em}
+#cl .cl-leghost{--paper:#fff;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#0071e3;--sunk:#f5f5f7;--bad:#e5352b;--warn:#ff9500;--ok:#28a745;background:#fff;border-radius:18px;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);padding:6px 22px 20px;max-width:none!important}
+/* ---- palette + theme ---- */
+.cl-pal{position:fixed;inset:0;z-index:2147480900;background:rgba(0,0,0,.18);display:flex;justify-content:center;padding-top:14vh;animation:clFade .15s}
+@keyframes clFade{from{opacity:0}}
+.cl-palb{width:min(620px,calc(100vw - 24px));max-height:62vh;display:flex;flex-direction:column;border-radius:18px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);box-shadow:0 30px 80px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#1d1d1f;animation:clPop .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes clPop{from{transform:scale(.97);opacity:0}}
+.cl-palb label{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.07);color:#86868b}
+.cl-palb .cl-i{width:20px;height:20px}
+.cl-palb input{flex:1;border:0!important;background:none!important;box-shadow:none!important;font-size:18px!important;outline:none;color:#1d1d1f;padding:0;min-height:0}
+.cl-palr{overflow:auto;padding:6px}
+.cl-palr button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:9px 12px;border-radius:10px;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.cl-palr button b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cl-palr button span{font-size:12px;color:#86868b;white-space:nowrap}
+.cl-palr button.on{background:#0071e3;color:#fff}.cl-palr button.on span{color:rgba(255,255,255,.8)}
+.cl-palf{margin:0;padding:8px 14px;border-top:1px solid rgba(0,0,0,.06);font-size:11.5px;color:#86868b;display:flex;gap:10px;align-items:center}
+.cl-palf kbd{font:500 11px ui-monospace,monospace;border:1px solid rgba(0,0,0,.12);border-radius:5px;padding:0 5px}
+.cl-palr .cl-hint{padding:14px;color:#86868b}
+.cl-thm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+body.jr-clr .bk-toast{background:#1d1d1f;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;z-index:2147480800}
+body.jr-clr .toast{z-index:2147480800}
+/* ---- phone ---- */
+@media (max-width:760px){
+  #cl,#cl.insp{grid-template-columns:minmax(0,1fr)}
+  #cl .cl-nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:8;flex-direction:row;padding:5px;border-radius:22px;border:0;box-shadow:0 10px 30px -10px rgba(0,0,0,.25),0 0 0 1px var(--line);overflow:visible;background:rgba(250,250,252,.82)}
+  #cl .cl-brand,#cl .cl-navfoot .cl-quick{display:none}
+  #cl .cl-secs{flex-direction:row;flex:1;gap:0}
+  #cl .cl-sec{flex:1;flex-direction:column;height:50px;gap:2px;padding:0;justify-content:center;border-radius:16px;font-size:10px}
+  #cl .cl-sec span{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#cl .cl-sec em{display:none}#cl .cl-sec .cl-i{width:22px;height:22px}
+  #cl .cl-find{position:fixed;top:calc(10px + env(safe-area-inset-top));right:56px;width:38px;height:38px;padding:0;justify-content:center;border-radius:50%;margin:0;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line)}
+  #cl .cl-find span,#cl .cl-find kbd{display:none}
+  #cl .cl-navfoot{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;margin:0;padding:0}
+  #cl .cl-navrow button[data-cla=lock],#cl .cl-sync{display:none}
+  #cl .cl-navrow button{width:38px;height:38px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line)}
+  #cl .cl-main{padding:calc(14px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
+  #cl .cl-h{padding-right:96px;margin-bottom:14px}#cl .cl-h h1{font-size:25px}#cl .cl-hacts{width:100%}
+  #cl .cl-kpi{grid-template-columns:1fr 1fr}#cl .cl-kpi>div:nth-child(3){border-left:0}#cl .cl-kpi>div:nth-child(n+3){border-top:1px solid var(--line)}#cl .cl-kpi b{font-size:20px}
+  #cl .cl-today,#cl .cl-pcols,#cl .cl-rvg,#cl .cl-rvw,#cl .cl-auto2{grid-template-columns:minmax(0,1fr)}
+  #cl .cl-tl{max-height:62vh;min-height:300px}
+  #cl .cl-thead{display:none}
+  #cl .cl-row{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"c t t" ". p w" ". d s";row-gap:2px;padding:10px 12px}
+  #cl .cl-row>:first-child{grid-area:c}#cl .cl-rt{grid-area:t;flex-wrap:wrap}#cl .cl-rt b{white-space:normal}#cl .cl-rp{grid-area:p;font-size:12px}#cl .cl-rw{grid-area:w;text-align:right}#cl .cl-rd{grid-area:d}#cl .cl-rs{grid-area:s;text-align:right}#cl .cl-rpri{display:none}
+  #cl .cl-bar{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 2px;scrollbar-width:none}#cl .cl-bar>*{flex:none}
+  #cl .cl-insp{position:fixed;inset:0;z-index:9;grid-column:auto;padding:calc(14px + env(safe-area-inset-top)) 18px 40px;border:0;background:rgba(255,255,255,.94);animation:clSheet .32s cubic-bezier(.2,.8,.2,1)}
+  @keyframes clSheet{from{transform:translateY(40px);opacity:0}}
+  #cl .cl-bulk{left:50%;bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}
+  #cl .cl-nbw{grid-template-columns:minmax(0,1fr);height:auto;margin:0}
+  #cl .cl-nbs{flex-direction:row;overflow-x:auto;padding:0 0 8px;border:0;gap:4px;scrollbar-width:none}#cl .cl-nbs h2,#cl .cl-nbs hr{display:none}
+  #cl .cl-nb{flex:none;padding:0 12px;background:var(--fill);border-radius:999px}#cl .cl-nb.on{background:var(--ink);color:#fff}#cl .cl-nb.on em{color:rgba(255,255,255,.7)}
+  #cl .cl-nl{border:0;padding:6px 0;background:none}
+  #cl .cl-nbw.has .cl-nbs,#cl .cl-nbw.has .cl-nl{display:none}
+  #cl .cl-noed{border-radius:16px;padding:16px;min-height:70vh}#cl .only-m{display:inline-flex}
+  #cl .cl-lr{grid-template-columns:72px minmax(0,1fr) 40px;gap:10px}#cl .cl-lr .cl-prog,#cl .cl-lr>.cl-i{display:none}
+  #cl .cl-leghost{padding:4px 8px 14px;margin:0 -8px}
+  #cl .cl-ph{font-size:24px}
+  #cl-trash{width:74px;min-height:160px}
+}
+@media (prefers-reduced-motion:reduce){#cl *,.cl-pal,.cl-palb{animation:none!important;transition:none!important}}
+
+#cl .cl-main[data-sec=notes]{padding:0}#cl .cl-main[data-sec=notes] .cl-nbw{height:100vh;margin:0}
+#cl .cl-insp .cl-seg button{white-space:nowrap;padding:0 6px;font-size:12.5px}
+#cl.insp .cl-thead,#cl.insp .cl-row{grid-template-columns:28px minmax(0,1fr) 130px 128px 96px}
+#cl.insp :is(.cl-row,.cl-thead)>:nth-child(n+6){display:none}
+@media (max-width:1180px){#cl.insp{grid-template-columns:72px minmax(0,1fr) 380px}#cl.insp .cl-nav .cl-sec span,#cl.insp .cl-nav .cl-sec em,#cl.insp .cl-brand,#cl.insp .cl-find span,#cl.insp .cl-find kbd,#cl.insp .cl-quick span,#cl.insp .cl-quick kbd,#cl.insp .cl-sync{display:none}#cl.insp .cl-sec,#cl.insp .cl-find,#cl.insp .cl-quick{justify-content:center;padding:0}#cl.insp .cl-navrow{flex-direction:column}}
+@media (max-width:760px){
+  #cl .cl-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:none!important}
+  #cl .cl-nav::before{content:"";position:absolute;inset:0;border-radius:22px;background:rgba(250,250,252,.84);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);z-index:-1}
+  #cl .cl-sec span{font-size:0}#cl .cl-sec span::after{content:attr(data-s);font-size:10px}
+  #cl .cl-main[data-sec=notes]{padding:calc(60px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
+  #cl .cl-main[data-sec=notes] .cl-nbw{height:auto;margin:0;display:flex;flex-direction:column;gap:8px}
+  #cl .cl-nl{overflow:visible}#cl .cl-nbw:not(.has) .cl-noed{display:none}
+}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -10969,7 +11305,7 @@ async function cabPickCover(id, isProj) {
 let cabRW = window.innerWidth;
 window.addEventListener("resize", () => { const w = window.innerWidth; if ((w <= 1100) !== (cabRW <= 1100) && S.view === "journal" && jDos()) { cabRW = w; jPaintList(); jPaintDoc(); } else cabRW = w; });
 
-function jCy() { const t = jThemeGet(); return t !== "warm" && t !== "mil" && t !== "dossier" && t !== "studio" && t !== "orbit"; }
+function jCy() { const t = jThemeGet(); return t !== "warm" && t !== "mil" && t !== "dossier" && t !== "studio" && t !== "orbit" && t !== "clear"; }
 function jCyAlert(title, sub) {
   if (!jCy()) return "";
   return '<div class="jr-alert" aria-hidden="true"><svg viewBox="0 0 74 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M37 4 71 62H3z"/><path d="M37 16 61 56H13z" stroke-width="1.5" opacity=".6"/><path d="M37 26v16" stroke-width="5" stroke-linecap="round"/><circle cx="37" cy="50" r="3" fill="currentColor" stroke="none"/></svg><b>' + esc(title) + '</b><span class="lnk">' + esc(sub) + '</span><span class="ld"><span>SCANNING</span><i></i><span>64%</span></span></div>';
@@ -15924,7 +16260,7 @@ function jMoreMenu() {
     '<div class="row">' + (pin ? '<button class="btn sm" data-m="pin">Change PIN</button><button class="btn sm" data-m="nopin">Turn off PIN</button>' : '<button class="btn sm" data-m="pin">Set PIN</button>') + "</div>" +
     (pin ? '<label class="field"><span>Lock automatically</span><select class="inp" id="jm-lock">' + [[0, "Immediately when the page goes to the background"], [1, "After 1 min of inactivity"], [5, "After 5 min of inactivity"], [15, "After 15 min of inactivity"], [60, "After an hour of inactivity"], [-1, "Don't lock automatically"]].map(([v, n]) => '<option value="' + v + '"' + (lock === v ? " selected" : "") + ">" + n + "</option>").join("") + "</select></label>" : "") +
     '<p class="muted" style="margin:0;font-size:12px">To enter — triple-tap the «Лексикон» logo. To hide quickly — the «Hide» button or Esc.</p></div>' +
-    '<div class="panel stackcol" style="padding:14px;gap:10px"><b>Appearance</b><div class="idx-switch" role="group" aria-label="Journal appearance" style="margin:0;grid-template-columns:repeat(2,1fr)"><button data-m="th-cy" aria-pressed="' + (jCy() && !["stark", "holo"].includes(jThemeGet())) + '">Cyberdeck</button><button data-m="th-stark" aria-pressed="' + (jThemeGet() === "stark") + '">Workshop</button><button data-m="th-holo" aria-pressed="' + (jThemeGet() === "holo") + '">Hologram</button><button data-m="th-mil" aria-pressed="' + (jThemeGet() === "mil") + '">Archive</button><button data-m="th-dos" aria-pressed="' + (jThemeGet() === "dossier") + '">Dossier · folders</button><button data-m="th-warm" aria-pressed="' + (jThemeGet() === "warm") + '">Warm notebook</button><button data-m="th-stu" aria-pressed="' + (jThemeGet() === "studio") + '">Studio · mono glass</button><button data-m="th-orb" aria-pressed="' + (jThemeGet() === "orbit") + '">Orbit · radial</button></div>' +
+    '<div class="panel stackcol" style="padding:14px;gap:10px"><b>Appearance</b><div class="idx-switch" role="group" aria-label="Journal appearance" style="margin:0;grid-template-columns:repeat(2,1fr)"><button data-m="th-cy" aria-pressed="' + (jCy() && !["stark", "holo"].includes(jThemeGet())) + '">Cyberdeck</button><button data-m="th-stark" aria-pressed="' + (jThemeGet() === "stark") + '">Workshop</button><button data-m="th-holo" aria-pressed="' + (jThemeGet() === "holo") + '">Hologram</button><button data-m="th-mil" aria-pressed="' + (jThemeGet() === "mil") + '">Archive</button><button data-m="th-dos" aria-pressed="' + (jThemeGet() === "dossier") + '">Dossier · folders</button><button data-m="th-warm" aria-pressed="' + (jThemeGet() === "warm") + '">Warm notebook</button><button data-m="th-stu" aria-pressed="' + (jThemeGet() === "studio") + '">Studio · mono glass</button><button data-m="th-orb" aria-pressed="' + (jThemeGet() === "orbit") + '">Orbit · radial</button><button data-m="th-clr" aria-pressed="' + (jThemeGet() === "clear") + '">Clear · white minimal</button></div>' +
     '<div class="row"><button class="btn sm" id="jm-types">Entry types…</button></div><label class="row" style="gap:8px;align-items:center;flex-wrap:nowrap;font-size:14px"><input type="checkbox" id="jm-greet"' + (J.meta.settings && J.meta.settings.greet === false ? "" : " checked") + '> Welcome screen on entry</label>' +
     '<label class="row" style="gap:8px;align-items:center;flex-wrap:nowrap;font-size:14px"><input type="checkbox" id="jm-autofs"' + (lsGet("lx:autofs") === "1" ? " checked" : "") + '> Open in full screen (after the first tap)</label>' +
     '<label class="field"><span>Name for the greeting</span><input class="inp" id="jm-name" value="' + esc(jUserName()) + '" placeholder="Can be left empty" maxlength="40"></label></div>' +
@@ -15942,7 +16278,7 @@ function jMoreMenu() {
       if (k === "pin") { close(); jPinDialog(); }
       else if (k === "nopin") { J.meta.pin = null; jMarkMeta(); close(); toast("PIN turned off"); }
       else if (k === "json") jExportJSON(); else if (k === "md") jExportMD();
-      else if (/^th-/.test(k)) { jThemeSet({"th-cy": "cyber", "th-stark": "stark", "th-holo": "holo", "th-mil": "mil", "th-dos": "dossier", "th-warm": "warm", "th-stu": "studio", "th-orb": "orbit"}[k]); close(); render(); }
+      else if (/^th-/.test(k)) { jThemeSet({"th-cy": "cyber", "th-stark": "stark", "th-holo": "holo", "th-mil": "mil", "th-dos": "dossier", "th-warm": "warm", "th-stu": "studio", "th-orb": "orbit", "th-clr": "clear"}[k]); close(); render(); }
     });
   });
 }
@@ -22122,6 +22458,413 @@ document.addEventListener("pointerdown", ev => { if (ev.pointerType === "mouse" 
   addEventListener("pointermove", mv); addEventListener("pointerup", off); }, true);
 /* a "Select all" right in the Tasks header, next to Select */
 { const _pt2 = jPaintTasks; jPaintTasks = function (el) { const r = _pt2.apply(this, arguments); try { const sb = el.querySelector('.jk-head [data-cn="mode"]'); if (sb && !el.querySelector(".jk-head [data-bk=all]")) sb.insertAdjacentHTML("afterend", '<button type="button" class="btn sm jk-fbtn" data-bk="all" title="Select every task this filter shows">☑ All</button>'); } catch (e) {} return r; }; }
+
+/* =====================================================================
+   CLEAR — white minimal theme. One calm shell over the journal data:
+   Today · Tasks · Projects · Notebooks · Weekly review · LEG 1.
+   Everything reads and writes the same entries; nothing here is a copy.
+   ===================================================================== */
+var CL = (() => { const d = {sec: "today", day: null, tid: null, proj: null, nb: "all", nid: null, q: "", tw: "open", tpr: "all", tsrc: "", lim: 250, selOn: false, rv: null, leg: null, pf: "active", nq: "", pv: false, done: false};
+  try { const s = JSON.parse(localStorage.getItem("lx:cl") || "{}"); for (const k of ["sec", "tw", "tpr", "tsrc", "nb", "pf"]) if (s[k] != null) d[k] = s[k]; } catch (e) {} d.sel = new Set(); return d; })();
+function clSave() { try { const {sec, tw, tpr, tsrc, nb, pf} = CL; localStorage.setItem("lx:cl", JSON.stringify({sec, tw, tpr, tsrc, nb, pf})); } catch (e) {} }
+function clOn() { try { return S.view === "journal" && J.unlocked && J.meta && jThemeGet() === "clear"; } catch (e) { return false; } }
+const CL_IC = {
+  today: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  tasks: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  projects: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+  notes: '<path d="M6 3.5h9l3 3v14H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/>',
+  review: '<path d="M4 19.5V10M9.3 19.5V5M14.6 19.5v-7M20 19.5V8"/>',
+  leg: '<path d="M5 4v16M5 6h10l-2 3 2 3H5"/><circle cx="17.5" cy="17.5" r="2"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>', plus: '<path d="M12 5v14M5 12h14"/>', chev: '<path d="m9 6 6 6-6 6"/>', back: '<path d="m15 6-6 6 6 6"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>', more: '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>', lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  plan: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>', trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
+  sel: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8"/>', edit: '<path d="M5 19h4L19 9l-4-4L5 15z"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>', cmd: '<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>'};
+const clI = (k, cls) => '<svg class="cl-i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (CL_IC[k] || "") + "</svg>";
+const CL_SEC = [["today", "Today", "1"], ["tasks", "Tasks", "2"], ["projects", "Projects", "3"], ["notes", "Notebooks", "4"], ["review", "Weekly review", "5"], ["leg", "LEG 1", "6"]];
+/* ---------- small data helpers ---------- */
+const clT = id => { const e = id && J.entries.get(id); return e && !e.del ? e : null; };
+const clKind = t => t.rp ? "sys" : jOpk(t) ? "op" : "";
+const clHue = p => p && p.color != null && !isNaN(+p.color) ? +p.color : 215;
+const clPDot = p => p ? '<i class="cl-pd" style="--h:' + clHue(p) + '"></i>' : "";
+const clHM = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(Math.round(m) % 60).padStart(2, "0");
+const clDur = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? " " + r + "m" : "") : r + "m"; };
+const clDay = (d, long) => d ? (long ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"}) : jDateLabel(d)) : "";
+function clOrigin(t) { return (t.g || []).map(g => { let m; if ((m = g.match(/^LEG(\d{3,})$/))) return '<span class="cl-og leg">LEG ' + m[1] + "</span>"; if ((m = g.match(/^goal-(.+)$/))) return '<span class="cl-og goal">◎ ' + esc(m[1].replace(/-/g, " ")) + "</span>"; if ((m = g.match(/^ev-(.+)$/))) return '<span class="cl-og ev">◇ ' + esc(m[1].replace(/-/g, " ")) + "</span>"; return ""; }).join(""); }
+function clTags(t) { return (t.g || []).filter(g => !/^(LEG\d{3,}|prj-.+|goal-.+|ev-.+)$/.test(g)); }
+function clLate(t, today) { return t.st !== "done" && ((t.due && t.due < today) || (t.pd && t.pd < today)); }
+function clAllTasks() { return jtAll(); }
+/* ---------- shell ---------- */
+function clPaint() { if (!clOn()) { clHide(); return; } document.body.classList.add("cl-on");
+  let R = document.getElementById("cl");
+  if (!R) { R = document.createElement("div"); R.id = "cl"; R.className = "cl"; document.body.append(R);
+    R.innerHTML = '<aside class="cl-nav" aria-label="Sections"></aside><main class="cl-main" id="cl-main" tabindex="-1"></main><aside class="cl-insp" id="cl-insp" aria-label="Task details" hidden></aside><div class="cl-bulk" id="cl-bulk" hidden></div>';
+    clWire(R); }
+  clNav(); clMain(); clInsp(); }
+function clHide() { const R = document.getElementById("cl"); if (R) R.remove(); document.body.classList.remove("cl-on"); const z = document.getElementById("cl-trash"); if (z) z.remove(); }
+function clNav() { const N = document.querySelector("#cl .cl-nav"); if (!N) return; const today = dayKey(); const T = clAllTasks();
+  const cnt = {today: T.filter(t => t.st !== "done" && (t.pd === today || t.due === today || clLate(t, today))).length, tasks: T.filter(t => t.st !== "done").length, projects: jProjects().filter(p => !p.del && (p.status || "active") !== "done").length, notes: jLive().length, review: "", leg: legPlansAll().length};
+  const sync = (() => { try { const b = document.querySelector(".lx-sync,#lx-sync"); return b ? b.textContent.trim() : ""; } catch (e) { return ""; } })();
+  N.innerHTML = '<div class="cl-brand"><b>Lexicon</b><span>' + esc(new Date().toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"})) + "</span></div>" +
+    '<button type="button" class="cl-find" data-cla="palette">' + clI("search") + "<span>Search or jump</span><kbd>⌘K</kbd></button>" +
+    '<nav class="cl-secs">' + CL_SEC.map(([k, n, key]) => '<button type="button" class="cl-sec' + (CL.sec === k ? " on" : "") + '" data-clsec="' + k + '" title="' + n + " (" + key + ')">' + clI(k) + '<span data-s="' + ({review: "Review", notes: "Notes"}[k] || n) + '">' + n + "</span><em>" + (cnt[k] === "" ? "" : cnt[k]) + "</em></button>").join("") + "</nav>" +
+    '<div class="cl-navfoot"><button type="button" class="cl-quick" data-cla="newtask">' + clI("plus") + "<span>New task</span><kbd>N</kbd></button>" +
+    '<div class="cl-navrow"><button type="button" data-cla="theme" title="Appearance">' + clI("more") + '</button><button type="button" data-cla="lock" title="Hide the journal">' + clI("lock") + "</button>" + (sync ? '<span class="cl-sync">' + esc(sync) + "</span>" : "") + "</div></div>"; }
+function clHead(title, sub, acts) { return '<header class="cl-h"><div><h1>' + title + "</h1>" + (sub ? '<p class="cl-sub">' + sub + "</p>" : "") + '</div><div class="cl-hacts">' + (acts || "") + "</div></header>"; }
+function clMain() { const M = document.getElementById("cl-main"); if (!M) return; const keep = clKeepFocus(M);
+  M.dataset.sec = CL.sec; try { M.innerHTML = ({today: clToday, tasks: clTasks, projects: clProjects, notes: clNotes, review: clReview, leg: clLeg}[CL.sec] || clToday)(); } catch (e) { console.error(e); M.innerHTML = '<p class="cl-empty">Something went wrong here: ' + esc(e.message) + "</p>"; }
+  if (CL.sec === "leg") clLegMount(); clAfter(M); clRestoreFocus(keep); clBulk(); }
+function clKeepFocus(M) { const a = document.activeElement; if (!a || !M.contains(a) || !a.id) return null; return {id: a.id, s: a.selectionStart, e: a.selectionEnd}; }
+function clRestoreFocus(k) { if (!k) return; const a = document.getElementById(k.id); if (!a) return; a.focus(); try { if (k.s != null) a.setSelectionRange(k.s, k.e); } catch (e) {} }
+function clAfter(M) { M.querySelectorAll("textarea.cl-auto").forEach(clGrow); if (CL.sec === "today") { const n = M.querySelector(".cl-now"); const sc = M.querySelector(".cl-tl"); const f = M.querySelector(".cl-bk"); if (sc && !CL._scrolled) { CL._scrolled = true; const tops = [n, f].filter(Boolean).map(x => x.offsetTop); sc.scrollTop = tops.length ? Math.max(0, Math.min(...tops) - 60) : 0; } } }
+function clGrow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+var CL_T = 0; function clSoon() { clearTimeout(CL_T); CL_T = setTimeout(() => { if (!clOn()) return; const a = document.activeElement; const main = document.getElementById("cl-main");
+  if (a && main && main.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox") { CL_T = setTimeout(clSoon, 1500); return; } clNav(); clMain(); }, 120); }
+function clGo(sec, extra) { if (sec !== CL.sec && !["today", "tasks", "projects"].includes(sec)) CL.tid = null; CL.sec = sec; Object.assign(CL, extra || {}); CL.sel.clear(); CL.selOn = false; CL.lim = 250; CL._scrolled = false; clSave(); clNav(); clMain(); clInsp(); const M = document.getElementById("cl-main"); if (M) M.scrollTop = 0; }
+
+/* =========================== TODAY =========================== */
+const CL_HH = 64; /* px per hour — the drawing scale */
+function clDayBlocks(day) { const out = [];
+  for (const t of clAllTasks()) { if (t.pd !== day || jMin(t.ptm) == null) continue; const s = jMin(t.ptm); out.push({s, e: s + Math.max(15, +t.pdur || 30), t}); }
+  out.sort((a, b) => a.s - b.s || b.e - a.e); const lanes = [];
+  for (const b of out) { let i = lanes.findIndex(end => end <= b.s); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = b.e; b.lane = i; }
+  for (const b of out) b.of = Math.max(1, ...out.filter(o => o.s < b.e && o.e > b.s).map(o => o.lane + 1)); return out; }
+function clToday() { const day = CL.day || dayKey(), today = dayKey(); const T = clAllTasks(); const bl = clDayBlocks(day);
+  const cfg = (typeof PZ !== "undefined" && PZ.cfg) || {a: 7, b: 22, cap: 480};
+  let h0 = cfg.a, h1 = cfg.b; for (const b of bl) { h0 = Math.min(h0, Math.floor(b.s / 60)); h1 = Math.max(h1, Math.ceil(b.e / 60)); } h1 = Math.min(24, Math.max(h1, h0 + 6));
+  const de = jpDayE(day); const marks = ((de && de.items) || []).filter(x => jMin(x.tm) != null && x.st !== "plan");
+  const anyT = T.filter(t => t.pd === day && jMin(t.ptm) == null && t.st !== "done");
+  const dueT = T.filter(t => t.due === day && t.pd !== day && t.st !== "done");
+  const late = day === today ? T.filter(t => clLate(t, today) && t.pd !== day && t.due !== day) : [];
+  const doneT = T.filter(t => t.st === "done" && (t.pd === day || t.due === day || (t.dn && dayKey(t.dn) === day)));
+  const planned = bl.filter(b => b.t.st !== "done").reduce((s, b) => s + (b.e - b.s), 0) + anyT.reduce((s, t) => s + (+t.pdur || 30), 0);
+  let tracked = 0; try { const T0 = new Date(day + "T00:00:00").getTime(); for (const x of jpSessions(day)) tracked += x.e - x.s0; void T0; } catch (e) {}
+  const totDay = new Set([...bl.map(b => b.t), ...anyT, ...dueT, ...doneT]).size;
+  const free = cfg.cap - planned, load = Math.min(1.4, planned / cfg.cap);
+  const isToday = day === today; const nowM = (() => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); })();
+  /* the drawing */
+  let grid = "";
+  for (let h = h0; h <= h1; h++) { grid += '<div class="cl-hr" style="top:' + ((h - h0) * CL_HH) + 'px"><span>' + String(h).padStart(2, "0") + ":00</span></div>"; if (h < h1) for (const q of [15, 30, 45]) grid += '<div class="cl-q' + (q === 30 ? " half" : "") + '" style="top:' + ((h - h0) * CL_HH + q / 60 * CL_HH) + 'px"></div>'; }
+  const y = m => (m - h0 * 60) / 60 * CL_HH;
+  const blocks = bl.map(b => { const t = b.t, k = clKind(t), p = jProject(t.pr); const H = Math.max(18, y(b.e) - y(b.s) - 2); const w = 100 / b.of;
+    return '<div class="cl-bk' + (k ? " k-" + k : "") + (t.st === "done" ? " done" : "") + (t.st === "doing" ? " doing" : "") + (H < 40 ? " tight" : "") + (CL.tid === t.id ? " on" : "") + '" data-clbk="' + t.id + '" style="top:' + (y(b.s) + 1) + "px;height:" + H + "px;left:calc(" + (b.lane * w) + "% + 2px);width:calc(" + w + '% - 4px)">' +
+      '<button type="button" class="cl-ck" data-clck="' + t.id + '" aria-label="Done">' + (t.st === "done" ? "✓" : "") + '</button><div class="cl-bkt"><b dir="auto">' + esc(t.t || "Task") + "</b><span>" + clHM(b.s) + "–" + clHM(b.e) + " · " + clDur(b.e - b.s) + (p ? " · " + esc(p.name) : "") + '</span></div><i class="cl-rz" data-clrz="' + t.id + '" aria-hidden="true"></i></div>'; }).join("");
+  const mk = marks.map(x => '<div class="cl-mk" style="top:' + y(jMin(x.tm)) + 'px"><span>' + esc(x.tm) + " " + esc(x.t || x.ty || "") + "</span></div>").join("");
+  const now = isToday && nowM >= h0 * 60 && nowM <= h1 * 60 ? '<div class="cl-now" style="top:' + y(nowM) + 'px"><span>' + clHM(nowM) + "</span></div>" : "";
+  const li = (t, extra) => { const k = clKind(t), p = jProject(t.pr); return '<div class="cl-li' + (k ? " k-" + k : "") + (t.st === "done" ? " done" : "") + (CL.tid === t.id ? " on" : "") + '" data-cldrag="' + t.id + '"><button type="button" class="cl-ck" data-clck="' + t.id + '" aria-label="Done">' + (t.st === "done" ? "✓" : "") + '</button><button type="button" class="cl-lit" data-cltask="' + t.id + '"><b dir="auto">' + esc(t.t || "Task") + "</b><span>" + [extra, p ? p.name : "", t.pdur ? clDur(+t.pdur) : ""].filter(Boolean).map(esc).join(" · ") + '</span></button><i class="cl-grip" title="Drag onto the timeline">⋮⋮</i></div>'; };
+  const sec = (n, L, ex) => L.length ? '<section class="cl-ls"><h3>' + n + "<em>" + L.length + "</em></h3>" + L.map(t => li(t, ex ? ex(t) : "")).join("") + "</section>" : "";
+  const wk = Array.from({length: 7}, (_, i) => { const k = jpShift(pzMon(day), i); const L = (() => { try { return pzLoad(k); } catch (e) { return 0; } })(); const dd = new Date(k + "T12:00:00");
+    return '<button type="button" class="cl-wd' + (k === day ? " on" : "") + (k === today ? " now" : "") + '" data-clday="' + k + '"><span>' + dd.toLocaleDateString("en-GB", {weekday: "narrow"}) + "</span><b>" + dd.getDate() + '</b><i style="--p:' + Math.min(1, L / cfg.cap) + '"></i></button>'; }).join("");
+  return clHead(esc(clDay(day, true)), isToday ? "Today" : jDateLabel(day),
+      '<div class="cl-seg sm"><button type="button" data-clday="' + jpShift(day, -1) + '" aria-label="Previous day">' + clI("back") + '</button><button type="button" data-clday="' + today + '"' + (isToday ? ' aria-pressed="true"' : "") + '>Today</button><button type="button" data-clday="' + jpShift(day, 1) + '" aria-label="Next day">' + clI("chev") + "</button></div>" +
+      '<button type="button" class="cl-btn" data-cla="planning">' + clI("plan") + 'Planning</button><button type="button" class="cl-btn pri" data-cla="newtask">' + clI("plus") + "Task</button>") +
+    '<div class="cl-week">' + wk + "</div>" +
+    '<div class="cl-kpi"><div><span>Planned</span><b>' + clDur(planned) + "</b><small>of " + clDur(cfg.cap) + ' capacity</small><i class="cl-kb' + (load > 1 ? " over" : "") + '" style="--p:' + Math.min(1, load) + '"></i></div>' +
+      "<div><span>" + (free >= 0 ? "Free" : "Over") + "</span><b" + (free < 0 ? ' class="bad"' : "") + ">" + clDur(Math.abs(free)) + "</b><small>" + (free >= 0 ? "still open for planning" : "more than you have") + "</small></div>" +
+      "<div><span>Done</span><b>" + doneT.length + "<small> / " + totDay + "</small></b><small>tasks of this day</small></div>" +
+      "<div><span>Tracked</span><b>" + clDur(tracked / 60e3) + "</b><small>real time on tasks</small></div></div>" +
+    '<div class="cl-today"><div class="cl-tl" id="cl-tl"><div class="cl-grid" data-clgrid data-h0="' + h0 + '" style="height:' + ((h1 - h0) * CL_HH) + 'px">' + grid + mk + '<div class="cl-lane">' + blocks + "</div>" + now + "</div></div>" +
+    '<div class="cl-side">' + (late.length ? sec("Overdue", late, t => "since " + jDateLabel(t.due && t.due < today ? t.due : t.pd)) : "") + sec("Today · any time", anyT) + sec("Deadline today", dueT, () => "deadline") +
+      (!late.length && !anyT.length && !dueT.length ? '<p class="cl-hint">Nothing waiting without a time. Click an empty slot on the timeline to put a task there, or drag tasks here from Planning.</p>' : '<p class="cl-hint">Drag a task by ⋮⋮ onto the timeline to give it a time. Drag a block to move it, its lower edge to change the length.</p>') +
+      (doneT.length ? '<details class="cl-ls dn"><summary>Done <em>' + doneT.length + "</em></summary>" + doneT.map(t => li(t)).join("") + "</details>" : "") + "</div></div>"; }
+/* timeline gestures: move / resize a block, drop a list task, tap an empty slot to add */
+function clTlMin(grid, clientY) { const r = grid.getBoundingClientRect(); const h0 = +grid.dataset.h0; return Math.max(0, Math.min(1440 - 15, Math.round(((clientY - r.top) / CL_HH * 60 + h0 * 60) / 15) * 15)); }
+function clTlDown(ev) { const grid = ev.target.closest("[data-clgrid]"); const rz = ev.target.closest("[data-clrz]"), bk = ev.target.closest("[data-clbk]"), dr = ev.target.closest("[data-cldrag] .cl-grip");
+  if (ev.target.closest("[data-clck]")) return;
+  if (rz || bk) { const id = (rz || bk).dataset[rz ? "clrz" : "clbk"]; const t = clT(id); if (!t) return; const el = ev.target.closest(".cl-bk"); const g = el.closest("[data-clgrid]");
+    const y0 = ev.clientY, s0 = jMin(t.ptm), d0 = Math.max(15, +t.pdur || 30); let moved = false; ev.preventDefault();
+    const mv = e => { const dm = Math.round((e.clientY - y0) / CL_HH * 60 / 15) * 15; if (Math.abs(e.clientY - y0) > 4) moved = true; if (!moved) return;
+      if (rz) { const nd = Math.max(15, d0 + dm); el.style.height = (nd / 60 * CL_HH - 2) + "px"; el.dataset.v = nd; el.querySelector(".cl-bkt span").textContent = clHM(s0) + "–" + clHM(s0 + nd) + " · " + clDur(nd); }
+      else { const ns = Math.max(0, Math.min(1440 - d0, s0 + dm)); el.style.top = ((ns - +g.dataset.h0 * 60) / 60 * CL_HH + 1) + "px"; el.dataset.v = ns; el.classList.add("lift"); el.querySelector(".cl-bkt span").textContent = clHM(ns) + "–" + clHM(ns + d0) + " · " + clDur(d0); } };
+    const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up);
+      if (!moved) { clOpenTask(id); return; } const v = +el.dataset.v; if (isNaN(v)) return; if (rz) t.pdur = v; else t.ptm = clHM(v); jTouch(t); clMain(); clInsp(); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); return; }
+  if (dr) { const row = dr.closest("[data-cldrag]"); const id = row.dataset.cldrag; const t = clT(id); if (!t) return; ev.preventDefault();
+    const gh = document.createElement("div"); gh.className = "cl-ghost"; gh.textContent = t.t || "Task"; document.body.append(gh);
+    const mv = e => { gh.style.transform = "translate(" + (e.clientX + 10) + "px," + (e.clientY - 14) + "px)"; const g = document.querySelector("#cl [data-clgrid]"); const r = g && g.getBoundingClientRect(); const over = r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      gh.classList.toggle("ok", !!over); if (over) gh.dataset.m = clTlMin(g, e.clientY); else delete gh.dataset.m; if (over) gh.textContent = clHM(+gh.dataset.m) + " · " + (t.t || "Task"); };
+    const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); const m = gh.dataset.m; gh.remove(); if (m == null) return; t.pd = CL.day || dayKey(); t.ptm = clHM(+m); if (!t.pdur) t.pdur = 30; jTouch(t); clMain(); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); mv(ev); return; }
+  if (grid && !ev.target.closest(".cl-bk")) { const m = clTlMin(grid, ev.clientY); clSlotAdd(grid, m); } }
+function clSlotAdd(grid, m) { grid.querySelectorAll(".cl-slot").forEach(x => x.remove()); const y = (m - +grid.dataset.h0 * 60) / 60 * CL_HH;
+  grid.insertAdjacentHTML("beforeend", '<form class="cl-slot" style="top:' + y + 'px"><span>' + clHM(m) + '</span><input id="cl-slotin" autocomplete="off" placeholder="What happens at ' + clHM(m) + '?  (e.g. Call port 45 min !2)"></form>');
+  const f = grid.querySelector(".cl-slot"), i = f.querySelector("input"); setTimeout(() => i.focus(), 0);
+  f.onsubmit = e => { e.preventDefault(); const v = i.value.trim(); if (!v) { f.remove(); return; } const ps = jtParse(v, {pd: CL.day || dayKey(), ptm: clHM(m)}); if (!ps.ptm) ps.ptm = clHM(m); if (!ps.pd) ps.pd = CL.day || dayKey(); if (!ps.pdur) ps.pdur = 30; jtCreate(ps); clMain(); };
+  i.onkeydown = e => { if (e.key === "Escape") f.remove(); }; i.onblur = () => setTimeout(() => { if (document.activeElement !== i) f.remove(); }, 150); }
+
+/* =========================== TASKS =========================== */
+const CL_TW = [["open", "Open"], ["today", "Today"], ["week", "This week"], ["late", "Overdue"], ["none", "No date"], ["done", "Done"]];
+function clTaskFilter() { const today = dayKey(); const q = norm(CL.q || "");
+  return clAllTasks().filter(t => { const b = jtBucket(t);
+    if (CL.tw === "done") { if (t.st !== "done") return false; } else { if (t.st === "done") return false;
+      if (CL.tw === "today" && !(b === "today" || b === "late")) return false; if (CL.tw === "week" && !["late", "today", "tom", "week"].includes(b)) return false;
+      if (CL.tw === "late" && b !== "late") return false; if (CL.tw === "none" && (t.pd || t.due)) return false; }
+    if (CL.tpr !== "all" && (CL.tpr === "none" ? !!t.pr : t.pr !== CL.tpr)) return false;
+    if (CL.tsrc) { if (CL.tsrc === "sys" ? !t.rp : CL.tsrc === "op" ? !jOpk(t) : !(t.g || []).includes(CL.tsrc)) return false; }
+    if (q && !norm((t.t || "") + " " + (t.b || "") + " " + (t.g || []).join(" ")).includes(q)) return false; void today; return true; }); }
+function clSrcOpts() { const o = [["", "Any source"], ["sys", "⚙ System tasks"], ["op", "◆ Operational"]];
+  for (const p of legPlansAll().slice().sort((a, b) => legNo(a) - legNo(b))) o.push([legTagOf(p), legLabel(p) + " · " + String(p.title || "Plan").trim()]);
+  const goals = new Set(), evs = new Set(); for (const t of clAllTasks()) for (const g of t.g || []) { if (/^goal-/.test(g)) goals.add(g); else if (/^ev-/.test(g)) evs.add(g); }
+  [...goals].sort().forEach(g => o.push([g, "◎ " + g.slice(5).replace(/-/g, " ")])); [...evs].sort().forEach(g => o.push([g, "◇ " + g.slice(3).replace(/-/g, " ")])); return o; }
+function clRow(t, today) { const k = clKind(t), p = jProject(t.pr); const sel = CL.sel.has(t.id); const ms = jtSpentMs(t); const sub = (t.cl || []).length; const sd = (t.cl || []).filter(x => x.d).length;
+  const when = t.pd ? jDateLabel(t.pd) + (t.ptm ? " " + t.ptm : "") : ""; const lateDue = t.due && t.due < today && t.st !== "done";
+  return '<div class="cl-row' + (k ? " k-" + k : "") + (t.st === "done" ? " done" : "") + (sel ? " sel" : "") + (CL.tid === t.id ? " on" : "") + (t.st === "doing" ? " doing" : "") + '" data-cltask="' + t.id + '">' +
+    (CL.selOn ? '<button type="button" class="cl-sb" data-clsel="' + t.id + '" aria-pressed="' + sel + '" aria-label="Select"></button>' : '<button type="button" class="cl-ck" data-clck="' + t.id + '" aria-label="Done">' + (t.st === "done" ? "✓" : "") + "</button>") +
+    '<div class="cl-rt"><b dir="auto">' + esc(t.t || "Task") + "</b>" + (sub ? '<span class="cl-sub2">' + sd + "/" + sub + "</span>" : "") + clOrigin(t) + clTags(t).slice(0, 3).map(g => '<span class="cl-tg">#' + esc(g) + "</span>").join("") + "</div>" +
+    '<div class="cl-rp">' + (p ? clPDot(p) + esc(p.name) : "") + "</div>" +
+    '<div class="cl-rw mono">' + esc(when) + (t.pdur && t.pd ? '<small> · ' + clDur(+t.pdur) + "</small>" : "") + "</div>" +
+    '<div class="cl-rd mono' + (lateDue ? " bad" : "") + '">' + (t.due ? "◆ " + esc(jDateLabel(t.due)) : "") + "</div>" +
+    '<div class="cl-rpri" title="Priority">' + (t.pri ? "<i></i>".repeat(t.pri) : "") + "</div>" +
+    '<div class="cl-rs mono">' + (ms >= 60e3 ? clDur(ms / 60e3) : "") + (t.run ? ' <i class="cl-live"></i>' : "") + "</div></div>"; }
+function clTasks() { const L = clTaskFilter(); const today = dayKey(); const P = jProjects().filter(p => !p.del);
+  const groups = CL.tw === "done" ? [["done", "Done", L.sort((a, b) => (b.dn || 0) - (a.dn || 0))]] : JT_BK.map(([k, n]) => [k, n, L.filter(t => jtBucket(t) === k).sort(jtSort)]).filter(g => g[2].length);
+  let shown = 0, body = "";
+  for (const [k, n, arr] of groups) { if (shown >= CL.lim) break; const part = arr.slice(0, CL.lim - shown); shown += part.length;
+    body += '<section class="cl-grp' + (k === "late" ? " late" : "") + '"><h3>' + n + "<em>" + arr.length + "</em></h3>" + part.map(t => clRow(t, today)).join("") + "</section>"; }
+  const opt = (v, n, cur) => '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(n) + "</option>";
+  return clHead("Tasks", L.length + (L.length === 1 ? " task" : " tasks") + " in this view",
+      '<button type="button" class="cl-btn' + (CL.selOn ? " on" : "") + '" data-cla="selmode">' + clI("sel") + (CL.selOn ? "Done selecting" : "Select") + '</button><button type="button" class="cl-btn" data-cla="planning">' + clI("plan") + "Planning</button>") +
+    '<form class="cl-qa" id="cl-qa">' + clI("plus") + '<input id="cl-qin" autocomplete="off" placeholder="Add a task — “Call port tomorrow 9:30 45 min !2 #port @Project”"><button type="submit" class="cl-btn pri">Add</button></form>' +
+    '<div class="cl-bar"><div class="cl-seg">' + CL_TW.map(([k, n]) => '<button type="button" data-cltw="' + k + '" aria-pressed="' + (CL.tw === k) + '">' + n + "</button>").join("") + "</div>" +
+      '<label class="cl-srch">' + clI("search") + '<input id="cl-tq" type="search" placeholder="Filter" value="' + esc(CL.q) + '"></label>' +
+      '<select class="cl-sel" data-clf="tpr" aria-label="Project">' + opt("all", "All projects", CL.tpr) + opt("none", "No project", CL.tpr) + P.map(p => opt(p.id, p.name, CL.tpr)).join("") + "</select>" +
+      '<select class="cl-sel" data-clf="tsrc" aria-label="Source">' + clSrcOpts().map(([v, n]) => opt(v, n, CL.tsrc)).join("") + "</select>" +
+      (CL.selOn ? '<button type="button" class="cl-btn" data-cla="selall">' + (L.length && L.every(t => CL.sel.has(t.id)) ? "Unselect all" : "Select all " + L.length) + "</button>" : "") + "</div>" +
+    '<div class="cl-thead"><span></span><span>Task</span><span>Project</span><span>Planned</span><span>Deadline</span><span>Pri</span><span>Time</span></div>' +
+    (body || '<p class="cl-empty">No tasks here. ' + (CL.q || CL.tpr !== "all" || CL.tsrc ? "Try clearing the filters." : "Add one above.") + "</p>") +
+    (L.length > shown ? '<button type="button" class="cl-more" data-cla="more">Show ' + Math.min(250, L.length - shown) + " more · " + (L.length - shown) + " hidden</button>" : ""); }
+/* bulk bar + drag-to-trash */
+function clBulk() { const B = document.getElementById("cl-bulk"); if (!B) return; const n = CL.sel.size; const on = n > 0 && CL.sec === "tasks";
+  B.hidden = !on; let z = document.getElementById("cl-trash");
+  if (!on) { if (z) z.remove(); return; }
+  B.innerHTML = "<b>" + n + ' selected</b><span class="cl-grab" data-clgrab role="button" tabindex="0" title="Drag onto the trash">⠿ ' + n + ' → 🗑</span><button type="button" class="cl-btn" data-clb="done">✓ Done</button><label class="cl-btn">Plan for <input type="date" data-clb="pd"></label>' +
+    '<select class="cl-sel" data-clb="pr"><option value="">Move to project…</option><option value="-">No project</option>' + jProjects().filter(p => !p.del).map(p => '<option value="' + p.id + '">' + esc(p.name) + "</option>").join("") + '</select><button type="button" class="cl-btn bad" data-clb="del">' + clI("trash") + 'Delete</button><button type="button" class="cl-btn ghost" data-clb="clear">Clear</button>';
+  if (!z) { z = document.createElement("div"); z.id = "cl-trash"; document.body.append(z); }
+  z.innerHTML = '<span class="bk-can">🗑</span><b>' + n + "</b><small>drag here<br>to delete</small>"; }
+function clBulkApply(fn, msg) { const ids = [...CL.sel]; let n = 0; for (const id of ids) { const t = clT(id); if (t && fn(t) !== false) { jTouch(t); n++; } } CL.sel.clear(); clMain(); clNav(); if (msg) toast(msg.replace("#", n)); }
+function clDelete(ids) { const now = Date.now(); ids = ids.filter(id => clT(id)); if (!ids.length) return; for (const id of ids) { const e = J.entries.get(id); e.del = now; if (e.run) { e.st = e.st === "doing" ? "todo" : e.st; } jTouch(e); }
+  CL.sel.clear(); if (ids.includes(CL.tid)) CL.tid = null; clMain(); clNav(); clInsp();
+  bkToast(ids.length + (ids.length === 1 ? " task" : " tasks") + " moved to the trash", () => { for (const id of ids) { const e = J.entries.get(id); if (e && e.del === now) { e.del = 0; jTouch(e); } } clMain(); clNav(); }); }
+function clGrabStart(ev) { if (!CL.sel.size) return; ev.preventDefault(); const n = CL.sel.size; const g = document.createElement("div"); g.className = "bk-ghost"; g.innerHTML = "<i></i><i></i><b>" + n + (n === 1 ? " task" : " tasks") + "</b>"; document.body.append(g); document.body.classList.add("bk-dragging");
+  const hot = (x, y) => { const z = document.getElementById("cl-trash"); if (!z) return false; const r = z.getBoundingClientRect(); return x >= r.left - 30 && y >= r.top - 30 && y <= r.bottom + 30; };
+  const mv = e => { g.style.transform = "translate(" + (e.clientX + 12) + "px," + (e.clientY + 12) + "px)"; const z = document.getElementById("cl-trash"); if (z) z.classList.toggle("hot", hot(e.clientX, e.clientY)); };
+  const up = e => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); document.body.classList.remove("bk-dragging"); const h = hot(e.clientX, e.clientY); g.classList.add(h ? "eat" : "back"); setTimeout(() => g.remove(), 260); if (h) clDelete([...CL.sel]); };
+  addEventListener("pointermove", mv); addEventListener("pointerup", up); mv(ev); }
+
+/* =========================== INSPECTOR (one task) =========================== */
+function clOpenTask(id) { CL.tid = id; clInsp(); document.querySelectorAll("#cl [data-cltask].on,#cl [data-clbk].on,#cl [data-cldrag].on").forEach(x => x.classList.remove("on")); document.querySelectorAll('#cl [data-cltask="' + id + '"],#cl [data-clbk="' + id + '"],#cl [data-cldrag="' + id + '"]').forEach(x => x.classList.add("on")); }
+function clInsp() { const I = document.getElementById("cl-insp"); if (!I) return; const t = clT(CL.tid);
+  if (!t || t.kind !== "task") { I.hidden = true; I.innerHTML = ""; document.getElementById("cl").classList.remove("insp"); return; }
+  I.hidden = false; document.getElementById("cl").classList.add("insp"); const P = jProjects().filter(p => !p.del); const opt = (v, n, cur) => '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(n) + "</option>";
+  const ms = jtSpentMs(t); const k = clKind(t); const cl = t.cl || [];
+  I.innerHTML = '<div class="cl-ih"><span class="cl-ik' + (k ? " k-" + k : "") + '">' + (k === "sys" ? "System task" : k === "op" ? "Operational task" : "Task") + '</span><button type="button" class="cl-x" data-cli="close" aria-label="Close">' + clI("close") + "</button></div>" +
+    '<textarea class="cl-it cl-auto" id="cl-it" rows="1" dir="auto" placeholder="Task">' + esc(t.t || "") + "</textarea>" +
+    '<div class="cl-seg full" role="group" aria-label="Status">' + J_TST.map(([v, n]) => '<button type="button" data-clst="' + v + '" aria-pressed="' + ((t.st || "todo") === v) + '">' + n + "</button>").join("") + "</div>" +
+    '<div class="cl-timer"><button type="button" class="cl-btn' + (t.run ? " live" : "") + '" data-cli="timer">' + clI(t.run ? "stop" : "play") + (t.run ? "Stop" : "Start") + ' timer</button><span class="mono">' + (ms >= 1000 ? jtFmtSpent(ms) + " spent" : "no time yet") + "</span></div>" +
+    '<dl class="cl-props">' +
+      "<dt>Plan</dt><dd><input type=\"date\" data-clp=\"pd\" value=\"" + esc(t.pd || "") + '"><input type="time" step="900" data-clp="ptm" value="' + esc(t.ptm || "") + '"><select data-clp="pdur">' + [0, 15, 30, 45, 60, 90, 120, 180, 240].map(m => opt(m, m ? clDur(m) : "length", +t.pdur || 0)).join("") + "</select></dd>" +
+      '<dt>Deadline</dt><dd><input type="date" data-clp="due" value="' + esc(t.due || "") + '"></dd>' +
+      "<dt>Project</dt><dd><select data-clp=\"pr\">" + opt("", "—", t.pr || "") + P.map(p => opt(p.id, p.name, t.pr || "")).join("") + "</select></dd>" +
+      '<dt>Priority</dt><dd><div class="cl-seg sm" role="group">' + J_PRI.map(([v, n]) => '<button type="button" data-clpri="' + v + '" aria-pressed="' + ((t.pri || 0) === v) + '">' + (v ? n : "None") + "</button>").join("") + "</div></dd>" +
+      '<dt>Repeat</dt><dd><select data-clp="rp">' + JT_RP.map(([v, n]) => opt(v, n, t.rp || "")).join("") + "</select></dd>" +
+      '<dt>Type</dt><dd><label class="cl-tog"><input type="checkbox" data-clp="opk"' + (jOpk(t) ? " checked" : "") + '> Operational</label><small class="cl-note">' + (t.rp ? "Repeating = system task (blue)" : "") + "</small></dd>" +
+      "<dt>Tags</dt><dd>" + clOrigin(t) + '<input data-clp="g" placeholder="tag, tag" value="' + esc(clTags(t).join(", ")) + '"></dd></dl>' +
+    '<h4>Checklist <em>' + cl.filter(x => x.d).length + "/" + cl.length + "</em></h4>" +
+    '<div class="cl-cl">' + cl.map((x, i) => '<div class="cl-cli' + (x.d ? " d" : "") + '"><button type="button" class="cl-ck sm" data-clcl="' + i + '">' + (x.d ? "✓" : "") + '</button><input data-clclt="' + i + '" value="' + esc(x.t || "") + '"><button type="button" class="cl-x sm" data-clcldel="' + i + '" aria-label="Remove">' + clI("close") + "</button></div>").join("") +
+      '<form class="cl-cladd" id="cl-cladd"><input id="cl-clin" placeholder="+ Add a step"></form></div>' +
+    '<h4>Notes</h4><textarea class="cl-in cl-auto" id="cl-ib" rows="3" placeholder="Context, links, decisions…">' + esc(t.b || "") + "</textarea>" +
+    '<div class="cl-ifoot"><small>Created ' + esc(new Date(t.cr || Date.now()).toLocaleDateString("en-GB")) + (t.dn ? " · done " + esc(new Date(t.dn).toLocaleDateString("en-GB")) : "") + '</small><button type="button" class="cl-btn bad ghost" data-cli="del">' + clI("trash") + "Delete</button></div>";
+  I.querySelectorAll("textarea.cl-auto").forEach(clGrow); }
+function clInspWire(I) {
+  let tt; I.addEventListener("input", ev => { const t = clT(CL.tid); if (!t) return; const el = ev.target;
+    if (el.matches("textarea.cl-auto")) clGrow(el);
+    if (el.id === "cl-it" || el.id === "cl-ib") { clearTimeout(tt); tt = setTimeout(() => { if (el.id === "cl-it") t.t = el.value.replace(/\n/g, " "); else t.b = el.value; jTouch(t); clSoon(); }, 350); }
+    if (el.dataset.clclt != null) { clearTimeout(tt); tt = setTimeout(() => { const x = (t.cl || [])[+el.dataset.clclt]; if (x) { x.t = el.value; jTouch(t); } }, 400); } });
+  I.addEventListener("change", ev => { const t = clT(CL.tid); if (!t) return; const el = ev.target, k = el.dataset.clp; if (!k) return;
+    if (k === "pdur") t.pdur = +el.value; else if (k === "opk") t.opk = el.checked; else if (k === "g") { const keep = (t.g || []).filter(g => /^(LEG\d{3,}|prj-.+|goal-.+|ev-.+)$/.test(g)); t.g = keep.concat(el.value.split(",").map(x => x.trim().replace(/^#/, "")).filter(Boolean)); }
+    else { t[k] = el.value; if (k === "pd" && !el.value) t.ptm = ""; if (k === "ptm" && el.value && !t.pd) t.pd = CL.day || dayKey(); if (k === "ptm" && el.value && !t.pdur) t.pdur = 30; }
+    jTouch(t); clInsp(); clSoon(); });
+  I.addEventListener("click", ev => { const t = clT(CL.tid); const b = ev.target.closest("button"); if (!b) return; let v;
+    if (b.dataset.cli === "close") { CL.tid = null; clInsp(); document.querySelectorAll("#cl .on[data-cltask],#cl .on[data-clbk],#cl .on[data-cldrag]").forEach(x => x.classList.remove("on")); return; }
+    if (!t) return;
+    if ((v = b.dataset.clst)) { t.st = v; jTouch(t); clInsp(); clSoon(); return; }
+    if ((v = b.dataset.clpri) != null) { t.pri = +v; jTouch(t); clInsp(); clSoon(); return; }
+    if (b.dataset.cli === "timer") { t.st = t.run ? "todo" : "doing"; jTouch(t); clInsp(); clSoon(); return; }
+    if (b.dataset.cli === "del") { clDelete([t.id]); return; }
+    if ((v = b.dataset.clcl) != null) { const x = t.cl[+v]; x.d = !x.d; jTouch(t); clInsp(); return; }
+    if ((v = b.dataset.clcldel) != null) { t.cl.splice(+v, 1); jTouch(t); clInsp(); return; } });
+  I.addEventListener("submit", ev => { if (ev.target.id !== "cl-cladd") return; ev.preventDefault(); const t = clT(CL.tid); const i = document.getElementById("cl-clin"); const v = i.value.trim(); if (!t || !v) return; t.cl = t.cl || []; t.cl.push({t: v, d: false}); jTouch(t); clInsp(); const n = document.getElementById("cl-clin"); if (n) n.focus(); });
+}
+
+/* =========================== PROJECTS =========================== */
+function clProjects() { if (CL.proj && jProject(CL.proj)) return clProject(jProject(CL.proj)); CL.proj = null;
+  const all = jProjects().filter(p => !p.del); const f = CL.pf; const L = all.filter(p => f === "all" ? true : f === "done" ? (p.status || "active") === "done" : (p.status || "active") !== "done");
+  const today = dayKey(); const T = clAllTasks();
+  const card = p => { const ts = T.filter(t => t.pr === p.id); const open = ts.filter(t => t.st !== "done"); const done = ts.length - open.length; const pct = ts.length ? Math.round(done / ts.length * 100) : 0;
+    const late = open.filter(t => clLate(t, today)).length; const next = open.filter(t => t.due).sort((a, b) => a.due.localeCompare(b.due))[0]; const st = (JP_STATUS.find(x => x[0] === (p.status || "active")) || [0, "Active"])[1];
+    const spent = ts.reduce((s, t) => s + jtSpentMs(t), 0);
+    return '<button type="button" class="cl-pc" data-clproj="' + p.id + '" style="--h:' + clHue(p) + '"><div class="cl-pch"><span class="cl-pic">' + esc(p.icon || "◆") + '</span><span class="cl-pst">' + esc(st) + "</span></div><b dir=\"auto\">" + esc(p.name) + "</b>" +
+      '<div class="cl-prog"><i style="width:' + pct + '%"></i></div><div class="cl-pcm"><span><b>' + open.length + "</b> open</span><span><b>" + done + "</b> done</span>" + (late ? '<span class="bad"><b>' + late + "</b> overdue</span>" : "") + (spent >= 60e3 ? "<span>" + clDur(spent / 60e3) + "</span>" : "") + "</div>" +
+      '<p class="cl-pnx">' + (next ? "Next deadline · " + esc(jDateLabel(next.due)) + " — " + esc(orbCut(next.t || "", 38)) : p.due ? "Project deadline · " + esc(jDateLabel(p.due)) : "No deadlines") + "</p></button>"; };
+  return clHead("Projects", L.length + " shown · " + all.filter(p => (p.status || "active") !== "done").length + " in progress",
+      '<div class="cl-seg">' + [["active", "In progress"], ["done", "Completed"], ["all", "All"]].map(([k, n]) => '<button type="button" data-clpf="' + k + '" aria-pressed="' + (CL.pf === k) + '">' + n + "</button>").join("") + '</div><button type="button" class="cl-btn pri" data-cla="newproj">' + clI("plus") + "Project</button>") +
+    (L.length ? '<div class="cl-pgrid">' + L.map(card).join("") + "</div>" : '<p class="cl-empty">No projects here yet.</p>'); }
+function clProject(p) { const today = dayKey(); const ts = clAllTasks().filter(t => t.pr === p.id); const open = ts.filter(t => t.st !== "done"); const pct = ts.length ? Math.round((ts.length - open.length) / ts.length * 100) : 0;
+  const notes = jLive().filter(e => e.pr === p.id).sort((a, b) => (b.u || 0) - (a.u || 0)).slice(0, 30);
+  const col = (st, n) => { const L = ts.filter(t => (t.st || "todo") === st).sort(jtSort); return '<section class="cl-grp"><h3>' + n + "<em>" + L.length + "</em></h3>" + (L.length ? L.slice(0, st === "done" ? 30 : 200).map(t => clRow(t, today)).join("") : '<p class="cl-hint">—</p>') + "</section>"; };
+  const opt = (v, n, cur) => '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(n) + "</option>";
+  return '<button type="button" class="cl-backl" data-cla="projback">' + clI("back") + "Projects</button>" +
+    '<header class="cl-h"><div><input class="cl-ph" id="cl-pname" value="' + esc(p.name) + '" aria-label="Project name"><p class="cl-sub">' + pct + "% done · " + open.length + " open · " + (ts.length - open.length) + ' done</p><div class="cl-prog big"><i style="width:' + pct + '%"></i></div></div>' +
+    '<div class="cl-hacts"><select class="cl-sel" data-clpst>' + JP_STATUS.map(([v, n]) => opt(v, n, p.status || "active")).join("") + '</select><label class="cl-btn">Deadline <input type="date" data-clpdue value="' + esc(p.due || "") + '"></label><button type="button" class="cl-btn" data-cla="projtasks">All its tasks →</button></div></header>' +
+    '<form class="cl-qa" id="cl-qa" data-pr="' + p.id + '">' + clI("plus") + '<input id="cl-qin" autocomplete="off" placeholder="Add a task to ' + esc(p.name) + '"><button type="submit" class="cl-btn pri">Add</button></form>' +
+    '<div class="cl-pcols"><div>' + col("doing", "In progress") + col("todo", "To do") + col("wait", "Waiting") + '<details class="cl-grp dn"><summary>Done <em>' + (ts.length - open.length) + "</em></summary>" + col("done", "Done") + "</details></div>" +
+    '<aside class="cl-pnotes"><h3>Notes<em>' + notes.length + '</em></h3><button type="button" class="cl-btn sm" data-cla="projnote">' + clI("plus") + "Note in this project</button>" + notes.map(e => '<button type="button" class="cl-nr" data-clnote="' + e.id + '"><b dir="auto">' + esc(e.t || jFirstLine(e) || "Untitled") + "</b><span>" + esc(jDateLabel(e.d)) + "</span></button>").join("") + "</aside></div>"; }
+
+/* =========================== NOTEBOOKS =========================== */
+function clNotes() { const live = jLive(); const tree = jTypeTree(); const q = norm(CL.nq || "");
+  const inNb = e => CL.nb === "all" ? true : CL.nb === "pin" ? e.pin : CL.nb === "none" ? !jType(e.ty) : jTypeSub(CL.nb).has(e.ty);
+  const L = live.filter(e => inNb(e) && (!q || norm((e.t || "") + " " + (e.b || "")).includes(q))).sort((a, b) => (b.d || "").localeCompare(a.d || "") || (b.u || 0) - (a.u || 0));
+  const nbs = '<button type="button" class="cl-nb' + (CL.nb === "all" ? " on" : "") + '" data-clnb="all"><span>All notes</span><em>' + live.length + "</em></button>" + '<button type="button" class="cl-nb' + (CL.nb === "pin" ? " on" : "") + '" data-clnb="pin"><span>Pinned</span><em>' + live.filter(e => e.pin).length + "</em></button><hr>" +
+    tree.map(({t, d}) => { const n = live.filter(e => jTypeSub(t.id).has(e.ty)).length; return '<button type="button" class="cl-nb' + (CL.nb === t.id ? " on" : "") + '" data-clnb="' + t.id + '" style="--d:' + d + '"><span>' + esc((t.icon ? t.icon + " " : "") + t.name) + "</span><em>" + n + "</em></button>"; }).join("");
+  const e = CL.nid && J.entries.get(CL.nid); const ed = e && !e.del && !e.kind ? clNoteEd(e) : '<div class="cl-noed empty"><p>Pick a note on the left, or start a new one.</p><button type="button" class="cl-btn pri" data-cla="newnote">' + clI("plus") + "New note</button></div>";
+  return '<div class="cl-nbw' + (e ? " has" : "") + '"><aside class="cl-nbs"><h2>Notebooks</h2>' + nbs + "</aside>" +
+    '<section class="cl-nl"><div class="cl-nlh"><label class="cl-srch">' + clI("search") + '<input id="cl-nq" type="search" placeholder="Search notes" value="' + esc(CL.nq) + '"></label><button type="button" class="cl-btn pri sq" data-cla="newnote" aria-label="New note">' + clI("plus") + "</button></div>" +
+      (L.length ? L.slice(0, 300).map(n => '<button type="button" class="cl-nr' + (n.id === CL.nid ? " on" : "") + '" data-clnote="' + n.id + '"><b dir="auto">' + (n.pin ? "📌 " : "") + esc(n.t || jFirstLine(n) || "Untitled") + "</b><span>" + esc(jDateLabel(n.d)) + (jType(n.ty) ? " · " + esc(jType(n.ty).name) : "") + "</span><small dir=\"auto\">" + esc(String(jBodyText(n.b) || "").replace(/\s+/g, " ").slice(0, 110)) + "</small></button>").join("") : '<p class="cl-empty">No notes here.</p>') + "</section>" + ed + "</div>"; }
+function clNoteEd(e) { const P = jProjects().filter(p => !p.del); const opt = (v, n, cur) => '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(n) + "</option>";
+  return '<article class="cl-noed"><div class="cl-noh"><button type="button" class="cl-backl only-m" data-cla="noteback">' + clI("back") + 'Notes</button><div class="cl-seg sm"><button type="button" data-cla="pv" aria-pressed="' + !CL.pv + '">' + clI("edit") + 'Write</button><button type="button" data-cla="pv" aria-pressed="' + CL.pv + '">' + clI("eye") + "Read</button></div>" +
+    '<button type="button" class="cl-btn ghost sm" data-cla="pin">' + (e.pin ? "Unpin" : "Pin") + '</button><button type="button" class="cl-btn ghost sm bad" data-cla="delnote">' + clI("trash") + "</button></div>" +
+    '<input class="cl-nt" id="cl-nt" dir="auto" placeholder="Title" value="' + esc(e.t || "") + '">' +
+    '<div class="cl-nmeta"><input type="date" data-cln="d" value="' + esc(e.d || "") + '"><select data-cln="ty">' + opt("", "No notebook", e.ty || "") + jTypeTree().map(({t, d}) => opt(t.id, "  ".repeat(d) + t.name, e.ty || "")).join("") + '</select><select data-cln="pr">' + opt("", "No project", e.pr || "") + P.map(p => opt(p.id, p.name, e.pr || "")).join("") + "</select>" + (e.u ? '<span class="cl-saved">saved ' + esc(new Date(e.u).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"})) + "</span>" : "") + "</div>" +
+    (CL.pv ? '<div class="cl-md" dir="auto">' + jmd(e.b || "") + "</div>" : '<textarea class="cl-nb2 cl-auto" id="cl-nbody" dir="auto" placeholder="Write…  # heading · - list · - [ ] checkbox · > quote">' + esc(e.b || "") + "</textarea>") + "</article>"; }
+function clNewNote(extra) { const now = Date.now(); const id = jNewId(); const ty = CL.nb !== "all" && CL.nb !== "pin" && CL.nb !== "none" && jType(CL.nb) ? CL.nb : ((jTypes()[0] || {}).id || "");
+  const e = Object.assign({id, k: id, pr: "", t: "", b: "", ty, g: [], d: dayKey(), m: 0, src: "", pin: false, del: 0, cr: now, u: now}, extra || {}); J.entries.set(id, e); jTouch(e); CL.nid = id; CL.pv = false; return e; }
+
+/* =========================== WEEKLY REVIEW =========================== */
+function clReviews() { return jLive().filter(e => (e.g || []).some(x => x === "weekly-review" || x === "огляд-тижня")).sort((a, b) => (b.d || "").localeCompare(a.d || "")); }
+function clReview() { const today = dayKey(); const ws = pzMon(today); const t0 = new Date(ws + "T00:00:00").getTime(); const T = clAllTasks();
+  const done = T.filter(t => t.st === "done" && (t.dn || 0) >= t0); const made = T.filter(t => (t.cr || 0) >= t0); const late = T.filter(t => clLate(t, today));
+  const stuck = T.filter(t => t.st !== "done" && (t.u || 0) < Date.now() - 7 * DAY && (t.pd || t.due || t.pr)).length;
+  const days = Array.from({length: 7}, (_, i) => { const k = jpShift(ws, i); const pl = T.filter(t => t.pd === k).length; const dn = T.filter(t => t.st === "done" && t.dn && dayKey(t.dn) === k).length; let tr = 0; try { for (const x of jpSessions(k)) tr += x.e - x.s0; } catch (e) {} return {k, pl, dn, tr}; });
+  const mx = Math.max(1, ...days.map(d => Math.max(d.pl, d.dn)));
+  const byP = new Map(); for (const d of days) { try { for (const x of jpSessions(d.k)) { const k = x.t.pr || ""; byP.set(k, (byP.get(k) || 0) + (x.e - x.s0)); } } catch (e) {} }
+  const pRows = [...byP].sort((a, b) => b[1] - a[1]); const pMax = Math.max(1, ...pRows.map(r => r[1]));
+  const R = clReviews(); const last = R[0]; const T2 = (typeof wrTarget === "function") ? wrTarget() : null; const has = T2 && typeof wrHas === "function" ? wrHas(T2.from) : !!last;
+  const sel = CL.rv && J.entries.get(CL.rv) && !J.entries.get(CL.rv).del ? J.entries.get(CL.rv) : last;
+  return clHead("Weekly review", "Week of " + esc(clDay(ws)) + " — live numbers, and the review that writes itself",
+      '<button type="button" class="cl-btn pri" data-cla="buildrv">' + clI("review") + "Build review now</button>") +
+    '<div class="cl-auto2"><div><b>Autopilot</b><p>' + (has ? "Last week's review is in place" + (last ? " · " + esc(last.t || "") : "") + "." : "Last week's review is missing — it will be built automatically the next time the journal is open.") + " Every Sunday from 22:00 the review of the closing week is built from your tasks, time and notes. Your part: the takeaways at the bottom.</p></div>" +
+      '<ol class="cl-algo"><li><b>Collect</b> tasks done, created, overdue and untouched for 7 days</li><li><b>Measure</b> planned vs done per day, tracked time per project</li><li><b>Summarise</b> notes of the week into themes (AI when available)</li><li><b>Ask</b> 3 questions and leave room for your takeaways</li></ol></div>' +
+    '<div class="cl-kpi"><div><span>Done this week</span><b>' + done.length + "</b><small>tasks finished since Monday</small></div><div><span>Created</span><b>" + made.length + "</b><small>new tasks this week</small></div><div><span>Overdue now</span><b" + (late.length ? ' class="bad"' : "") + ">" + late.length + "</b><small>past plan or deadline</small></div><div><span>Untouched 7d+</span><b>" + stuck + "</b><small>planned but not moving</small></div></div>" +
+    '<div class="cl-rvg"><section class="cl-card"><h3>Planned vs done <small>by day</small></h3><div class="cl-bars">' + days.map(d => { const dd = new Date(d.k + "T12:00:00"); return '<div class="cl-bd' + (d.k === today ? " now" : "") + '"><div class="cl-bdc"><i class="pl" style="height:' + (d.pl / mx * 100) + '%"></i><i class="dn" style="height:' + (d.dn / mx * 100) + '%"></i></div><b>' + dd.toLocaleDateString("en-GB", {weekday: "short"}) + "</b><span>" + d.dn + "/" + d.pl + "</span>" + (d.tr >= 60e3 ? "<small>" + clDur(d.tr / 60e3) + "</small>" : "<small>&nbsp;</small>") + "</div>"; }).join("") + '</div><p class="cl-legend"><i class="pl"></i>planned <i class="dn"></i>done · time under each day is tracked time</p></section>' +
+      '<section class="cl-card"><h3>Where the time went <small>tracked, this week</small></h3>' + (pRows.length ? pRows.map(([k, ms]) => { const p = jProject(k); return '<div class="cl-hb"><span>' + (p ? clPDot(p) + esc(p.name) : "No project") + '</span><i style="--p:' + (ms / pMax) + (p ? ";--h:" + clHue(p) : "") + '"></i><b class="mono">' + clDur(ms / 60e3) + "</b></div>"; }).join("") : '<p class="cl-hint">No tracked time yet this week. Start the timer on a task (or set it to In progress).</p>') + "</section></div>" +
+    '<div class="cl-rvw"><aside class="cl-rvl"><h3>Archive<em>' + R.length + "</em></h3>" + (R.length ? R.map(e => '<button type="button" class="cl-nr' + (sel && e.id === sel.id ? " on" : "") + '" data-clrv="' + e.id + '"><b>' + esc(e.t || "Review") + "</b><span>" + esc(jDateLabel(e.d)) + "</span></button>").join("") : '<p class="cl-hint">No reviews yet.</p>') + "</aside>" +
+    (sel ? '<article class="cl-card cl-rvd"><div class="cl-noh"><h2 dir="auto">' + esc(sel.t || "Review") + '</h2><button type="button" class="cl-btn sm" data-clnoteopen="' + sel.id + '">' + clI("edit") + 'Write takeaways</button></div><div class="cl-md" dir="auto">' + jmd(sel.b || "") + "</div></article>" : '<article class="cl-card cl-rvd"><p class="cl-hint">The first review appears here after you build one.</p></article>') + "</div>"; }
+
+/* =========================== LEG 1 =========================== */
+function clLeg() { const P = legPlansAll(); const open = CL.leg && P.find(p => p.id === CL.leg);
+  if (open) return '<div class="cl-legbar"><button type="button" class="cl-backl" data-cla="legback">' + clI("back") + 'LEG 1</button><span class="cl-legno">' + esc(legLabel(open)) + "</span><b dir=\"auto\">" + esc(open.title || "Plan") + '</b></div><div class="cl-leghost" id="cl-leghost"></div>';
+  const rows = P.slice().sort((a, b) => legNo(b) - legNo(a)).map(p => { const st = legStats(p); const days = (p.days || []).length;
+    return '<button type="button" class="cl-lr" data-clleg="' + p.id + '"><span class="cl-legno">' + esc(legLabel(p)) + '</span><div class="cl-lrt"><b dir="auto">' + esc(p.title || "Plan") + "</b><span>" + (p.kind === "day" ? "Day plan · " + days + " zones" : days + (days === 1 ? " day" : " days")) + " · due " + esc(legDue(p)) + '</span></div><div class="cl-prog"><i style="width:' + st.pct + '%"></i></div><span class="cl-lrn mono">' + st.d + "/" + st.n + "</span>" + clI("chev") + "</button>"; }).join("");
+  return clHead("LEG 1", "Plans drawn as control timelines · every task here carries its #LEG number",
+      '<button type="button" class="cl-btn" data-cllegnew="day">' + clI("plus") + 'Day plan</button><button type="button" class="cl-btn pri" data-cllegnew="trip">' + clI("plus") + "Plan</button>") +
+    (rows ? '<div class="cl-lrs">' + rows + "</div>" : '<p class="cl-empty">No plans yet. A plan is a sequence of days → phases → tasks, drawn like a control sheet.</p>'); }
+function clLegMount() { const host = document.getElementById("cl-leghost"); if (!host || !CL.leg) return; try { const h = legMount(); if (h.parentNode !== host) host.appendChild(h); if (LEG.app) { LEG.app.refresh(); if (LEG.app.cpId() !== CL.leg) LEG.app.openPlan(CL.leg); } } catch (e) { console.error(e); } }
+
+/* =========================== COMMAND PALETTE =========================== */
+function clPalette() { if (document.getElementById("cl-pal")) return; const W = document.createElement("div"); W.id = "cl-pal"; W.className = "cl-pal";
+  W.innerHTML = '<div class="cl-palb" role="dialog" aria-label="Search"><label>' + clI("search") + '<input id="cl-palq" autocomplete="off" placeholder="Search tasks, notes, projects — or type a section"></label><div class="cl-palr" id="cl-palr"></div><p class="cl-palf"><kbd>↑↓</kbd> move <kbd>↵</kbd> open <kbd>esc</kbd> close</p></div>';
+  document.body.append(W); const q = W.querySelector("input"), out = W.querySelector("#cl-palr"); let items = [], cur = 0;
+  const draw = () => { const s = norm(q.value.trim()); items = [];
+    for (const [k, n] of CL_SEC) if (!s || norm(n).includes(s)) items.push({k: "sec", id: k, l: n, s: "Section"});
+    if (s) { for (const p of jProjects()) if (!p.del && norm(p.name).includes(s)) items.push({k: "proj", id: p.id, l: p.name, s: "Project"});
+      let n = 0; for (const t of clAllTasks()) { if (n > 30) break; if (norm(t.t || "").includes(s)) { items.push({k: "task", id: t.id, l: t.t, s: (t.st === "done" ? "Done task" : "Task") + (t.pd ? " · " + jDateLabel(t.pd) : "")}); n++; } }
+      n = 0; for (const e of jLive()) { if (n > 20) break; if (norm((e.t || "") + " " + (e.b || "")).includes(s)) { items.push({k: "note", id: e.id, l: e.t || jFirstLine(e) || "Untitled", s: "Note · " + jDateLabel(e.d)}); n++; } }
+      for (const p of legPlansAll()) if (norm(p.title || "").includes(s) || norm(legLabel(p)).includes(s)) items.push({k: "leg", id: p.id, l: legLabel(p) + " · " + (p.title || "Plan"), s: "LEG plan"});
+      items.push({k: "new", id: q.value.trim(), l: "Create task “" + q.value.trim() + "”", s: "Enter"}); }
+    cur = Math.min(cur, Math.max(0, items.length - 1));
+    out.innerHTML = items.slice(0, 60).map((x, i) => '<button type="button" class="' + (i === cur ? "on" : "") + '" data-pi="' + i + '"><b dir="auto">' + esc(x.l) + "</b><span>" + esc(x.s) + "</span></button>").join("") || '<p class="cl-hint">Nothing found</p>'; };
+  const go = x => { close(); if (!x) return; if (x.k === "sec") clGo(x.id); else if (x.k === "proj") clGo("projects", {proj: x.id}); else if (x.k === "task") { clGo("tasks", {tw: clT(x.id) && clT(x.id).st === "done" ? "done" : "open", q: ""}); clOpenTask(x.id); }
+    else if (x.k === "note") clGo("notes", {nid: x.id, nb: "all"}); else if (x.k === "leg") clGo("leg", {leg: x.id}); else if (x.k === "new") { const ps = jtParse(x.id, {}); const t = jtCreate(ps); clMain(); clNav(); clOpenTask(t.id); } };
+  const close = () => W.remove();
+  q.addEventListener("input", () => { cur = 0; draw(); }); q.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); cur = Math.min(items.length - 1, cur + 1); draw(); } else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(0, cur - 1); draw(); } else if (e.key === "Enter") { e.preventDefault(); go(items[cur]); } else if (e.key === "Escape") close(); });
+  W.addEventListener("click", e => { const b = e.target.closest("[data-pi]"); if (b) go(items[+b.dataset.pi]); else if (e.target === W) close(); });
+  draw(); setTimeout(() => q.focus(), 0); }
+function clThemeMenu() { modal('<h3 class="sub">Appearance</h3><div class="cl-thm">' + [["clear", "Clear · white minimal"], ["dossier", "Dossier · folders"], ["orbit", "Orbit · radial"], ["studio", "Studio · mono glass"], ["warm", "Warm notebook"], ["mil", "Archive"], ["cyber", "Cyberdeck"]].map(([k, n]) => '<button type="button" class="btn' + ((jThemeGet() || "cyber") === k ? " primary" : "") + '" data-th="' + k + '">' + n + "</button>").join("") + '</div><div class="acts"><button class="btn" data-close>Close</button></div>', (box, close) => {
+  box.querySelector("[data-close]").onclick = close; box.querySelector(".cl-thm").onclick = ev => { const b = ev.target.closest("[data-th]"); if (!b) return; close(); jThemeSet(b.dataset.th); render(); setTimeout(() => { try { jMain($("#main")); } catch (e) {} }, 0); }; }); }
+
+/* =========================== wiring =========================== */
+function clWire(R) {
+  R.addEventListener("pointerdown", ev => { if (ev.button && ev.button !== 0) return; if (ev.target.closest("#cl-main .cl-today")) clTlDown(ev); if (ev.target.closest("[data-clgrab]")) clGrabStart(ev); });
+  R.addEventListener("click", ev => { const t = ev.target; let b;
+    if ((b = t.closest("[data-clsec]"))) { clGo(b.dataset.clsec); return; }
+    if ((b = t.closest("[data-clck]"))) { ev.stopPropagation(); const x = clT(b.dataset.clck); if (!x) return; x.st = x.st === "done" ? "todo" : "done"; jTouch(x); clMain(); clNav(); if (CL.tid === x.id) clInsp(); return; }
+    if ((b = t.closest("[data-clsel]"))) { ev.stopPropagation(); const id = b.dataset.clsel; if (CL.sel.has(id)) CL.sel.delete(id); else CL.sel.add(id); b.setAttribute("aria-pressed", CL.sel.has(id)); b.closest(".cl-row").classList.toggle("sel", CL.sel.has(id)); clBulk(); return; }
+    if ((b = t.closest("[data-clday]"))) { CL.day = b.dataset.clday === dayKey() ? null : b.dataset.clday; CL._scrolled = false; clMain(); return; }
+    if ((b = t.closest("[data-cltw]"))) { CL.tw = b.dataset.cltw; CL.lim = 250; clSave(); clMain(); return; }
+    if ((b = t.closest("[data-clpf]"))) { CL.pf = b.dataset.clpf; clSave(); clMain(); return; }
+    if ((b = t.closest("[data-clproj]"))) { CL.proj = b.dataset.clproj; clMain(); document.getElementById("cl-main").scrollTop = 0; return; }
+    if ((b = t.closest("[data-clnb]"))) { CL.nb = b.dataset.clnb; clSave(); clMain(); return; }
+    if ((b = t.closest("[data-clnote]"))) { if (CL.sec !== "notes") clGo("notes", {nid: b.dataset.clnote}); else { CL.nid = b.dataset.clnote; clMain(); } return; }
+    if ((b = t.closest("[data-clnoteopen]"))) { CL.pv = false; clGo("notes", {nid: b.dataset.clnoteopen, nb: "all"}); return; }
+    if ((b = t.closest("[data-clrv]"))) { CL.rv = b.dataset.clrv; clMain(); return; }
+    if ((b = t.closest("[data-clleg]"))) { CL.leg = b.dataset.clleg; clMain(); return; }
+    if ((b = t.closest("[data-cllegnew]"))) { try { legMount(); const id = LEG.app && LEG.app.newPlan(b.dataset.cllegnew); if (id) { CL.leg = id; clMain(); } } catch (e) { console.error(e); } return; }
+    if ((b = t.closest("[data-clb]")) && b.tagName === "BUTTON") { const a = b.dataset.clb;
+      if (a === "done") clBulkApply(x => { x.st = "done"; }, "# done"); else if (a === "del") clDelete([...CL.sel]); else if (a === "clear") { CL.sel.clear(); clMain(); } return; }
+    if ((b = t.closest("[data-cla]"))) { const a = b.dataset.cla;
+      if (a === "palette") clPalette();
+      else if (a === "newtask") { if (CL.sec !== "tasks" && CL.sec !== "today") clGo("tasks"); const i = document.getElementById("cl-qin"); if (i) i.focus(); else { const ps = {t: "New task", pd: CL.day || dayKey()}; const x = jtCreate(ps); clMain(); clNav(); clOpenTask(x.id); setTimeout(() => { const ti = document.getElementById("cl-it"); if (ti) { ti.focus(); ti.select(); } }, 30); } }
+      else if (a === "planning") { try { const r = b.getBoundingClientRect(); PZ.origin = [r.left + r.width / 2, r.top + r.height / 2]; pzOpenUI(CL.day || dayKey()); } catch (e) { console.error(e); } }
+      else if (a === "theme") clThemeMenu();
+      else if (a === "lock") { try { jClose(); } catch (e) {} }
+      else if (a === "selmode") { CL.selOn = !CL.selOn; if (!CL.selOn) CL.sel.clear(); clMain(); }
+      else if (a === "selall") { const L = clTaskFilter(); if (L.length && L.every(x => CL.sel.has(x.id))) CL.sel.clear(); else L.forEach(x => CL.sel.add(x.id)); clMain(); }
+      else if (a === "more") { CL.lim += 250; clMain(); }
+      else if (a === "newproj") { const p = {id: "p" + uid(), cr: Date.now(), files: [], name: "New project", icon: "◆", color: Math.floor(Math.random() * 360), status: "active", u: Date.now()}; J.meta.projects = J.meta.projects || []; J.meta.projects.push(p); jMarkMeta(); CL.proj = p.id; clMain(); clNav(); setTimeout(() => { const i = document.getElementById("cl-pname"); if (i) { i.focus(); i.select(); } }, 30); }
+      else if (a === "projback") { CL.proj = null; clMain(); }
+      else if (a === "projtasks") { const id = CL.proj; clGo("tasks", {tpr: id, tw: "open", tsrc: "", q: ""}); }
+      else if (a === "projnote") { const e = clNewNote({pr: CL.proj}); clGo("notes", {nid: e.id, nb: "all"}); setTimeout(() => { const i = document.getElementById("cl-nt"); if (i) i.focus(); }, 30); }
+      else if (a === "newnote") { clNewNote(); clMain(); clNav(); setTimeout(() => { const i = document.getElementById("cl-nt"); if (i) i.focus(); }, 30); }
+      else if (a === "noteback") { CL.nid = null; clMain(); }
+      else if (a === "pv") { CL.pv = !CL.pv; clMain(); }
+      else if (a === "pin") { const e = J.entries.get(CL.nid); if (e) { e.pin = !e.pin; jTouch(e); clMain(); } }
+      else if (a === "delnote") { const e = J.entries.get(CL.nid); if (e) { const now = Date.now(); e.del = now; jTouch(e); CL.nid = null; clMain(); clNav(); bkToast("Note moved to the trash", () => { if (e.del === now) { e.del = 0; jTouch(e); CL.nid = e.id; clMain(); clNav(); } }); } }
+      else if (a === "buildrv") { (async () => { try { await jWeekReview(); } catch (e) { console.error(e); } CL.rv = (clReviews()[0] || {}).id; clGo("review"); })(); }
+      else if (a === "legback") { CL.leg = null; clMain(); }
+      return; }
+    if ((b = t.closest("[data-cltask]")) && !t.closest("[data-clck],[data-clsel]")) { if (CL.selOn && CL.sec === "tasks") { const id = b.dataset.cltask; if (CL.sel.has(id)) CL.sel.delete(id); else CL.sel.add(id); clMain(); return; } clOpenTask(b.dataset.cltask); return; } });
+  R.addEventListener("submit", ev => { if (ev.target.id !== "cl-qa") return; ev.preventDefault(); const i = document.getElementById("cl-qin"); const v = i.value.trim(); if (!v) return;
+    const def = {pr: ev.target.dataset.pr || (CL.tpr !== "all" && CL.tpr !== "none" ? CL.tpr : ""), pd: CL.tw === "today" ? dayKey() : ""}; const ps = jtParse(v, def); if (!ps.t) { toast("Write what needs to be done", true); return; } if (ev.target.dataset.pr) ps.pr = ev.target.dataset.pr;
+    jtCreate(ps); clMain(); clNav(); const n = document.getElementById("cl-qin"); if (n) n.focus(); });
+  let qt; R.addEventListener("input", ev => { const el = ev.target;
+    if (el.id === "cl-tq") { clearTimeout(qt); qt = setTimeout(() => { CL.q = el.value; CL.lim = 250; clMain(); }, 160); }
+    else if (el.id === "cl-nq") { clearTimeout(qt); qt = setTimeout(() => { CL.nq = el.value; clMain(); }, 160); }
+    else if (el.id === "cl-nt" || el.id === "cl-nbody") { if (el.matches("textarea")) clGrow(el); const e = J.entries.get(CL.nid); if (!e) return; clearTimeout(qt); qt = setTimeout(() => { if (el.id === "cl-nt") e.t = el.value; else e.b = el.value; jTouch(e); const s = document.querySelector("#cl .cl-saved"); if (s) s.textContent = "saved"; const r = document.querySelector('#cl .cl-nr[data-clnote="' + e.id + '"] b'); if (r) r.textContent = (e.pin ? "📌 " : "") + (e.t || jFirstLine(e) || "Untitled"); }, 400); }
+    else if (el.id === "cl-pname") { const p = jProject(CL.proj); if (!p) return; clearTimeout(qt); qt = setTimeout(() => { p.name = el.value.trim() || "Project"; p.u = Date.now(); jMarkMeta(); clNav(); }, 400); } });
+  R.addEventListener("change", ev => { const el = ev.target; let k;
+    if ((k = el.dataset.clf)) { CL[k] = el.value; CL.lim = 250; clSave(); clMain(); return; }
+    if ((k = el.dataset.cln)) { const e = J.entries.get(CL.nid); if (!e) return; e[k] = el.value; jTouch(e); clMain(); return; }
+    if (el.matches("[data-clpst]")) { const p = jProject(CL.proj); if (p) { p.status = el.value; p.u = Date.now(); jMarkMeta(); clMain(); clNav(); } return; }
+    if (el.matches("[data-clpdue]")) { const p = jProject(CL.proj); if (p) { p.due = el.value; p.u = Date.now(); jMarkMeta(); clMain(); } return; }
+    if (el.dataset.clb === "pd") { const v = el.value; if (v) clBulkApply(x => { x.pd = v; }, "# planned for " + jDateLabel(v)); return; }
+    if (el.dataset.clb === "pr") { const v = el.value; if (v) clBulkApply(x => { x.pr = v === "-" ? "" : v; }, "# moved"); return; } });
+  clInspWire(R.querySelector("#cl-insp"));
+}
+document.addEventListener("keydown", ev => { if (!document.getElementById("cl")) return; const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || (document.activeElement && document.activeElement.isContentEditable);
+  if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") { ev.preventDefault(); clPalette(); return; }
+  if (document.querySelector(".scrim,#pz,#cl-pal")) return;
+  if (ev.key === "Escape") { if (CL.sel.size) { CL.sel.clear(); clMain(); } else if (CL.tid) { CL.tid = null; clInsp(); } return; }
+  if (typing || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const s = CL_SEC.find(x => x[2] === ev.key); if (s) { ev.preventDefault(); clGo(s[0]); return; }
+  if (ev.key === "n" || ev.key === "N") { ev.preventDefault(); const b = document.querySelector('#cl [data-cla="newtask"]'); if (b) b.click(); }
+  else if (ev.key === "/") { ev.preventDefault(); const i = document.querySelector("#cl-tq,#cl-nq"); if (i) i.focus(); else clPalette(); } }, true);
+/* hooks: the journal repaints → the shell follows; open-entry requests land inside the shell */
+{ const _jm = jMain; jMain = function (m) { const r = _jm.apply(this, arguments); try { if (clOn()) clPaint(); else clHide(); } catch (e) { console.error(e); } return r; }; }
+{ const _rd = render; render = function () { const r = _rd.apply(this, arguments); try { document.body.classList.toggle("jr-clr", S.view === "journal" && jThemeGet() === "clear"); if (!clOn()) clHide(); } catch (e) {} return r; }; }
+{ const _ps = jPaintSide; jPaintSide = function () { const r = _ps.apply(this, arguments); if (document.getElementById("cl")) clSoon(); return r; }; }
+{ const _oe = jOpenEntry; jOpenEntry = function (id) { if (clOn()) { const e = J.entries.get(id); if (e && e.kind === "task") { if (CL.sec === "leg" || CL.sec === "today" || CL.sec === "tasks" || CL.sec === "projects") clOpenTask(id); else { clGo("tasks"); clOpenTask(id); } return; } if (e && !e.kind) { if ((e.g || []).includes("weekly-review") && CL.sec === "review") { CL.rv = id; clMain(); return; } clGo("notes", {nid: id, nb: "all"}); return; } } return _oe.apply(this, arguments); }; }
+{ const _pc = pzClose; pzClose = function () { const r = _pc.apply(this, arguments); if (document.getElementById("cl")) { clNav(); clMain(); } return r; }; }
+setInterval(() => { if (!document.getElementById("cl")) { if (clOn()) clPaint(); return; } if (!clOn()) { clHide(); return; } if (CL.sec === "today" && !document.querySelector("#cl-main :focus")) clMain(); }, 60e3);
+setInterval(() => { if (document.getElementById("cl") && !clOn()) clHide(); }, 1000);
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
