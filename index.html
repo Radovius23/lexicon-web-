@@ -21060,7 +21060,7 @@ function orbItems() {
   if (k === "tasks") {
     const ord = {late: 0, today: 1, tom: 2, week: 3, later: 4, none: 5}; const lab = {late: "Overdue", today: "Today", tom: "Tomorrow", week: "This week", later: "Later", none: "No date"};
     return jtAll().filter(t => t.st !== "done").map(t => ({t, b: jtBucket(t)})).sort((a, b) => (ord[a.b] ?? 9) - (ord[b.b] ?? 9) || String(a.t.pd || a.t.due || "9").localeCompare(String(b.t.pd || b.t.due || "9")))
-      .map(({t, b}) => { const p = t.pr ? jProject(t.pr) : null; return {id: t.id, b, bl: lab[b] || "Later", ic: b === "late" ? "!" : "☑", name: t.t || "Task", kind: lab[b] || "Task", sub: [t.due ? jDateLabel(t.due, true) : "", p ? (p.icon || "◆") + " " + p.name : "", t.st === "doing" ? "in progress" : ""].filter(Boolean).join(" · ") || "Open task", tone: b === "late" ? "miss" : b === "today" ? "near" : "", open: {jid: t.id}, task: t}; });
+      .map(({t, b}) => { const p = t.pr ? jProject(t.pr) : null; return {id: t.id, b, bl: lab[b] || "Later", ic: b === "late" ? "!" : t.rp ? "⚙" : jOpk(t) ? "◆" : "☑", name: t.t || "Task", kind: lab[b] || "Task", sub: [t.due ? jDateLabel(t.due, true) : "", p ? (p.icon || "◆") + " " + p.name : "", t.st === "doing" ? "in progress" : ""].filter(Boolean).join(" · ") || "Open task", tone: b === "late" ? "miss" : b === "today" ? "near" : "", open: {jid: t.id}, task: t}; });
   }
   if (k === "proj") return jProjects().slice().sort((a, b) => ((a.status === "done") - (b.status === "done")) || (b.u || 0) - (a.u || 0)).map(p => { const S2 = pjStats(p); return {id: p.id, ic: p.icon || "◆", name: p.name || "Project", kind: p.status === "done" ? "Completed" : "Project", sub: S2.tasks ? S2.done + "/" + S2.tasks + " tasks" : S2.notes + " notes", pct: S2.pct, pr: true, tone: p.status === "done" ? "ok" : "", open: {proj: p.id}}; });
   if (k === "habits") { const t = dayKey(); return jhLive().map(h => { const due = jhSched(h, t), dn = jhDone(h, t); let st = 0; try { const s = jhStreak(h); st = s && (s.cur ?? s.c ?? s) || 0; } catch (e) {} const r = jhRate(h, 14);
@@ -21071,7 +21071,7 @@ function orbItems() {
   return [];
 }
 const ORB_NATIVE = {day: () => jpOpen(dayKey()), zones: () => znOpen(), goals: () => gwOpen()};
-const ORB_STATIC = {tasks: 1, habits: 1, skills: 1};
+const ORB_STATIC = {habits: 1, skills: 1};
 function orbLeaveAll() { try { jeCommit(); jDropFresh(); } catch (e) {} J.sel = null; J.edit = false; J.f.proj = ""; J.f.study = false; J.f.graph = false; J.f.tasks = false; J.f.plan = false; J.f.crm = false; J.f.me = false; J.f.hab = false; J.f.lp = false; J.f.zn = false; J.f.gw = false; J.f.lib = false; J.f.sg = false; J.f.dash = false; if (typeof JS !== "undefined") JS.on = false; }
 const orbSecName = () => { const s = orbSections().find(x => x.k === ORB.sec); const c = orbSubCur(); return (s ? s.n : "") + (c && c.k !== "all" ? " · " + c.n : ""); };
 
