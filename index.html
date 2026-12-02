@@ -234,6 +234,36 @@ html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-card{background:#202025!import
 }
 /* iOS only sends taps to delegated handlers on SVG parts that look clickable */
 [data-lbadd],[data-lbk],[data-lbgen],[data-lbf],[data-lbopen],svg [role="button"],svg [data-orbi],svg [tabindex]{cursor:pointer}
+/* ---------- Orbit task filters ---------- */
+.orb-lf{display:flex;flex-direction:column;gap:6px;padding:2px 6px 10px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.orb-lfr{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 2px}
+.orb-lfr::-webkit-scrollbar{display:none}
+.orb-lfc{flex:none;width:68px;font:600 9.5px var(--f-ui);letter-spacing:.18em;color:#76767c}
+.orb-lfb{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfcfd4;font:500 12.5px var(--f-ui);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.orb-lfb:hover{border-color:rgba(255,255,255,.3)}
+.orb-lfb.on{background:#f2f2f3;color:#141416;border-color:#f2f2f3}
+.orb-lfx{align-self:flex-start;margin:2px 0 0 76px;border:0;background:none;color:#e58b7c;font:500 12px var(--f-ui);cursor:pointer;padding:2px 0}
+html:root body .orb .orb-fpill{pointer-events:auto;position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(20,20,22,.7);color:#bdbdc3;font:500 12px var(--f-ui);display:flex;align-items:center;gap:6px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s,color .2s}
+html:root body .orb .orb-fpill.on{background:#f2f2f3;color:#141416;border-color:#f2f2f3}
+html:root body .orb .orb-flt{pointer-events:none;position:absolute;z-index:31;opacity:0;transform:scale(.7) rotate(-30deg);transition:opacity .35s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+html:root body .orb.flt-on .orb-flt{pointer-events:auto;opacity:1;transform:none}
+html:root body .orb.flt-on .orb-stage{opacity:.12!important;filter:blur(6px)!important;transform:scale(.94)!important}
+.orbf-svg{width:100%;height:100%;overflow:visible;font-family:var(--f-ui);filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.orbf-s{cursor:pointer;transform-box:view-box;transform-origin:center;outline:0}
+.orb.flt-on .orb-flt.anim .orbf-s{animation:orbfIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 18ms)}
+@keyframes orbfIn{from{opacity:0;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:none}}
+.orbf-s path{fill:#232327;stroke:rgba(255,255,255,.07);stroke-width:1;transition:fill .2s}
+.orbf-s:hover path,.orbf-s:focus-visible path{fill:#323238}
+.orbf-s text{fill:#d3d3d8;font-size:11.5px;font-weight:500;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.orbf-s.on path{fill:#f2f2f3}.orbf-s.on text{fill:#141416;font-weight:600}
+.orbf-cap{fill:#77777d;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-anchor:middle;dominant-baseline:middle}
+.orbf-cb{fill:#e9e9ec}
+.orbf-ck{fill:#55555b;font-size:9px;font-weight:600;letter-spacing:.24em;text-anchor:middle}
+.orbf-cn{fill:#141416;font-size:34px;font-weight:300;text-anchor:middle;dominant-baseline:middle}
+.orbf-co{fill:#55555b;font-size:8.5px;font-weight:600;letter-spacing:.16em;text-anchor:middle}
+.orbf-btn{cursor:pointer}.orbf-btn rect{fill:#141416}.orbf-btn text{fill:#fff;font-size:11px;font-weight:600;text-anchor:middle}
+.orbf-btn.rst rect{fill:transparent;stroke:#c96f5f}.orbf-btn.rst text{fill:#b5503f}
+@media (prefers-reduced-motion:reduce){html:root body .orb .orb-flt{transition:opacity .2s}.orb.flt-on .orb-flt.anim .orbf-s{animation:none}}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -21413,6 +21443,80 @@ function jtSimple(ts) {
 /* mobile: any section opened from the "More" sheet closes the sheet (some sections stop the click before the sheet sees it) */
 document.addEventListener("click", ev => { const t = ev.target; if (!t.closest || !document.body.classList.contains("jr-sheet")) return;
   if (t.closest("#jr-side") && t.closest(".jr-ti,[data-jlib],[data-jgw],[data-jzones],[data-jdash],[data-jsg],[data-jleg],[data-jcrm],[data-jlhub],[data-jho],[data-jplan],[data-jtasks],[data-jstudy],[data-jgraph],[data-jproj]")) setTimeout(() => { try { jSheet(false); window.scrollTo({top: 0}); } catch (e) {} }, 0); }, true);
+
+/* ===== Orbit task filters: chips in the list header, a two-ring dial (double-tap the centre) on the wheel ===== */
+var ORBF = (() => { const d = {when: "all", st: "open", type: "all", pri: 0, pr: "all"}; try { return Object.assign(d, JSON.parse(localStorage.getItem("lx:orbf") || "{}")); } catch (e) { return d; } })();
+ORBF.total = 0;
+function orbFSave() { try { const {when, st, type, pri, pr} = ORBF; localStorage.setItem("lx:orbf", JSON.stringify({when, st, type, pri, pr})); } catch (e) {} }
+function orbFActive() { return (ORBF.when !== "all") + (ORBF.st !== "open") + (ORBF.type !== "all") + (ORBF.pri > 0) + (ORBF.pr !== "all"); }
+function orbFOk(x) { const t = x.task; if (!t) return true; const F = ORBF;
+  if (F.when !== "all") { if (F.when === "week" ? !["today", "tom", "week"].includes(x.b) : F.when === "later" ? x.b !== "later" : x.b !== F.when) return false; }
+  if (F.st !== "open" && (t.st || "todo") !== F.st) return false;
+  if (F.type !== "all") { const ty = t.rp ? "sys" : jOpk(t) ? "op" : "reg"; if (ty !== F.type) return false; }
+  if (F.pri && (t.pri || 0) < F.pri) return false;
+  if (F.pr !== "all") { if (F.pr === "none" ? !!t.pr : t.pr !== F.pr) return false; }
+  return true; }
+{ const _oi = orbItems; orbItems = function () { const a = _oi.apply(this, arguments); if (ORB.sec !== "tasks") return a; ORBF.total = a.length; return a.filter(orbFOk); }; }
+function orbFProjects() { const ids = new Set(); try { jtAll().forEach(t => { if (t.st !== "done" && t.pr) ids.add(t.pr); }); } catch (e) {} return [...ids].map(id => jProject(id)).filter(Boolean).slice(0, 6); }
+function orbFGroups() { const P = orbFProjects();
+  return [
+    {k: "when", cap: "WHEN", ring: 0, o: [["all", "Any day"], ["late", "Overdue"], ["today", "Today"], ["week", "This week"], ["later", "Later"], ["none", "No date"]]},
+    {k: "st", cap: "STATUS", ring: 0, o: [["open", "All open"], ["todo", "To do"], ["doing", "In progress"], ["wait", "Waiting"]]},
+    {k: "type", cap: "TYPE", ring: 1, o: [["all", "All types"], ["sys", "⚙ System"], ["op", "◆ Ops"], ["reg", "Regular"]]},
+    {k: "pri", cap: "PRIORITY", ring: 1, o: [[0, "Any"], [1, "! +"], [2, "!! +"], [3, "!!!"]]},
+    {k: "pr", cap: "PROJECT", ring: 1, o: [["all", "All"], ...P.map(p => [p.id, (p.icon || "◆") + " " + orbCut(p.name, 9)]), ["none", "None"]]}]; }
+function orbFSet(k, v) { ORBF[k] = k === "pri" ? +v : v; orbFSave(); ORB.key = null; ORB.pos = ORB.tgt = 0; orbRefresh(); orbFPaint(); }
+function orbFReset() { Object.assign(ORBF, {when: "all", st: "open", type: "all", pri: 0, pr: "all"}); orbFSave(); ORB.key = null; ORB.pos = ORB.tgt = 0; orbRefresh(); orbFPaint(); }
+/* list header chips */
+function orbFChips() { if (ORB.sec !== "tasks") return ""; const G = orbFGroups(); const n = orbFActive();
+  return '<div class="orb-lf">' + G.map(g => '<div class="orb-lfr"><span class="orb-lfc">' + g.cap + "</span>" + g.o.map(([v, l]) => '<button type="button" class="orb-lfb' + (String(ORBF[g.k]) === String(v) ? " on" : "") + '" data-orbf="' + g.k + '" data-v="' + esc(String(v)) + '">' + esc(l) + "</button>").join("") + "</div>").join("") +
+    (n ? '<button type="button" class="orb-lfx" data-orbfreset>Reset ' + n + " filter" + (n > 1 ? "s" : "") + "</button>" : "") + "</div>"; }
+/* the filter dial */
+function orbFSec(r0, r1, a0, a1) { const p = (r, a) => [(r * Math.sin(a * Math.PI / 180)).toFixed(2), (-r * Math.cos(a * Math.PI / 180)).toFixed(2)]; const L = a1 - a0 > 180 ? 1 : 0;
+  const [x0, y0] = p(r1, a0), [x1, y1] = p(r1, a1), [x2, y2] = p(r0, a1), [x3, y3] = p(r0, a0);
+  return "M" + x0 + " " + y0 + "A" + r1 + " " + r1 + " 0 " + L + " 1 " + x1 + " " + y1 + "L" + x2 + " " + y2 + "A" + r0 + " " + r0 + " 0 " + L + " 0 " + x3 + " " + y3 + "Z"; }
+function orbFDialSVG() { const G = orbFGroups(); const RINGS = [[100, 146], [152, 198]]; let h = "", idx = 0;
+  for (const ring of [0, 1]) { const gs = G.filter(g => g.ring === ring); const tot = gs.reduce((s, g) => s + g.o.length, 0); const gapG = 7, gap = 1.6; const per = (360 - gapG * gs.length) / tot; let a = -90 - (gs[0].o.length * per) / 2 + (ring ? 40 : 0);
+    const [r0, r1] = RINGS[ring];
+    for (const g of gs) { const ga0 = a;
+      for (const [v, l] of g.o) { const a0 = a + gap / 2, a1 = a + per - gap / 2, am = (a0 + a1) / 2, rm = (r0 + r1) / 2; const on = String(ORBF[g.k]) === String(v);
+        const tx = (rm * Math.sin(am * Math.PI / 180)).toFixed(1), ty = (-rm * Math.cos(am * Math.PI / 180)).toFixed(1);
+        h += '<g class="orbf-s' + (on ? " on" : "") + '" data-orbf="' + g.k + '" data-v="' + esc(String(v)) + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(g.cap + ": " + l) + '" style="--i:' + (idx++) + '"><path d="' + orbFSec(r0, r1, a0, a1) + '"/><text x="' + tx + '" y="' + ty + '">' + esc(l) + "</text></g>"; a += per; }
+      const gm = (ga0 + a) / 2, rc = ring ? 211 : 92; const cx = (rc * Math.sin(gm * Math.PI / 180)).toFixed(1), cy = (-rc * Math.cos(gm * Math.PI / 180)).toFixed(1);
+      if (ring) h += '<text class="orbf-cap" x="' + cx + '" y="' + cy + '">' + g.cap + "</text>"; a += gapG; } }
+  const n = orbFActive();
+  return '<svg class="orbf-svg" viewBox="-232 -232 464 464" aria-label="Task filters">' + h +
+    '<g class="orbf-c"><circle r="90" class="orbf-cb"/><text y="-30" class="orbf-ck">FILTERS</text><text y="6" class="orbf-cn">' + (ORB.n || 0) + '</text><text y="26" class="orbf-co">OF ' + ORBF.total + " TASKS</text>" +
+    '<g class="orbf-btn" data-orbfclose role="button" tabindex="0"><rect x="-34" y="38" width="68" height="24" rx="12"/><text y="54">Done</text></g>' +
+    (n ? '<g class="orbf-btn rst" data-orbfreset role="button" tabindex="0"><rect x="-34" y="-82" width="68" height="22" rx="11"/><text y="-67">Reset ' + n + "</text></g>" : "") + "</g></svg>"; }
+function orbFOpen() { if (ORB.sec !== "tasks") { toast("Filters are for the Tasks wheel"); return; } const o = document.getElementById("orb"); if (!o) return;
+  let F = document.getElementById("orb-flt"); if (!F) { F = document.createElement("div"); F.id = "orb-flt"; F.className = "orb-flt"; o.appendChild(F);
+    F.addEventListener("click", ev => { const s = ev.target.closest("[data-orbf]"); if (s) { ev.stopPropagation(); orbFSet(s.dataset.orbf, s.dataset.v); return; }
+      if (ev.target.closest("[data-orbfreset]")) { ev.stopPropagation(); orbFReset(); return; }
+      if (ev.target.closest("[data-orbfclose]") || !ev.target.closest(".orbf-s,.orbf-c")) { ev.stopPropagation(); orbFClose(); } });
+    F.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { const s = ev.target.closest("[data-orbf],[data-orbfreset],[data-orbfclose]"); if (s) { ev.preventDefault(); s.dispatchEvent(new MouseEvent("click", {bubbles: true})); } } }); }
+  orbFPlace(); orbFPaint(); F.classList.add("anim"); clearTimeout(F._t); F._t = setTimeout(() => F.classList.remove("anim"), 900); requestAnimationFrame(() => o.classList.add("flt-on")); }
+function orbFClose() { const o = document.getElementById("orb"); if (o) o.classList.remove("flt-on"); }
+function orbFPlace() { const F = document.getElementById("orb-flt"), d = document.querySelector("#orb .orb-dial"); if (!F || !d) return; const r = d.getBoundingClientRect(), o = document.getElementById("orb").getBoundingClientRect();
+  const s = Math.min(r.width * 1.06, window.innerWidth - 12); F.style.width = F.style.height = s + "px"; F.style.left = (r.left - o.left + r.width / 2 - s / 2) + "px"; F.style.top = (r.top - o.top + r.height / 2 - s / 2) + "px"; }
+function orbFPaint() { const F = document.getElementById("orb-flt"); if (F) F.innerHTML = orbFDialSVG(); }
+/* entry points: double-tap / double-click the centre, the "Filters" pill, list chips */
+(() => { let last = 0, lx = 0, ly = 0;
+  document.addEventListener("pointerup", ev => { if (!orbOn() || ORB.sec !== "tasks") return; const k = ev.target.closest && ev.target.closest("#orb .sdk-knob"); if (!k || ev.target.closest(".sdk-ar")) return;
+    const now = Date.now(); if (now - last < 360 && Math.hypot(ev.clientX - lx, ev.clientY - ly) < 30) { last = 0; orbFOpen(); } else { last = now; lx = ev.clientX; ly = ev.clientY; } }, true);
+  document.addEventListener("click", ev => { const t = ev.target; if (!t.closest) return;
+    if (t.closest("#orb-fpill")) { ev.stopPropagation(); orbFOpen(); return; }
+    const b = t.closest(".orb-list [data-orbf]"); if (b) { ev.stopPropagation(); orbFSet(b.dataset.orbf, b.dataset.v); return; }
+    if (t.closest(".orb-list [data-orbfreset]")) { ev.stopPropagation(); orbFReset(); } }, true);
+  window.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("orb") && document.getElementById("orb").classList.contains("flt-on")) { ev.stopPropagation(); ev.preventDefault(); orbFClose(); } }, true);
+  window.addEventListener("resize", () => { if (document.getElementById("orb-flt")) orbFPlace(); }); })();
+/* the pill next to List/Wheel shows the filter state and opens the dial */
+function orbFPill() { const o = document.getElementById("orb"); if (!o) return; let p = document.getElementById("orb-fpill");
+  if (ORB.sec !== "tasks" || ORBL.on) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement("button"); p.type = "button"; p.id = "orb-fpill"; p.className = "orb-fpill"; o.appendChild(p); }
+  const n = orbFActive(); p.classList.toggle("on", !!n); p.innerHTML = '<span aria-hidden="true">⚲</span>' + (n ? n + " filter" + (n > 1 ? "s" : "") + " · " + (ORB.n || 0) + "/" + ORBF.total : "Filters"); p.title = "Filters (or double-tap the centre of the wheel)"; }
+{ const _ls = orbListSync; orbListSync = function () { _ls.apply(this, arguments); try { orbFPill(); const L = document.getElementById("orb-list"); if (ORBL.on && L && ORB.sec === "tasks") { const h = L.querySelector(".orb-lh"); if (h && !L.querySelector(".orb-lf")) { h.insertAdjacentHTML("afterend", orbFChips()); const c = h.querySelector("span"); if (c) c.textContent = (ORB.n || 0) + " / " + ORBF.total; } }
+  if (document.getElementById("orb-flt") && document.getElementById("orb").classList.contains("flt-on")) { orbFPlace(); } } catch (e) { console.error(e); } }; }
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
