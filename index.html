@@ -264,6 +264,30 @@ html:root body .orb.flt-on .orb-stage{opacity:.12!important;filter:blur(6px)!imp
 .orbf-btn{cursor:pointer}.orbf-btn rect{fill:#141416}.orbf-btn text{fill:#fff;font-size:11px;font-weight:600;text-anchor:middle}
 .orbf-btn.rst rect{fill:transparent;stroke:#c96f5f}.orbf-btn.rst text{fill:#b5503f}
 @media (prefers-reduced-motion:reduce){html:root body .orb .orb-flt{transition:opacity .2s}.orb.flt-on .orb-flt.anim .orbf-s{animation:none}}
+/* ---------- Orbit tasks: time + type colours ---------- */
+.ot{--ot-c:28px minmax(0,2.5fr) 124px minmax(0,1.2fr) 100px 92px 72px}
+.ot-time.run{color:#7fd3a8}
+@media (max-width:860px){.ot{--ot-c:26px minmax(0,1fr) auto}}
+.orb-ltime{flex:none;font:500 12px var(--f-ui);color:#a9a9b0;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06)}
+.orb-ltime.run{color:#7fd3a8;background:rgba(62,207,142,.12)}
+.orb-tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:16px 0 18px;max-width:360px}
+.orb-tgrid div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.orb-tgrid span{font:600 9.5px var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:#7b7b82}
+.orb-tgrid b{font:500 14px var(--f-ui);color:#ececf0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orb-tgrid b .bad{color:#ef8f7f}
+.orb-tspent{font-size:20px!important;font-weight:600!important;letter-spacing:-.01em}.orb-tspent.run{color:#7fd3a8!important}
+.orb-tbar{display:block;height:3px;margin-top:5px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}.orb-tbar i{display:block;height:100%;background:#f2f2f3}
+.orb-tty.is-op{color:#f0ad73}.orb-tty.is-sys{color:#8fbbe6}
+.orb-act.orb-run.on{background:#3ecf8e!important;color:#08140e!important;border-color:#3ecf8e!important}
+/* operational / system tasks stand out on the wheel */
+html:root body.jr-stu .orb .orb-seg.tk-op:not(.on) .sdk-sb{fill:#4a3424!important;stroke:rgba(240,160,96,.45)!important;stroke-width:1.2}
+html:root body.jr-stu .orb .orb-seg.tk-op .sdk-stab{fill:#e08a45!important}
+html:root body.jr-stu .orb .orb-seg.tk-op:not(.on) .sdk-si,html:root body.jr-stu .orb .orb-seg.tk-op:not(.on) .sdk-sc{fill:#f3b27d!important}
+html:root body.jr-stu .orb .orb-seg.tk-op.on .sdk-sb{fill:#fbe3cc!important}
+html:root body.jr-stu .orb .orb-seg.tk-sys:not(.on) .sdk-sb{fill:#26313d!important;stroke:rgba(120,170,220,.35)!important;stroke-width:1.2}
+html:root body.jr-stu .orb .orb-seg.tk-sys:not(.on) .sdk-si,html:root body.jr-stu .orb .orb-seg.tk-sys:not(.on) .sdk-sc{fill:#9cc6ec!important}
+html:root body.jr-stu .orb .orb-seg.tk-sys.on .sdk-sb{fill:#dbe8f5!important}
+html:root body.jr-stu .orb .orb-seg.tk-run .sdk-stab{fill:#3ecf8e!important}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -21186,7 +21210,7 @@ function orbRing() {
     const a0 = am - step / 2 + gap / 2, a1 = am + step / 2 - gap / 2; const x = ORB.items[i]; const on = i === curI && Math.abs(d) < .5;
     const op = Math.max(.5, 1 - Math.pow(Math.abs(am) / 180, 1.6) * .6); const [ox, oy] = orbPt(on ? 24 : 0, am); const big = step >= 30; const [lx, ly] = orbPt(r0 + (r1 - r0) * .52, am); const [l1, l2] = orbWrap2(x.name, big ? 17 : 14);
     let pct = ""; if (x.pct != null) { const p0 = a0 + 1.5, p1 = p0 + (a1 - a0 - 3) * Math.max(.02, Math.min(100, x.pct) / 100); pct = '<path class="sdk-pct" d="' + orbSec(cx + ox, cy + oy, r1 - 9, r1 - 5, p0, p1) + '"/>'; }
-    h += '<g class="sdk-seg orb-seg' + (on ? " on" : "") + (x.pr ? " pr" : "") + (x.tone ? " t-" + x.tone : "") + '" data-orbi="' + i + '" style="opacity:' + op.toFixed(3) + '" role="button" aria-label="' + esc(x.kind + ": " + x.name) + '">' +
+    h += '<g class="sdk-seg orb-seg' + (on ? " on" : "") + (x.pr ? " pr" : "") + (x.tone ? " t-" + x.tone : "") + (x.task ? (x.task.rp ? " tk-sys" : jOpk(x.task) ? " tk-op" : "") + (x.task.run ? " tk-run" : "") : "") + '" data-orbi="' + i + '" style="opacity:' + op.toFixed(3) + '" role="button" aria-label="' + esc(x.kind + ": " + x.name) + '">' +
       '<path class="sdk-sb" d="' + orbSec(cx + ox, cy + oy, r0, r1, a0, a1) + '"/><path class="sdk-stab" d="' + orbSec(cx + ox, cy + oy, r1 - 1, r1 + (on ? 18 : 12), a0 + gap, a0 + (a1 - a0) * .44) + '"/>' + pct +
       '<text class="sdk-si" x="' + (cx + ox + lx) + '" y="' + (cy + oy + ly - (l2 ? 24 : 16)) + '">' + esc(x.ic) + "</text>" +
       '<text class="sdk-sn" x="' + (cx + ox + lx) + '" y="' + (cy + oy + ly + (l2 ? 0 : 6)) + '">' + esc(l1) + "</text>" + (l2 ? '<text class="sdk-sn" x="' + (cx + ox + lx) + '" y="' + (cy + oy + ly + 16) + '">' + esc(l2) + "</text>" : "") +
@@ -21396,7 +21420,7 @@ function orbListHTML() {
       (t ? '<button type="button" class="orb-lck" data-orblck="' + i + '" aria-label="Mark done"></button>' : '<span class="orb-lic">' + esc(x.ic || "•") + "</span>") +
       '<span class="orb-ltx"><b dir="auto">' + esc(x.name || "") + '</b><small dir="auto">' + esc(x.sub || x.kind || "") + "</small></span>" +
       (sys ? '<i class="orb-ltag is-sys">System</i>' : op ? '<i class="orb-ltag is-op">Operational</i>' : "") +
-      (x.pct != null ? '<span class="orb-lpct"><i style="width:' + Math.max(0, Math.min(100, x.pct)) + '%"></i><em>' + x.pct + "%</em></span>" : "") + '<span class="orb-lgo" aria-hidden="true">›</span></div>';
+      (t && (t.run || x.ms >= 60e3) ? '<span class="orb-ltime' + (t.run ? " run" : "") + '">' + (t.run ? "● " : "⏱ ") + orbTShort(x.ms || 0) + "</span>" : "") + (x.pct != null ? '<span class="orb-lpct"><i style="width:' + Math.max(0, Math.min(100, x.pct)) + '%"></i><em>' + x.pct + "%</em></span>" : "") + '<span class="orb-lgo" aria-hidden="true">›</span></div>';
   });
   return h;
 }
@@ -21419,6 +21443,7 @@ function orbListSync() {
 { const _op = orbPaint; orbPaint = function () { const r = _op.apply(this, arguments); try { orbListSync(); } catch (e) { console.error(e); } return r; }; }
 
 /* ===== Tasks page in the Orbit theme: dark, a simple clear table ===== */
+function otMs(t) { try { return jtSpentMs(t); } catch (e) { return 0; } }
 function otFd(k) { return k ? (k === dayKey() ? "Today" : new Date(k + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short"})) : "—"; }
 function otStatus(t) { const st = t.st || "todo"; const M = {todo: "To do", doing: "In progress", wait: "Waiting", done: "Done"}; return '<span class="ot-st s-' + esc(st) + '"><i></i>' + esc(M[st] || st) + "</span>"; }
 function otRow(t) {
@@ -21428,14 +21453,14 @@ function otRow(t) {
     '<button class="ot-ck" data-jtk="tick" aria-label="' + (t.st === "done" ? "Mark not done" : "Mark done") + '">' + (t.st === "done" ? "✓" : "") + "</button>" +
     '<button class="ot-t" data-jid="' + t.id + '"><span class="ot-tt" dir="auto">' + esc(t.t || "Untitled") + "</span>" + (sys ? '<em class="ot-tag is-sys">System</em>' : op ? '<em class="ot-tag is-op">Operational</em>' : "") + "</button>" +
     otStatus(t) + '<span class="ot-p" dir="auto">' + (p ? esc((p.icon || "◆") + " " + p.name) : "—") + '</span><span class="ot-d">' + esc(plan) + '</span><span class="ot-d' + (late && t.due ? " bad" : "") + '">' + esc(dl) + "</span>" +
-    '<span class="ot-m">' + [p ? esc((p.icon || "◆") + " " + p.name) : "", t.pd ? "◷ " + esc(plan) : "", t.due ? '<b class="' + (late ? "bad" : "") + '">until ' + esc(dl) + "</b>" : ""].filter(Boolean).join(" · ") + "</span></div>";
+    '<span class="ot-m">' + [p ? esc((p.icon || "◆") + " " + p.name) : "", t.pd ? "◷ " + esc(plan) : "", t.due ? '<b class="' + (late ? "bad" : "") + '">until ' + esc(dl) + "</b>" : "", otMs(t) ? "⏱ " + esc(orbTShort(otMs(t))) : ""].filter(Boolean).join(" · ") + "</span></div>";
 }
 function jtSimple(ts) {
   const open = ts.filter(t => t.st !== "done"); const rows = [];
   for (const [k, n] of JT_BK) { const list = open.filter(t => (jtBucket(t) === "past" ? "none" : jtBucket(t)) === k).sort(jtSort); if (!list.length) continue;
     rows.push('<div class="ot-g' + (k === "late" ? " late" : "") + '"><b>' + esc(n) + "</b><span>" + list.length + "</span></div>"); list.forEach(t => rows.push(otRow(t))); }
   let done = []; if (JK.done) { done = ts.filter(t => t.st === "done").sort((a, b) => (b.dn || b.u) - (a.dn || a.u)).slice(0, 60); if (done.length) { rows.push('<div class="ot-g"><b>Done</b><span>' + done.length + "</span></div>"); done.forEach(t => rows.push(otRow(t))); } }
-  return '<div class="ot"><div class="ot-h"><span></span><span>Task</span><span>Status</span><span>Project</span><span>Planned</span><span>Deadline</span></div>' +
+  return '<div class="ot"><div class="ot-h"><span></span><span>Task</span><span>Status</span><span>Project</span><span>Planned</span><span>Deadline</span><span>Time</span></div>' +
     (rows.length ? rows.join("") : '<div class="ot-empty">🎉 No tasks here.</div>') + '<div class="ot-f">' + open.length + " open" + (done.length ? " · " + done.length + " done shown" : "") + "</div></div>";
 }
 { const _pt = jPaintTasks; jPaintTasks = function (el) { try { if (document.body.classList.contains("jr-orb") && !JK._orbv) { JK._orbv = 1; if (JK.view === "board") JK.view = "list"; } } catch (e) {} return _pt.apply(this, arguments); }; }
@@ -21517,6 +21542,34 @@ function orbFPill() { const o = document.getElementById("orb"); if (!o) return; 
   const n = orbFActive(); p.classList.toggle("on", !!n); p.innerHTML = '<span aria-hidden="true">⚲</span>' + (n ? n + " filter" + (n > 1 ? "s" : "") + " · " + (ORB.n || 0) + "/" + ORBF.total : "Filters"); p.title = "Filters (or double-tap the centre of the wheel)"; }
 { const _ls = orbListSync; orbListSync = function () { _ls.apply(this, arguments); try { orbFPill(); const L = document.getElementById("orb-list"); if (ORBL.on && L && ORB.sec === "tasks") { const h = L.querySelector(".orb-lh"); if (h && !L.querySelector(".orb-lf")) { h.insertAdjacentHTML("afterend", orbFChips()); const c = h.querySelector("span"); if (c) c.textContent = (ORB.n || 0) + " / " + ORBF.total; } }
   if (document.getElementById("orb-flt") && document.getElementById("orb").classList.contains("flt-on")) { orbFPlace(); } } catch (e) { console.error(e); } }; }
+
+/* ===== Orbit tasks: time spent, details, start/stop, operational/system colours on the wheel ===== */
+function orbTShort(ms) { const m = Math.floor(ms / 60e3); if (m < 1) return ms > 0 ? "<1m" : ""; const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? " " + r + "m" : "") : r + "m"; }
+{ const _oi2 = orbItems; orbItems = function () { const a = _oi2.apply(this, arguments); if (ORB.sec !== "tasks") return a;
+  for (const x of a) { const t = x.task; if (!t) continue; const ms = jtSpentMs(t); x.ms = ms;
+    if (t.run) x.kind = x.kind + " · ●"; else if (ms >= 60e3) x.kind = x.kind + " · " + orbTShort(ms);
+    if (ms >= 60e3 || t.run) x.sub = "⏱ " + jtFmtSpent(ms) + (x.sub && x.sub !== "Open task" ? " · " + x.sub : ""); }
+  return a; }; }
+function orbTaskBlock(t) { const ms = jtSpentMs(t); const cl = t.cl || []; const dn = cl.filter(x => x.d).length; const p = t.pr && jProject(t.pr);
+  const st = {todo: "To do", doing: "In progress", wait: "Waiting", done: "Done"}[t.st || "todo"] || t.st; const sys = !!t.rp, op = !sys && jOpk(t);
+  const late = t.due && t.due < dayKey() && t.st !== "done"; const fd = k => new Date(k + "T12:00:00").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"});
+  const cells = [
+    ["Time spent", '<b class="orb-tspent' + (t.run ? " run" : "") + '" data-tid="' + t.id + '">' + (t.run ? "● " : "") + (jtFmtSpent(ms)) + "</b>"],
+    ["Status", esc(st)],
+    t.pd ? ["Planned", esc(fd(t.pd) + (t.ptm ? " · " + t.ptm : ""))] : null,
+    t.due ? ["Deadline", '<span class="' + (late ? "bad" : "") + '">' + esc(fd(t.due)) + "</span>"] : null,
+    t.pri ? ["Priority", "!".repeat(t.pri)] : null,
+    cl.length ? ["Subtasks", dn + " / " + cl.length + '<i class="orb-tbar"><i style="width:' + Math.round(dn / cl.length * 100) + '%"></i></i>'] : null,
+    p ? ["Project", esc((p.icon || "◆") + " " + p.name)] : null,
+    sys ? ["Type", '<span class="orb-tty is-sys">⚙ System task</span>'] : op ? ["Type", '<span class="orb-tty is-op">◆ Operational task</span>'] : null].filter(Boolean);
+  return '<div class="orb-tgrid">' + cells.map(([k, v]) => '<div><span>' + k + "</span><b>" + v + "</b></div>").join("") + "</div>"; }
+{ const _ih = orbInfoHTML; orbInfoHTML = function (x) { let h = _ih.apply(this, arguments); if (!x || !x.task) return h; const t = x.task;
+  h = h.replace('<div class="orb-acts">', orbTaskBlock(t) + '<div class="orb-acts">');
+  const run = '<button type="button" class="orb-act orb-run' + (t.run ? " on" : "") + '" data-orbrun="' + t.id + '">' + (t.run ? "■ Stop" : "▶ Start") + "</button>";
+  const i = h.lastIndexOf("</div></div>"); return i > 0 ? h.slice(0, i) + run + h.slice(i) : h; }; }
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-orbrun]"); if (!b) return; ev.stopPropagation(); ev.preventDefault();
+  const t = J.entries.get(b.dataset.orbrun); if (!t) return; t.st = t.run ? "todo" : "doing"; jtTrack(t); jTouch(t); toast(t.run ? "▶ Timer started · " + (t.t || "Task") : "■ Stopped · " + jtFmtSpent(jtSpentMs(t)) + " in total"); orbRefresh(); }, true);
+setInterval(() => { document.querySelectorAll(".orb-tspent.run[data-tid]").forEach(el => { const t = J.entries.get(el.dataset.tid); if (t) el.textContent = "● " + jtFmtSpent(jtSpentMs(t)); }); }, 20e3);
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
