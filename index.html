@@ -464,6 +464,34 @@ body.jr-orb .hd-r{background:#1a1a1f}
 body.jr-orb .pz-ring{--hring:#f2f2f3}
 @keyframes pzRing{to{transform:scale(70);opacity:0;border-width:.2px}}
 @media (prefers-reduced-motion:reduce){.hd,.pz.pz-rev,.pz-ring{animation:none}.hd-sheet{transition:none}}
+/* bulk select + trash zone */
+#bk-zone{position:fixed;right:0;top:50%;transform:translate(0,-50%);z-index:2147480200;width:92px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:22px 0 0 22px;background:color-mix(in srgb,var(--bad,#c8322a) 12%,var(--surface,#fff));border:2px dashed var(--bad,#c8322a);border-right:0;color:var(--bad,#c8322a);font-family:var(--f-ui,system-ui,sans-serif);text-align:center;animation:bkIn .3s cubic-bezier(.2,.8,.2,1);transition:width .2s,background .2s;cursor:default}
+#bk-zone .bk-can{font-size:30px;transition:transform .2s}#bk-zone b{font-size:22px;font-family:var(--f-mono,ui-monospace,monospace)}#bk-zone small{font-size:11px;line-height:1.3;opacity:.8}
+body.bk-dragging #bk-zone{width:130px;background:color-mix(in srgb,var(--bad,#c8322a) 20%,var(--surface,#fff))}
+#bk-zone.hot{width:150px;background:var(--bad,#c8322a);color:#fff;border-style:solid}#bk-zone.hot .bk-can{transform:scale(1.35) rotate(-8deg)}
+@keyframes bkIn{from{transform:translate(100%,-50%)}}
+.bk-grab{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;background:var(--bad,#c8322a);color:#fff;font-weight:600;font-size:13px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bk-grab:active{cursor:grabbing}
+.bk-del{border-color:var(--bad,#c8322a)!important;color:var(--bad,#c8322a)!important}
+.bk-all[aria-pressed=true]{background:var(--ink,#222)!important;color:var(--paper,#fff)!important}
+.bk-ghost{position:fixed;left:0;top:0;z-index:2147480700;pointer-events:none;width:150px;height:48px}
+.bk-ghost i,.bk-ghost b{position:absolute;inset:0;border-radius:12px;background:var(--surface,#fff);border:1.5px solid var(--ink,#222);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bk-ghost i:nth-child(1){transform:rotate(-6deg) translate(-6px,4px)}.bk-ghost i:nth-child(2){transform:rotate(4deg) translate(6px,3px)}
+.bk-ghost b{display:flex;align-items:center;justify-content:center;font:700 14px var(--f-ui,system-ui,sans-serif);color:var(--ink,#222)}
+.bk-ghost.eat{animation:bkEat .26s ease-in forwards}.bk-ghost.back{animation:bkBack .2s ease-out forwards}
+@keyframes bkEat{to{opacity:0;scale:.2}}@keyframes bkBack{to{opacity:0}}
+body.bk-dragging,body.bk-dragging *{cursor:grabbing!important;user-select:none!important}
+.bk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147480800;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:14px;background:var(--ink,#1d1b17);color:var(--paper,#fff);font:500 14px var(--f-ui,system-ui,sans-serif);box-shadow:0 12px 30px rgba(0,0,0,.3);animation:bkT .25s ease-out}
+.bk-toast .btn{background:var(--paper,#fff)!important;color:var(--ink,#111)!important;border:0!important}
+@keyframes bkT{from{opacity:0;transform:translate(-50%,10px)}}
+body.jr-orb #bk-zone{background:#1d1416;color:#ff6b6b;border-color:#ff6b6b}body.jr-orb #bk-zone.hot{background:#e5484d;color:#fff}
+body.jr-orb .bk-ghost i,body.jr-orb .bk-ghost b{background:#1d1d21;border-color:#f2f2f3;color:#f2f2f3}
+@media (max-width:760px){#bk-zone{width:74px;min-height:160px}body.bk-dragging #bk-zone{width:110px}#bk-zone.hot{width:130px}}
+@media (prefers-reduced-motion:reduce){#bk-zone,.bk-ghost.eat,.bk-toast{animation:none}}
+#bk-zone>*{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:inherit!important}
+#cn-bar{flex-wrap:wrap;max-width:min(96vw,980px)}
+@media (max-width:760px){html body #cn-bar{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;width:calc(100vw - 24px)!important;max-width:none!important;padding:8px 10px!important;border-radius:16px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;scrollbar-width:none}
+  html body #cn-bar>*{flex:0 0 auto!important;width:auto!important;white-space:nowrap}html body #cn-bar .btn{min-height:36px!important;padding:0 12px!important;font-size:13px!important}html body #cn-bar>b{font-size:14px!important}}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -22009,17 +22037,25 @@ function legTagOf(p) { return "LEG" + String(legNo(p)).padStart(3, "0"); }
 function legLabel(p) { return "LEG " + String(legNo(p)).padStart(3, "0"); }
 function legPlanByTag(tag) { return legPlansAll().find(p => legTagOf(p) === tag); }
 function legTaskIds(p) { const s = new Set(); for (const d of p.days || []) for (const ph of d.phases || []) for (const t of ph.tasks || []) if (t.eid) s.add(t.eid); return s; }
-/* keep tags in step with the plans: a task inside a plan gets its tag, a task moved out loses it */
-function legTagSync() { if (!J.unlocked || !J.meta || !J.meta.leg1) return; legNumber(); const want = new Map();
-  for (const p of legPlansAll()) { const tg = legTagOf(p); for (const id of legTaskIds(p)) { if (!want.has(id)) want.set(id, new Set()); want.get(id).add(tg); } }
+/* origin tags: where a task comes from — #LEG002 (LEG plan), #prj-name (project), #goal-name (goal), #ev-name (event).
+   They follow the task: change its project / goal / plan and the tag changes with it. Hand-made tags are never touched. */
+const ORIGIN_RE = /^(LEG\d{3,}|prj-.+|goal-.+|ev-.+)$/;
+function tagSlug(s) { return String(s || "").toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 28) || "x"; }
+function originTags(e, legMap, gl) { const out = [];
+  const l = legMap.get(e.id); if (l) out.push(...[...l].sort());
+  if (e.pr) { const p = jProject(e.pr); if (p && !p.del) out.push("prj-" + tagSlug(p.name)); }
+  if (e.gl) { const g = gl.get(e.gl); if (g) out.push("goal-" + tagSlug(g.name)); }
+  if (e.par) { const v = J.entries.get(e.par); if (v && !v.del && v.kind === "event") out.push("ev-" + tagSlug(v.t)); }
+  return out; }
+function legTagSync() { if (!J.unlocked || !J.meta) return 0; if (J.meta.leg1) legNumber(); const legMap = new Map();
+  for (const p of legPlansAll()) { const tg = legTagOf(p); for (const id of legTaskIds(p)) { if (!legMap.has(id)) legMap.set(id, new Set()); legMap.get(id).add(tg); } }
+  const gl = new Map(); try { for (const g of glAll()) gl.set(g.id, g); } catch (e) {}
   let n = 0;
-  for (const e of J.entries.values()) { if (e.kind !== "task" || e._p) continue; const g = e.g || []; const w = want.get(e.id);
-    const keep = g.filter(x => !LEG_TAG_RE.test(x)); const nx = keep.concat(w ? [...w].sort() : []);
-    if (nx.length !== g.length || nx.some((x, i) => x !== g[i])) { if (!w && keep.length === g.length) continue; e.g = nx; jTouch(e); n++; } }
+  for (const e of J.entries.values()) { if (e.kind !== "task" || e._p || e.del) continue; const g = e.g || [];
+    const nx = g.filter(x => !ORIGIN_RE.test(x)).concat(originTags(e, legMap, gl));
+    if (nx.length !== g.length || nx.some((x, i) => x !== g[i])) { e.g = nx; jTouch(e); n++; } }
   return n; }
-var LEG_SIG = "";
-function legSig() { try { return legPlansAll().map(p => p.id + ":" + (+p.no || 0) + ":" + [...legTaskIds(p)].join(",")).join("|"); } catch (e) { return ""; } }
-setInterval(() => { try { if (!J.unlocked) return; const s = legSig(); if (s === LEG_SIG) return; LEG_SIG = s; if (legTagSync() && S.view === "journal" && J.f.tasks && !J.sel) jtPaintBody(); } catch (e) {} }, 1500);
+setInterval(() => { try { if (!J.unlocked || document.hidden) return; if (legTagSync() && S.view === "journal" && J.f.tasks && !J.sel && !document.querySelector("#jk-body .dragging")) jtPaintBody(); } catch (e) {} }, 2000);
 /* Tasks page: a LEG filter — pick a plan folder by its name, see the tasks tagged with its number */
 if (!("leg" in JK)) { JK.leg = ""; try { const s = JSON.parse(localStorage.getItem("lx:jtk-leg") || '""'); if (typeof s === "string") JK.leg = s; } catch (e) {} }
 { const _sp = jtSavePrefs; jtSavePrefs = function () { _sp.apply(this, arguments); try { localStorage.setItem("lx:jtk-leg", JSON.stringify(JK.leg || "")); } catch (e) {} }; }
@@ -22030,8 +22066,62 @@ function legFilterSel() { const P = legPlansAll(); if (!P.length) return ""; if 
 { const _pt = jPaintTasks; jPaintTasks = function (el) { legNumber(); const r = _pt.apply(this, arguments);
   try { const bar = el.querySelector(".jk-bar"); if (bar && !bar.querySelector(".jk-leg")) { const pj = bar.querySelector('[data-jtc="proj"]'); const h = legFilterSel(); if (h) { if (pj) pj.insertAdjacentHTML("afterend", h); else bar.insertAdjacentHTML("beforeend", h); } }
     /* the plain tag list hides LEG tags — they have their own filter */
-    const tg = bar && bar.querySelector('[data-jtc="tag"]'); if (tg) [...tg.options].forEach(o => { if (LEG_TAG_RE.test(o.value)) o.remove(); }); } catch (e) { console.error(e); }
+    const tg = bar && bar.querySelector('[data-jtc="tag"]'); if (tg) { const og = {prj: ["From a project", []], goal: ["From a goal", []], ev: ["From an event", []]};
+      [...tg.options].forEach(o => { if (LEG_TAG_RE.test(o.value)) { o.remove(); return; } const k = (o.value.match(/^(prj|goal|ev)-/) || [])[1]; if (k) { og[k][1].push(o); o.remove(); } });
+      for (const k in og) if (og[k][1].length) { const G = document.createElement("optgroup"); G.label = og[k][0]; og[k][1].forEach(o => G.append(o)); tg.append(G); } } } catch (e) { console.error(e); }
   return r; }; }
+
+/* ===== Bulk: select every task the current filter shows, then drag them all to the trash at once ===== */
+function bkVisible() { const d = document.getElementById("jr-doc"); if (!d) return []; const s = new Set();
+  d.querySelectorAll("[data-tid]").forEach(el => { if (el.offsetParent !== null || el.getClientRects().length) { const e = J.entries.get(el.dataset.tid); if (e && !e.del && e.kind === "task") s.add(el.dataset.tid); } });
+  return [...s]; }
+function bkOnTasks() { try { return S.view === "journal" && J.f.tasks && !J.sel; } catch (e) { return false; } }
+{ const _cb = cnBar; cnBar = function () { _cb.apply(this, arguments); try {
+  const tasks = bkOnTasks(); let bar = document.getElementById("cn-bar");
+  if (!bar && tasks && CN.on) { bar = document.createElement("div"); bar.id = "cn-bar"; document.body.append(bar); bar.innerHTML = "<b>0 selected</b>"; bar.insertAdjacentHTML("beforeend", '<button class="btn sm ghost" data-cnb="clear">✕ Close</button>'); }
+  if (bar && tasks) { const vis = bkVisible(); const all = vis.length && vis.every(id => CN.sel.has(id));
+    bar.insertAdjacentHTML("afterbegin", '<button type="button" class="btn sm bk-all" data-bk="all" aria-pressed="' + !!all + '">' + (all ? "☐ Unselect all" : "☑ Select all " + vis.length) + "</button>");
+    const first = bar.querySelector("b"); if (CN.sel.size && first) first.insertAdjacentHTML("afterend", '<span class="bk-grab" data-bk="grab" role="button" tabindex="0" title="Drag onto the trash on the right">⠿ ' + CN.sel.size + " " + (CN.sel.size === 1 ? "task" : "tasks") + ' → 🗑</span><button type="button" class="btn sm bk-del" data-bk="del">🗑 Delete</button>'); }
+  bkZone(tasks && CN.sel.size > 0);
+} catch (e) { console.error(e); } }; }
+function bkZone(on) { let z = document.getElementById("bk-zone");
+  if (!on) { if (z) z.remove(); return; }
+  if (!z) { z = document.createElement("div"); z.id = "bk-zone"; z.setAttribute("role", "button"); z.tabIndex = 0; document.body.append(z); bkZoneWire(z); }
+  const h = '<span class="bk-can">🗑</span><b>' + CN.sel.size + "</b><small>drag here<br>to delete</small>"; if (z.innerHTML !== h) z.innerHTML = h; }
+function bkDelete(ids) { ids = ids.filter(id => { const e = J.entries.get(id); return e && !e.del; }); if (!ids.length) return;
+  const now = Date.now(); for (const id of ids) { const e = J.entries.get(id); e.del = now; if (e.run) { try { jtTrack(e); } catch (x) {} } jTouch(e); }
+  CN.sel.clear(); CN.on = false; try { jtRefresh(); } catch (e) { jPaintDoc(); } cnMark();
+  bkToast(ids.length + " " + (ids.length === 1 ? "task" : "tasks") + " moved to the trash", () => { for (const id of ids) { const e = J.entries.get(id); if (e && e.del === now) { e.del = 0; jTouch(e); } } try { jtRefresh(); } catch (e) {} toast("Restored " + ids.length); }); }
+function bkToast(msg, undo) { document.querySelectorAll(".bk-toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "bk-toast"; t.setAttribute("role", "status");
+  t.innerHTML = "<span>" + esc(msg) + '</span><button type="button" class="btn sm">↶ Undo</button>'; document.body.append(t);
+  t.querySelector("button").onclick = () => { t.remove(); undo(); }; setTimeout(() => t.remove(), 9000); }
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-bk]"); if (!b) return; const a = b.dataset.bk;
+  if (a === "all") { ev.stopPropagation(); const vis = bkVisible(); if (vis.length && vis.every(id => CN.sel.has(id))) vis.forEach(id => CN.sel.delete(id)); else { CN.on = true; vis.forEach(id => CN.sel.add(id)); } cnMark(); }
+  else if (a === "del") { ev.stopPropagation(); bkDelete([...CN.sel]); } }, true);
+/* the drag: grab the "⠿ N tasks" chip (or any selected task row) and drop it on the trash */
+var BK = {g: null};
+function bkHot(x, y) { const z = document.getElementById("bk-zone"); if (!z) return false; const r = z.getBoundingClientRect(); return x >= r.left - 30 && x <= r.right + 10 && y >= r.top - 30 && y <= r.bottom + 30; }
+function bkStart(ev) { if (!CN.sel.size) return; ev.preventDefault(); ev.stopPropagation(); const n = CN.sel.size;
+  const g = document.createElement("div"); g.className = "bk-ghost"; g.innerHTML = '<i></i><i></i><b>' + n + " " + (n === 1 ? "task" : "tasks") + "</b>"; document.body.append(g);
+  BK.g = g; document.body.classList.add("bk-dragging"); bkMove(ev);
+  const mv = e => bkMove(e), up = e => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); const hit = e.type === "pointerup" && bkHot(e.clientX, e.clientY);
+    document.body.classList.remove("bk-dragging"); const z = document.getElementById("bk-zone"); if (z) z.classList.remove("hot");
+    if (hit) { g.classList.add("eat"); setTimeout(() => g.remove(), 260); bkDelete([...CN.sel]); } else { g.classList.add("back"); setTimeout(() => g.remove(), 220); } BK.g = null; };
+  addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up); }
+function bkMove(e) { if (!BK.g) return; BK.g.style.transform = "translate(" + (e.clientX + 12) + "px," + (e.clientY + 12) + "px)"; const z = document.getElementById("bk-zone"); if (z) z.classList.toggle("hot", bkHot(e.clientX, e.clientY)); }
+document.addEventListener("pointerdown", ev => { const b = ev.target.closest && ev.target.closest('[data-bk="grab"]'); if (b) bkStart(ev); }, true);
+function bkZoneWire(z) {
+  /* rows already drag (to reschedule); dropping a selected row here takes the whole selection */
+  z.addEventListener("dragover", ev => { if (!CN.sel.size) return; ev.preventDefault(); z.classList.add("hot"); });
+  z.addEventListener("dragleave", () => z.classList.remove("hot"));
+  z.addEventListener("drop", ev => { ev.preventDefault(); z.classList.remove("hot"); let id = ""; try { id = ev.dataTransfer.getData("text/plain"); } catch (e) {} if (id && !CN.sel.has(id)) CN.sel.add(id); bkDelete([...CN.sel]); });
+  z.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); bkDelete([...CN.sel]); } }); }
+/* touch: long-press-free — in select mode, dragging a selected row sideways also carries the whole stack */
+document.addEventListener("pointerdown", ev => { if (ev.pointerType === "mouse" || !CN.sel.size) return; const r = ev.target.closest && ev.target.closest("#jr-doc [data-tid]"); if (!r || !CN.sel.has(r.dataset.tid)) return;
+  const x0 = ev.clientX, y0 = ev.clientY; const mv = e => { if (Math.abs(e.clientX - x0) > 28 && Math.abs(e.clientX - x0) > Math.abs(e.clientY - y0) * 1.5) { off(); bkStart(e); } }, off = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", off); };
+  addEventListener("pointermove", mv); addEventListener("pointerup", off); }, true);
+/* a "Select all" right in the Tasks header, next to Select */
+{ const _pt2 = jPaintTasks; jPaintTasks = function (el) { const r = _pt2.apply(this, arguments); try { const sb = el.querySelector('.jk-head [data-cn="mode"]'); if (sb && !el.querySelector(".jk-head [data-bk=all]")) sb.insertAdjacentHTML("afterend", '<button type="button" class="btn sm jk-fbtn" data-bk="all" title="Select every task this filter shows">☑ All</button>'); } catch (e) {} return r; }; }
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
