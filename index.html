@@ -134,6 +134,104 @@ html body .xf.xs :is(.js-q,.js-a,.js-qa,.js-ans,.js-cloze,.js-opt,.js-chat,.js-m
   .jk-v-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
   body:has(.jr-paper.jk) .help-btn{bottom:calc(136px + env(safe-area-inset-bottom,0px))!important}
 }
+</style><style id="orbl-css">/* ---------- Orbit: list toggle ---------- */
+html:root body .orb .orb-lsw{pointer-events:auto;position:absolute;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(20,20,22,.82);color:#fff;font:500 13px var(--f-ui);cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 30px -14px rgba(0,0,0,.8);transition:background .25s,transform .25s}
+.orb-lsw:hover{background:rgba(40,40,44,.92)}.orb-lsw:active{transform:translateX(-50%) scale(.96)}
+.orb-lsw .i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f2f2f3;color:#141416;font-size:12px}
+.orb-lsw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.orb .orb-stage{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease,filter .5s ease}
+.orb.list-on .orb-stage{transform:scale(.62) rotate(-28deg)!important;opacity:0!important;filter:blur(8px)!important;pointer-events:none!important}
+html:root body .orb .orb-list{position:absolute;left:50%;top:calc(72px + env(safe-area-inset-top,0px));bottom:calc(120px + env(safe-area-inset-bottom,0px));width:min(760px,calc(100% - 28px));transform:translate(-50%,40px) scale(.96);opacity:0;pointer-events:none;overflow-y:auto;overscroll-behavior:contain;
+  z-index:29;padding:14px 12px 18px;border-radius:30px;background:rgba(18,18,20,.66);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 50px 90px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s ease;scrollbar-width:thin;scrollbar-color:#3a3a40 transparent;color:#f2f2f3;user-select:none;-webkit-user-select:none}
+html:root body .orb.list-on .orb-list{pointer-events:auto!important;transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+.orb:not(.list-on) .orb-list{transition-duration:.35s}
+.orb-lh{display:flex;align-items:baseline;justify-content:space-between;padding:6px 14px 12px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:6px}
+.orb-lh b{font:600 20px var(--f-ui);letter-spacing:-.01em}.orb-lh span{font:500 12px var(--f-ui);letter-spacing:.18em;color:#8d8d92}
+.orb-lg{display:flex;align-items:center;gap:10px;padding:14px 14px 6px;font:600 10.5px var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:#8d8d92}
+.orb-lg span{padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.07);letter-spacing:.08em}
+.orb-lg.late{color:#e58b7c}.orb-lg.late span{background:rgba(229,120,100,.16)}
+.orb-lr{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;cursor:pointer;transition:background .18s,transform .18s,opacity .35s}
+.orb-lr:hover,.orb-lr:focus-visible{background:rgba(255,255,255,.07);outline:0}
+.orb-lr.cur{background:rgba(255,255,255,.1)}
+.orb-lr.gone{opacity:0;transform:translateX(30px)}
+.orb.list-on .orb-lg,.orb.list-on .orb-lr,.orb.list-on .orb-lh{animation:orbLIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),24) * 24ms + 140ms)}
+@keyframes orbLIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.orb-lic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#d4d4d8 60%,#8c8c92);color:#141416;font-size:16px;box-shadow:0 6px 14px -6px rgba(0,0,0,.7)}
+.orb-lck{flex:none;width:26px;height:26px;margin:0 6px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.orb-lck:hover{border-color:#fff;background:rgba(255,255,255,.15)}
+.orb-lr.gone .orb-lck{background:#f2f2f3;border-color:#f2f2f3}
+.orb-ltx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.orb-ltx b{font:500 15.5px/1.25 var(--f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orb-ltx small{font:400 12.5px var(--f-ui);color:#8d8d92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orb-lr.tn-miss .orb-ltx small{color:#e58b7c}
+.orb-ltag{flex:none;font:600 10px var(--f-ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.orb-ltag.is-sys{background:rgba(90,150,210,.2);color:#9cc6ec}.orb-ltag.is-op{background:rgba(214,130,60,.2);color:#f0b27a}
+.orb-lr.is-sys{box-shadow:inset 3px 0 0 #5f97cc}.orb-lr.is-op{box-shadow:inset 3px 0 0 #d2843f}
+.orb-lpct{flex:none;width:74px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.orb-lpct i{display:block;height:3px;border-radius:2px;background:#f2f2f3;align-self:flex-start;max-width:100%}
+.orb-lpct em{font:500 11px var(--f-ui);font-style:normal;color:#8d8d92}
+.orb-lgo{flex:none;font-size:20px;color:#55555b;transition:transform .2s,color .2s}.orb-lr:hover .orb-lgo{transform:translateX(3px);color:#f2f2f3}
+.orb-le{padding:40px;text-align:center;color:#8d8d92}
+@media (max-width:760px){html:root body .orb .orb-list{width:calc(100% - 16px);top:calc(66px + env(safe-area-inset-top,0px));bottom:29%;border-radius:26px;padding:10px 6px 14px}.orb-lr{padding:11px 8px}.orb-ltag{display:none}.orb-lr.is-sys .orb-ltx small::before{content:"⚙ "}.orb-lr.is-op .orb-ltx small::before{content:"◆ "}}
+@media (prefers-reduced-motion:reduce){.orb .orb-stage,.orb-list{transition:opacity .2s}.orb.list-on .orb-lg,.orb.list-on .orb-lr,.orb.list-on .orb-lh{animation:none}}
+
+/* ---------- Tasks page in the Orbit theme: dark ---------- */
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk{background:#16161a!important;background-image:none!important;color:#e9e9ec!important;border:1px solid #26262b!important;border-radius:28px!important;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk :is(h1,h2,h3,h4){color:#f4f4f6!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk :is(.btn,.jk-when,.jk-views button,select.inp,input.inp,.search){background:#1d1d21!important;color:#e9e9ec!important;border:1px solid #2c2c32!important;box-shadow:none!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk :is(.btn.primary){background:#f2f2f3!important;color:#141416!important;border-color:#f2f2f3!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-views{background:#1d1d21!important;border:1px solid #2c2c32!important;border-radius:12px!important;padding:3px!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-views button{border:0!important;border-radius:9px!important;background:transparent!important;color:#9b9ba3!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-views button[aria-pressed="true"]{background:#2f2f35!important;color:#fff!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-when.on{background:#f2f2f3!important;color:#141416!important;border-color:#f2f2f3!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-when.bad{color:#e58b7c!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-stats span{border:1px solid #2c2c32!important;color:#9b9ba3!important;background:#1d1d21!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-stats b{color:#f4f4f6!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk :is(.muted,.jk-qp){color:#8d8d92!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-qa{background:#1a1a1e!important;border:1px solid #2c2c32!important;border-radius:16px!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk :is(.jk-card,.jk-col,.jk-row,.jk-grp,.jk-tblw,.jk-tbl td,.jk-tbl th){background-color:transparent;border-color:#26262b!important;color:#e9e9ec}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-col{background:#1a1a1e!important;border-radius:16px!important}
+html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-card{background:#202025!important;border-radius:12px!important}
+/* the simple table */
+.ot{--ot-c:28px minmax(0,2.6fr) 128px minmax(0,1.3fr) 104px 96px;border:1px solid #26262b;border-radius:14px;overflow:hidden;background:#17171b;font:14px var(--f-ui);color:#e6e6ea}
+.ot-h,.ot-r{display:grid;grid-template-columns:var(--ot-c);align-items:center;gap:0 14px;padding:0 16px}
+.ot-h{height:42px;font:500 12.5px var(--f-ui);color:#86868e;border-bottom:1px solid #26262b;background:#1a1a1f}
+.ot-g{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;font:600 10.5px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#86868e;border-bottom:1px solid #222227}
+.ot-g span{padding:1px 7px;border-radius:999px;background:#25252a;letter-spacing:.04em}.ot-g.late{color:#e58b7c}
+.ot-r{min-height:50px;border-bottom:1px solid #222227;transition:background .15s}
+.ot-r:hover{background:#1d1d22}.ot-r:last-of-type{border-bottom:0}
+.ot-ck{width:18px;height:18px;border-radius:5px;border:1.5px solid #4a4a52;background:transparent;color:#141416;font:700 11px/1 var(--f-ui);display:grid;place-items:center;cursor:pointer;padding:0}
+.ot-ck:hover{border-color:#cfcfd4}.ot-r.done .ot-ck{background:#3ecf8e;border-color:#3ecf8e}
+.ot-t{all:unset;cursor:pointer;min-width:0;display:flex;align-items:center;gap:8px}
+.ot-tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ececf0}.ot-t:hover .ot-tt{text-decoration:underline;text-underline-offset:3px}
+.ot-t:focus-visible{outline:2px solid #9cc6ec;outline-offset:2px;border-radius:4px}
+.ot-r.done .ot-tt{color:#6f6f77;text-decoration:line-through}
+.ot-tag{flex:none;font:600 10px var(--f-ui);font-style:normal;letter-spacing:.08em;padding:2px 7px;border-radius:5px;border:1px solid}
+.ot-tag.is-sys{color:#8fbbe6;border-color:rgba(95,151,204,.45);background:rgba(95,151,204,.12)}.ot-tag.is-op{color:#f0ad73;border-color:rgba(210,132,63,.45);background:rgba(210,132,63,.12)}
+.ot-r.is-sys{box-shadow:inset 3px 0 0 #5f97cc}.ot-r.is-op{box-shadow:inset 3px 0 0 #d2843f}
+.ot-st{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;border:1px solid #33333a;background:#1d1d22;font:500 12px var(--f-ui);color:#cfcfd5;white-space:nowrap}
+.ot-st i{width:7px;height:7px;border-radius:50%;flex:none}
+.ot-st.s-todo i{border:1.5px solid #8d8d95;width:9px;height:9px;box-sizing:border-box}
+.ot-st.s-doing{color:#9cc6ec;border-color:rgba(95,151,204,.4)}.ot-st.s-doing i{background:#5f9be0;box-shadow:0 0 0 3px rgba(95,155,224,.18)}
+.ot-st.s-wait{color:#e9c27a;border-color:rgba(233,194,122,.35)}.ot-st.s-wait i{border:1.5px dashed #e9c27a;width:9px;height:9px;box-sizing:border-box}
+.ot-st.s-done{color:#6fd7a5;border-color:rgba(62,207,142,.35)}.ot-st.s-done i{width:auto;height:auto;border-radius:0}.ot-st.s-done i::before{content:"✓";font:700 11px var(--f-ui);font-style:normal}
+.ot-p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c4c4ca}
+.ot-d{font:500 13px var(--f-ui);color:#b5b5bc;white-space:nowrap;font-variant-numeric:tabular-nums}.ot-d.bad,.ot-m .bad{color:#ef8f7f}
+.ot-m{display:none}
+.ot-f{padding:12px 16px;font:500 12.5px var(--f-ui);color:#86868e;border-top:1px solid #222227;background:#1a1a1f}
+.ot-empty{padding:40px;text-align:center;color:#86868e}
+@media (max-width:860px){
+  .ot{--ot-c:26px minmax(0,1fr) auto;border-radius:16px}
+  .ot-h{display:none}.ot-h,.ot-r{padding:0 12px;gap:2px 12px}
+  .ot-r{padding-top:11px;padding-bottom:11px;align-items:start}
+  .ot-ck{margin-top:2px;width:20px;height:20px}
+  .ot-tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ot-p,.ot-d{display:none}
+  .ot-m{display:block;grid-column:2/-1;font:500 12.5px var(--f-ui);color:#8d8d95;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ot-m:empty{display:none}
+  .ot-tag{display:none}.ot-r.is-sys .ot-m::before{content:"⚙ system · ";color:#8fbbe6}.ot-r.is-op .ot-m::before{content:"◆ operational · ";color:#f0ad73}
+}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -11767,7 +11865,7 @@ function jtStats() {
 }
 function jtBodyHTML() {
   const ts = jtFiltered(); const v = JK.view;
-  return v === "proc" ? jopHTML() : v === "orbit" ? jtOrbitHTML() : v === "day" ? jtDayView(ts) : v === "list" ? jtList(ts) : v === "table" ? jtTable(ts) : v === "cal" ? jtCalendar(ts) : jtBoard(ts);
+  return v === "proc" ? jopHTML() : v === "orbit" ? jtOrbitHTML() : v === "day" ? jtDayView(ts) : v === "list" ? (document.body.classList.contains("jr-orb") ? jtSimple(ts) : jtList(ts)) : v === "table" ? jtTable(ts) : v === "cal" ? jtCalendar(ts) : jtBoard(ts);
 }
 function jtWhenHTML() {
   const base = jtFiltered(true).filter(t => t.st !== "done"); const n = w => { const s = JK.when; JK.when = w; const c = w === "all" ? base.length : jtFiltered().length; JK.when = s; return c; };
@@ -21251,6 +21349,65 @@ function orbWireR(menu) {
   const up = () => { if (!M.drag) return; M.drag = null; if (M.moved) { orbSubGo(Math.round(M.tgt)); setTimeout(() => { M.moved = false; }, 60); } };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
 }
+/* ===== Orbit: wheel ⇄ list (all items of the section, animated, in the Orbit look) ===== */
+var ORBL = {on: (() => { try { return localStorage.getItem("lx:orblist") === "1"; } catch (e) { return false; } })()};
+function orbListSave() { try { localStorage.setItem("lx:orblist", ORBL.on ? "1" : "0"); } catch (e) {} }
+function orbListHTML() {
+  const its = ORB.items || []; if (!its.length) return '<div class="orb-le">Nothing here yet.</div>';
+  const isT = ORB.sec === "tasks"; let h = "", last = null, gi = 0;
+  const kinds = new Set(its.map(x => x.bl || x.kind)); const grp = isT || (kinds.size > 1 && kinds.size <= 8);
+  its.forEach((x, i) => {
+    const g = x.bl || x.kind || "";
+    if (grp && g !== last) { last = g; const n = its.filter(y => (y.bl || y.kind || "") === g).length; h += '<div class="orb-lg' + (x.b === "late" ? " late" : "") + '" style="--i:' + (gi++ + i) + '"><b>' + esc(g) + "</b><span>" + n + "</span></div>"; }
+    const t = x.task; const sys = !!(t && t.rp), op = !!(t && !sys && jOpk(t));
+    h += '<div class="orb-lr' + (i === ORB.cur ? " cur" : "") + (x.tone ? " tn-" + x.tone : "") + (sys ? " is-sys" : op ? " is-op" : "") + '" style="--i:' + (gi + i) + '" data-orbl="' + i + '" role="button" tabindex="0">' +
+      (t ? '<button type="button" class="orb-lck" data-orblck="' + i + '" aria-label="Mark done"></button>' : '<span class="orb-lic">' + esc(x.ic || "•") + "</span>") +
+      '<span class="orb-ltx"><b dir="auto">' + esc(x.name || "") + '</b><small dir="auto">' + esc(x.sub || x.kind || "") + "</small></span>" +
+      (sys ? '<i class="orb-ltag is-sys">System</i>' : op ? '<i class="orb-ltag is-op">Operational</i>' : "") +
+      (x.pct != null ? '<span class="orb-lpct"><i style="width:' + Math.max(0, Math.min(100, x.pct)) + '%"></i><em>' + x.pct + "%</em></span>" : "") + '<span class="orb-lgo" aria-hidden="true">›</span></div>';
+  });
+  return h;
+}
+function orbListSync() {
+  const o = document.getElementById("orb"); if (!o) return;
+  let b = document.getElementById("orb-lt");
+  if (!b) { b = document.createElement("button"); b.id = "orb-lt"; b.type = "button"; b.className = "orb-lsw"; o.appendChild(b);
+    b.addEventListener("click", ev => { ev.stopPropagation(); ORBL.on = !ORBL.on; orbListSave(); orbListSync(); }); }
+  let L = document.getElementById("orb-list");
+  if (!L) { L = document.createElement("div"); L.id = "orb-list"; L.className = "orb-list"; L.setAttribute("role", "list"); o.appendChild(L);
+    L.addEventListener("click", ev => { const ck = ev.target.closest("[data-orblck]"); if (ck) { ev.stopPropagation(); const x = ORB.items[+ck.dataset.orblck]; if (x && x.task) { const r = ck.closest(".orb-lr"); r.classList.add("gone"); x.task.st = "done"; x.task.dn = Date.now(); jTouch(x.task); toast("✓ " + (x.task.t || "Task")); setTimeout(() => orbRefresh(), 420); } return; }
+      const r = ev.target.closest("[data-orbl]"); if (r) { ev.stopPropagation(); const i = +r.dataset.orbl; ORB.cur = i; ORB.key = ORB.items[i] && ORB.items[i].id; orbOpenItem(ORB.items[i]); } });
+    L.addEventListener("keydown", ev => { if (ev.key === "Enter") { const r = ev.target.closest("[data-orbl]"); if (r) { ev.preventDefault(); orbOpenItem(ORB.items[+r.dataset.orbl]); } } });
+    L.addEventListener("wheel", ev => ev.stopPropagation(), {passive: true}); }
+  b.innerHTML = ORBL.on ? '<span class="i">◎</span><b>Wheel</b>' : '<span class="i">☰</span><b>List</b>'; b.setAttribute("aria-pressed", String(ORBL.on));
+  const was = o.classList.contains("list-on");
+  if (ORBL.on) { L.innerHTML = '<div class="orb-lh"><b>' + esc(typeof orbSecName === "function" ? orbSecName() : "") + "</b><span>" + (ORB.items || []).length + "</span></div>" + orbListHTML(); if (!was) { L.scrollTop = 0; requestAnimationFrame(() => o.classList.add("list-on")); } }
+  else if (was) o.classList.remove("list-on");
+}
+{ const _op = orbPaint; orbPaint = function () { const r = _op.apply(this, arguments); try { orbListSync(); } catch (e) { console.error(e); } return r; }; }
+
+/* ===== Tasks page in the Orbit theme: dark, a simple clear table ===== */
+function otFd(k) { return k ? (k === dayKey() ? "Today" : new Date(k + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short"})) : "—"; }
+function otStatus(t) { const st = t.st || "todo"; const M = {todo: "To do", doing: "In progress", wait: "Waiting", done: "Done"}; return '<span class="ot-st s-' + esc(st) + '"><i></i>' + esc(M[st] || st) + "</span>"; }
+function otRow(t) {
+  const p = t.pr && jProject(t.pr); const sys = !!t.rp, op = !sys && jOpk(t); const late = t.st !== "done" && jtBucket(t) === "late";
+  const plan = otFd(t.pd) + (t.pd && t.ptm ? " " + t.ptm : ""); const dl = otFd(t.due);
+  return '<div class="ot-r' + (t.st === "done" ? " done" : "") + (sys ? " is-sys" : op ? " is-op" : "") + (late ? " late" : "") + '" data-tid="' + t.id + '">' +
+    '<button class="ot-ck" data-jtk="tick" aria-label="' + (t.st === "done" ? "Mark not done" : "Mark done") + '">' + (t.st === "done" ? "✓" : "") + "</button>" +
+    '<button class="ot-t" data-jid="' + t.id + '"><span class="ot-tt" dir="auto">' + esc(t.t || "Untitled") + "</span>" + (sys ? '<em class="ot-tag is-sys">System</em>' : op ? '<em class="ot-tag is-op">Operational</em>' : "") + "</button>" +
+    otStatus(t) + '<span class="ot-p" dir="auto">' + (p ? esc((p.icon || "◆") + " " + p.name) : "—") + '</span><span class="ot-d">' + esc(plan) + '</span><span class="ot-d' + (late && t.due ? " bad" : "") + '">' + esc(dl) + "</span>" +
+    '<span class="ot-m">' + [p ? esc((p.icon || "◆") + " " + p.name) : "", t.pd ? "◷ " + esc(plan) : "", t.due ? '<b class="' + (late ? "bad" : "") + '">until ' + esc(dl) + "</b>" : ""].filter(Boolean).join(" · ") + "</span></div>";
+}
+function jtSimple(ts) {
+  const open = ts.filter(t => t.st !== "done"); const rows = [];
+  for (const [k, n] of JT_BK) { const list = open.filter(t => (jtBucket(t) === "past" ? "none" : jtBucket(t)) === k).sort(jtSort); if (!list.length) continue;
+    rows.push('<div class="ot-g' + (k === "late" ? " late" : "") + '"><b>' + esc(n) + "</b><span>" + list.length + "</span></div>"); list.forEach(t => rows.push(otRow(t))); }
+  let done = []; if (JK.done) { done = ts.filter(t => t.st === "done").sort((a, b) => (b.dn || b.u) - (a.dn || a.u)).slice(0, 60); if (done.length) { rows.push('<div class="ot-g"><b>Done</b><span>' + done.length + "</span></div>"); done.forEach(t => rows.push(otRow(t))); } }
+  return '<div class="ot"><div class="ot-h"><span></span><span>Task</span><span>Status</span><span>Project</span><span>Planned</span><span>Deadline</span></div>' +
+    (rows.length ? rows.join("") : '<div class="ot-empty">🎉 No tasks here.</div>') + '<div class="ot-f">' + open.length + " open" + (done.length ? " · " + done.length + " done shown" : "") + "</div></div>";
+}
+{ const _pt = jPaintTasks; jPaintTasks = function (el) { try { if (document.body.classList.contains("jr-orb") && !JK._orbv) { JK._orbv = 1; if (JK.view === "board") JK.view = "list"; } } catch (e) {} return _pt.apply(this, arguments); }; }
+
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
   let b = document.getElementById("orb-back");
