@@ -232,6 +232,8 @@ html:root body.jr-orb.jr-orb .jr .jr-paper.jk .jk-card{background:#202025!import
   .ot-m:empty{display:none}
   .ot-tag{display:none}.ot-r.is-sys .ot-m::before{content:"⚙ system · ";color:#8fbbe6}.ot-r.is-op .ot-m::before{content:"◆ operational · ";color:#f0ad73}
 }
+/* iOS only sends taps to delegated handlers on SVG parts that look clickable */
+[data-lbadd],[data-lbk],[data-lbgen],[data-lbf],[data-lbopen],svg [role="button"],svg [data-orbi],svg [tabindex]{cursor:pointer}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -21407,6 +21409,10 @@ function jtSimple(ts) {
     (rows.length ? rows.join("") : '<div class="ot-empty">🎉 No tasks here.</div>') + '<div class="ot-f">' + open.length + " open" + (done.length ? " · " + done.length + " done shown" : "") + "</div></div>";
 }
 { const _pt = jPaintTasks; jPaintTasks = function (el) { try { if (document.body.classList.contains("jr-orb") && !JK._orbv) { JK._orbv = 1; if (JK.view === "board") JK.view = "list"; } } catch (e) {} return _pt.apply(this, arguments); }; }
+
+/* mobile: any section opened from the "More" sheet closes the sheet (some sections stop the click before the sheet sees it) */
+document.addEventListener("click", ev => { const t = ev.target; if (!t.closest || !document.body.classList.contains("jr-sheet")) return;
+  if (t.closest("#jr-side") && t.closest(".jr-ti,[data-jlib],[data-jgw],[data-jzones],[data-jdash],[data-jsg],[data-jleg],[data-jcrm],[data-jlhub],[data-jho],[data-jplan],[data-jtasks],[data-jstudy],[data-jgraph],[data-jproj]")) setTimeout(() => { try { jSheet(false); window.scrollTo({top: 0}); } catch (e) {} }, 0); }, true);
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
