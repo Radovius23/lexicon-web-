@@ -22599,9 +22599,9 @@ function clTaskFilter() { const today = dayKey(); const q = norm(CL.q || "");
       if (CL.tw === "today" && !(b === "today" || b === "late")) return false; if (CL.tw === "week" && !["late", "today", "tom", "week"].includes(b)) return false;
       if (CL.tw === "late" && b !== "late") return false; if (CL.tw === "none" && (t.pd || t.due)) return false; }
     if (CL.tpr !== "all" && (CL.tpr === "none" ? !!t.pr : t.pr !== CL.tpr)) return false;
-    if (CL.tsrc) { if (CL.tsrc === "sys" ? !t.rp : CL.tsrc === "op" ? !jOpk(t) : !(t.g || []).includes(CL.tsrc)) return false; }
+    if (CL.tsrc) { if (CL.tsrc === "notag" ? (t.g || []).length > 0 : CL.tsrc === "sys" ? !t.rp : CL.tsrc === "op" ? !jOpk(t) : !(t.g || []).includes(CL.tsrc)) return false; }
     if (q && !norm((t.t || "") + " " + (t.b || "") + " " + (t.g || []).join(" ")).includes(q)) return false; void today; return true; }); }
-function clSrcOpts() { const o = [["", "Any source"], ["sys", "⚙ System tasks"], ["op", "◆ Operational"]];
+function clSrcOpts() { const o = [["", "Any source"], ["notag", "# Without hashtag"], ["sys", "⚙ System tasks"], ["op", "◆ Operational"]];
   for (const p of legPlansAll().slice().sort((a, b) => legNo(a) - legNo(b))) o.push([legTagOf(p), legLabel(p) + " · " + String(p.title || "Plan").trim()]);
   const goals = new Set(), evs = new Set(); for (const t of clAllTasks()) for (const g of t.g || []) { if (/^goal-/.test(g)) goals.add(g); else if (/^ev-/.test(g)) evs.add(g); }
   [...goals].sort().forEach(g => o.push([g, "◎ " + g.slice(5).replace(/-/g, " ")])); [...evs].sort().forEach(g => o.push([g, "◇ " + g.slice(3).replace(/-/g, " ")])); return o; }
