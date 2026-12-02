@@ -26,7 +26,9 @@
 .lxs-c .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.lxs-c button{padding:9px 14px;border-radius:10px;border:1px solid #444;background:#2a2a2d;color:#eee;font-weight:600;cursor:pointer}
 .lxs-c button.pri{background:#3ecf8e;border-color:#3ecf8e;color:#08140e}.lxs-c .e{color:#ff8a8a;min-height:1em;font-size:13px}.lxs-c .m{font:12px ui-monospace,Menlo,monospace;opacity:.6}
 .lxs-n{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147482500;display:flex;gap:10px;align-items:center;padding:9px 12px 9px 16px;border-radius:12px;background:#1b1b1d;color:#eee;border:1px solid rgba(62,207,142,.5);font:600 13px -apple-system,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.lxs-n button{padding:6px 12px;border-radius:8px;border:0;background:#3ecf8e;color:#08140e;font-weight:700;cursor:pointer}.lxs-n button.x{background:transparent;color:#aaa}`;
+.lxs-n button{padding:6px 12px;border-radius:8px;border:0;background:#3ecf8e;color:#08140e;font-weight:700;cursor:pointer}.lxs-n button.x{background:transparent;color:#aaa}
+.lxs-n{width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;flex-wrap:wrap;justify-content:center;top:calc(10px + env(safe-area-inset-top,0px))}
+@media (max-width:760px){.lxs-b{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;padding:5px 9px;font-size:11px;opacity:.85}}`;
   function ui() { if (document.getElementById("lxs-css")) return; const st = document.createElement("style"); st.id = "lxs-css"; st.textContent = css; (document.head || document.documentElement).appendChild(st); }
   function badge() { if (!document.body) return; ui(); let b = document.getElementById("lxs-b");
     if (!b) { b = document.createElement("button"); b.id = "lxs-b"; b.className = "lxs-b"; b.type = "button"; b.onclick = panel; document.body.appendChild(b); }
