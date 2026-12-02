@@ -381,6 +381,89 @@ body.pz-dragging,body.pz-dragging *{cursor:grabbing!important;user-select:none}
   .pz-cols{grid-template-columns:1fr}.pz-ch{height:72px}.pz-chs{height:72px}
 }
 .pz-b.short{flex-direction:row;align-items:center;gap:6px;padding:2px 7px}.pz-b.short b{flex:1;min-width:0}.pz-b.short span{flex:none}
+</style><style id="hd-css">/* ===== mobile half-day dial (Dossier + Orbit) ===== */
+.hd{--hb:#c9c0a8;--hs:#b8ae93;--hi:#2b2a26;--hk:#1d1c19;--hm:#6d6655;--hseg:#a99d7c;--hop:#d98a3a;--hsys:#4f7fbf;--hpl:#d7cfb7;--hnow:#c8322a;--hfab:#2f6fe0;
+  position:fixed;inset:0;z-index:2147480000;display:flex;flex-direction:column;background:var(--hb);color:var(--hk);font-family:var(--f-ui,system-ui,sans-serif);overflow:hidden;touch-action:pan-y;animation:hdIn .45s cubic-bezier(.2,.8,.2,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+body.jr-orb .hd{--hb:#121215;--hs:#1c1c21;--hi:#0a0a0c;--hk:#ececef;--hm:#8a8a93;--hseg:#2a2a31;--hpl:#202026;--hfab:#f2f2f3}
+@keyframes hdIn{from{opacity:0;transform:scale(.96) rotate(-2deg);transform-origin:90% 50%}}
+.hd button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hd-top{display:flex;align-items:flex-start;gap:8px;padding:12px 16px 2px}
+.hd-back{font-size:28px;line-height:1;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.06)!important}
+body.jr-orb .hd-back{background:#1f1f24!important}
+.hd-ttl{flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hd-ttl h2{margin:0;font-family:var(--f-head,Georgia,serif);font-size:24px;line-height:1.1;flex-basis:100%;font-weight:600;letter-spacing:-.01em;color:var(--hk)}
+.hd-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:var(--hi);color:#f3eee0;line-height:1}
+.hd-date span{font-size:9px;letter-spacing:.12em}.hd-date b{font-size:19px}
+body.jr-orb .hd-date{background:#f2f2f3;color:#111}
+.hd-ic{font-size:18px;color:var(--hm)}
+.hd-seg{display:flex;border-radius:99px;background:rgba(0,0,0,.08);padding:3px;margin-top:6px}
+body.jr-orb .hd-seg{background:#1f1f24}
+.hd-seg button{font-size:11px;padding:5px 9px;border-radius:99px;color:var(--hm);font-family:var(--f-mono,ui-monospace,monospace)}
+.hd-seg button[aria-pressed=true]{background:var(--hi);color:#f3eee0}
+body.jr-orb .hd-seg button[aria-pressed=true]{background:#f2f2f3;color:#111}
+.hd-pull{text-align:center;font-size:11px;color:var(--hm);padding:0;cursor:pointer;letter-spacing:.04em}
+.hd-dial{position:relative;flex:1 1 auto;display:flex;align-items:center;min-height:0}
+.hd-svg{display:block;overflow:visible}
+.hd-o{fill:var(--hs)}.hd-m{fill:var(--hpl)}.hd-i{fill:var(--hi)}
+body.jr-orb .hd-o{fill:#18181c;stroke:#26262c}body.jr-orb .hd-m{fill:#1e1e23}
+.hd-dash{fill:none;stroke:var(--hm);stroke-opacity:.35;stroke-dasharray:2 5;stroke-width:1}
+.hd-sep{stroke:var(--hm);stroke-opacity:.35}
+.hd-b path:first-child{fill:var(--hseg);stroke:var(--hb);stroke-width:1}
+.hd-b{cursor:pointer}
+.hd-b text{font-size:10px;font-weight:700;letter-spacing:.14em;fill:var(--hk);font-family:var(--f-mono,ui-monospace,monospace)}
+.hd-b.k-op path:first-child{fill:var(--hop)}.hd-b.k-sys path:first-child{fill:var(--hsys)}
+.hd-b.k-op text,.hd-b.k-sys text{fill:#fff}
+.hd-b.k-plan path:first-child{fill:var(--hpl);stroke-dasharray:3 3;stroke:var(--hm)}
+.hd-b.k-sleep path:first-child{fill:var(--hi)}.hd-b.k-sleep text{fill:#d9d2bd}
+.hd-b.k-log path:first-child{fill:#8d9a77}
+body.jr-orb .hd-b path:first-child{fill:#34343c}body.jr-orb .hd-b.k-op path:first-child{fill:var(--hop)}body.jr-orb .hd-b.k-sys path:first-child{fill:var(--hsys)}body.jr-orb .hd-b.k-log path:first-child{fill:#3e4a3a}body.jr-orb .hd-b.k-sleep path:first-child{fill:#0b0b0d}
+.hd-b.done{opacity:.45}
+.hd-ses{fill:#3f9b6b}
+.hd-tk{stroke:var(--hk);stroke-opacity:.5;stroke-width:1}.hd-tk.big{stroke-width:1.6;stroke-opacity:.85}
+.hd-n{fill:#f3eee0;font-size:17px;text-anchor:middle;font-family:var(--f-head,Georgia,serif)}
+body.jr-orb .hd-n{fill:#ececef}
+.hd-now{stroke:var(--hnow);stroke-width:2.4;stroke-linecap:round}
+.hd-nowt{fill:var(--hnow);font-size:12px;font-weight:700;text-anchor:end;font-family:var(--f-mono,ui-monospace,monospace)}
+.hd-c{fill:var(--hnow)}
+.hd-bot{display:flex;align-items:center;gap:10px;padding:6px 14px 14px}
+.hd-strip{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hd-strip button{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:conic-gradient(var(--hk) calc(var(--p)*360deg),transparent 0)!important;position:relative;color:var(--hk)}
+.hd-strip button::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--hb)}
+.hd-strip button>*{position:relative}
+.hd-strip span{font-size:7px;letter-spacing:.1em;color:var(--hm)}.hd-strip b{font-size:14px}
+.hd-strip button.on::before{background:var(--hi)}.hd-strip button.on b,.hd-strip button.on span{color:#f3eee0}
+body.jr-orb .hd-strip button.on::before{background:#f2f2f3}body.jr-orb .hd-strip button.on b,body.jr-orb .hd-strip button.on span{color:#111}
+.hd-strip button.today b{text-decoration:underline;text-underline-offset:3px}
+.hd-fab{flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:var(--hfab)!important;display:grid;grid-template-columns:repeat(2,9px);gap:5px;place-content:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.hd-fab i{width:9px;height:9px;border-radius:50%;background:#fff}.hd-fab i.f{background:transparent;border:2px solid #fff}
+body.jr-orb .hd-fab i{background:#111}body.jr-orb .hd-fab i.f{background:transparent;border-color:#111}
+/* the swipe-down task list */
+.hd-sheet{position:absolute;inset:0;background:var(--hb);display:flex;flex-direction:column;transform:translateY(-102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);padding-top:env(safe-area-inset-top);z-index:2}
+.hd-sheet.on{transform:none}
+.hd-sh{display:flex;align-items:center;gap:8px;padding:16px 16px 10px;border-bottom:1px solid rgba(0,0,0,.12)}
+body.jr-orb .hd-sh{border-color:#26262c}
+.hd-sh b{flex:1;font-family:var(--f-head,Georgia,serif);font-size:20px}
+.hd-sh button{font-size:12px;color:var(--hm)}.hd-sh .hd-up{font-size:20px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.07)!important;color:var(--hk)}
+.hd-ll{flex:1;overflow:auto;padding:6px 14px 10px;-webkit-overflow-scrolling:touch}
+.hd-ls{display:flex;justify-content:space-between;margin:14px 2px 6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hm);font-family:var(--f-mono,ui-monospace,monospace)}
+.hd-r{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.28);margin-bottom:6px;border-left:4px solid transparent}
+body.jr-orb .hd-r{background:#1a1a1f}
+.hd-r.k-op{border-left-color:var(--hop)}.hd-r.k-sys{border-left-color:var(--hsys)}
+.hd-ck{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--hk)!important;font-size:13px;line-height:1}
+.hd-r.done .hd-ck{background:var(--hk)!important;color:var(--hb)}
+.hd-r.done b{text-decoration:line-through;opacity:.55}
+.hd-rt{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px}
+.hd-rt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-rt span{font-size:11px;color:var(--hm)}
+.hd-empty{text-align:center;color:var(--hm);margin-top:40px;line-height:1.6}
+.hd-grab{text-align:center;font-size:11px;color:var(--hm);padding:8px 0 14px;cursor:pointer}
+/* Planning opens out of the dial: a circular reveal + a ring sweep (Dossier / Orbit only) */
+.pz.pz-rev{animation:pzRev .62s cubic-bezier(.65,0,.25,1) both}
+@keyframes pzRev{from{clip-path:circle(0 at var(--ox,90%) var(--oy,90%))}to{clip-path:circle(150% at var(--ox,90%) var(--oy,90%))}}
+.pz-ring{position:fixed;left:var(--ox);top:var(--oy);width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid var(--hring,#c8322a);z-index:2147480600;pointer-events:none;animation:pzRing .7s cubic-bezier(.2,.8,.2,1) forwards}
+body.jr-orb .pz-ring{--hring:#f2f2f3}
+@keyframes pzRing{to{transform:scale(70);opacity:0;border-width:.2px}}
+@media (prefers-reduced-motion:reduce){.hd,.pz.pz-rev,.pz-ring{animation:none}.hd-sheet{transition:none}}
 </style><style id="evb-css">/* ===== Evidence boards ===== */
 .evbl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .evbl-c{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
@@ -21812,6 +21895,101 @@ function pzInject() { if (PZ.open) return;
   const m = document.querySelector("#jr-doc .dp-mode"); if (m && !m.querySelector("[data-pzopen]")) { const b = document.createElement("button"); b.type = "button"; b.dataset.pzopen = "1"; b.className = "pz-open"; b.textContent = "🗓 Planning"; m.appendChild(b); } }
 new MutationObserver(() => { try { pzInject(); } catch (e) {} }).observe(document.documentElement, {childList: true, subtree: true});
 document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-pzopen]"); if (!b) return; ev.stopPropagation(); ev.preventDefault(); let d = null; try { if (J.f.plan && typeof DP !== "undefined" && DP.day) d = DP.day; } catch (e) {} pzOpenUI(d); }, true);
+
+/* ===== Mobile Day as a half-day dial (Dossier + Orbit): first / second half of the day, swipe down = task list ===== */
+var HD = {half: null, list: false, classic: false, day: null, el: null};
+function hdOn() { try { return window.innerWidth < 760 && S.view === "journal" && J.unlocked && J.f.plan && !J.sel && !HD.classic && (jDos() || document.body.classList.contains("jr-orb")); } catch (e) { return false; } }
+function hdNowM() { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+function hdTitle(day, half) { if (day !== dayKey() || (new Date().getHours() >= 12 ? 1 : 0) !== half) return half ? "Your afternoon & evening" : "Your night & morning"; const h = new Date().getHours(); return h < 5 ? "Your night" : h < 12 ? "Your morning" : h < 17 ? "Your afternoon" : "Your evening"; }
+function hdBlocks(day) { const out = []; const today = dayKey();
+  for (const t of jtAll()) { if (t.pd !== day || jMin(t.ptm) == null) continue; const s = jMin(t.ptm); out.push({s, e: s + Math.max(15, +t.pdur || 30), t, lab: t.t || "Task", k: t.rp ? "sys" : jOpk(t) ? "op" : "", done: t.st === "done"}); }
+  const e = jpDayE(day);
+  for (const it of (e && e.items) || []) { const s = jMin(it.tm); if (s == null) continue; const d = Math.max(15, +it.dur || (it.ty === "sleep" ? 0 : 30)); if (!d) continue; out.push({s, e: s + d, it, lab: it.t || it.ty || "Plan", k: it.st === "plan" ? "plan" : "log"}); }
+  const prev = jpDayE(jpShift(day, -1)); const sl = prev && (prev.items || []).filter(x => x.ty === "sleep" && x.st !== "plan" && jMin(x.tm) >= 18 * 60).sort((a, b) => jMin(b.tm) - jMin(a.tm))[0];
+  const wake = e && (e.items || []).filter(x => x.ty === "wake" && x.st !== "plan").sort((a, b) => jMin(a.tm) - jMin(b.tm))[0];
+  if (sl && wake) out.push({s: 0, e: jMin(wake.tm), lab: "Sleep", k: "sleep"});
+  const bed = e && (e.items || []).filter(x => x.ty === "sleep" && jMin(x.tm) >= 18 * 60).sort((a, b) => jMin(a.tm) - jMin(b.tm))[0];
+  if (bed) out.push({s: jMin(bed.tm), e: 1440, lab: "Sleep", k: "sleep"});
+  let ses = []; try { ses = jpSessions(day); } catch (e2) {}
+  return {blk: out.sort((a, b) => a.s - b.s), ses}; }
+function hdFit(s, n) { if (s.length <= n) return s; const w = s.split(/\s+/)[0]; return w.length <= n ? w : orbCut(w, n); }
+function hdSVG(day, half, W, H) { const cx = W * .9, cy = H * .5, R = Math.min(H * .5, W * .86); const h0 = half * 720;
+  const th = m => 180 + (m - h0) / 720 * 180; const P = (r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const arc = (r0, r1, a0, a1) => { const [x0, y0] = P(r1, a0), [x1, y1] = P(r1, a1), [x2, y2] = P(r0, a1), [x3, y3] = P(r0, a0); const L = a1 - a0 > 180 ? 1 : 0; return "M" + x0.toFixed(1) + " " + y0.toFixed(1) + "A" + r1 + " " + r1 + " 0 " + L + " 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + "L" + x2.toFixed(1) + " " + y2.toFixed(1) + "A" + r0 + " " + r0 + " 0 " + L + " 0 " + x3.toFixed(1) + " " + y3.toFixed(1) + "Z"; };
+  const cpath = (r, a0, a1) => { const fl = (a0 + a1) / 2 < 270; if (fl) { r += 7; [a0, a1] = [a1, a0]; } const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return "M" + x0.toFixed(1) + " " + y0.toFixed(1) + "A" + r + " " + r + " 0 0 " + (fl ? 0 : 1) + " " + x1.toFixed(1) + " " + y1.toFixed(1); };
+  const rO = R, rB = R * .78, rT1 = R * .76, rT0 = R * .62, rIn = R * .6; let h = "";
+  h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rO + '" class="hd-o"/><circle cx="' + cx + '" cy="' + cy + '" r="' + rT1 + '" class="hd-m"/><circle cx="' + cx + '" cy="' + cy + '" r="' + rIn + '" class="hd-i"/>';
+  h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((rB + rO) / 2) + '" class="hd-dash"/>';
+  for (let k = 0; k <= 4; k++) { const a = 180 + k * 45; const [x0, y0] = P(rB, a), [x1, y1] = P(rO, a); h += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" class="hd-sep"/>'; }
+  const {blk, ses} = hdBlocks(day); let i = 0;
+  for (const b of blk) { const s = Math.max(b.s, h0), e = Math.min(b.e, h0 + 720); if (e <= s) continue; const a0 = th(s) + .4, a1 = th(e) - .4; if (a1 <= a0) continue; const id = "hdp" + (i++);
+    h += '<g class="hd-b k-' + (b.k || "t") + (b.done ? " done" : "") + '"' + (b.t ? ' data-hdt="' + b.t.id + '"' : "") + ' role="button"><path d="' + arc(rB + 2, rO - 2, a0, a1) + '"/>' +
+      '<path id="' + id + '" d="' + cpath((rB + rO) / 2 - 4, a0, a1) + '" fill="none" stroke="none"/><text><textPath href="#' + id + '" startOffset="50%">' + esc(hdFit(String(b.lab).toUpperCase(), Math.max(2, Math.floor(((rB + rO) / 2) * (a1 - a0) * Math.PI / 180 / 8.6)))) + "</textPath></text></g>"; }
+  const T0 = new Date(day + "T00:00:00").getTime(); for (const sg of ses) { const s = Math.max((sg.s0 - T0) / 60e3, h0), e = Math.min((sg.e - T0) / 60e3, h0 + 720); if (e <= s) continue; h += '<path class="hd-ses" d="' + arc(rT1 - 5, rT1 - 1, th(s), th(e)) + '"/>'; }
+  for (let m = h0; m <= h0 + 720; m += 15) { const a = th(m); const big = m % 60 === 0; const [x0, y0] = P(big ? rT0 + 2 : rT1 - 14, a), [x1, y1] = P(rT1 - 3, a); h += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" class="hd-tk' + (big ? " big" : "") + '"/>'; }
+  for (let hr = half * 12; hr <= half * 12 + 12; hr++) { const [x, y] = P(rIn * .8, th(hr * 60)); h += '<text x="' + x.toFixed(1) + '" y="' + (y + 6).toFixed(1) + '" class="hd-n">' + (hr % 24) + "</text>"; }
+  const today = dayKey(), nm = hdNowM();
+  if (day === today && nm >= h0 && nm <= h0 + 720) { const a = th(nm); const [x1, y1] = P(R * 1.03, a), [lx, ly] = P(R * 1.03, a + (a < 270 ? -5 : 5)); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x1 + '" y2="' + y1 + '" class="hd-now"/><text x="' + (lx - 6) + '" y="' + (ly + 4) + '" class="hd-nowt">' + pzHM(nm) + "</text>"; }
+  h += '<circle cx="' + cx + '" cy="' + cy + '" r="7" class="hd-c"/>';
+  return '<svg class="hd-svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" aria-label="' + (half ? "Afternoon and evening" : "Night and morning") + ' dial">' + h + "</svg>"; }
+function hdList(day) { const today = dayKey(); const all = jtAll().filter(t => t.st !== "done" || t.pd === day);
+  const timed = all.filter(t => t.pd === day && jMin(t.ptm) != null).sort((a, b) => jMin(a.ptm) - jMin(b.ptm));
+  const loose = all.filter(t => t.pd === day && jMin(t.ptm) == null && t.st !== "done");
+  const due = all.filter(t => t.st !== "done" && t.due === day && t.pd !== day);
+  const late = day === today ? all.filter(t => t.st !== "done" && ((t.due && t.due < today) || (t.pd && t.pd < today)) && t.pd !== day) : [];
+  const row = t => { const k = t.rp ? "sys" : jOpk(t) ? "op" : ""; const ms = jtSpentMs(t);
+    return '<div class="hd-r' + (t.st === "done" ? " done" : "") + (k ? " k-" + k : "") + '"><button type="button" class="hd-ck" data-hdck="' + t.id + '" aria-label="Done">' + (t.st === "done" ? "✓" : "") + '</button><button type="button" class="hd-rt" data-hdt="' + t.id + '"><b dir="auto">' + esc(t.t || "Task") + "</b><span>" +
+      [t.ptm && t.pd === day ? t.ptm + " · " + pzFmt(Math.max(15, +t.pdur || 30)) : "", t.due ? (t.due < today ? "overdue " : "due ") + jDateLabel(t.due) : "", ms >= 60e3 ? "⏱ " + pzFmt(ms / 60e3) : "", k === "sys" ? "⚙ system" : k === "op" ? "◆ operational" : ""].filter(Boolean).map(esc).join(" · ") + "</span></button></div>"; };
+  const sec = (n, L) => L.length ? '<div class="hd-ls"><b>' + n + "</b><span>" + L.length + "</span></div>" + L.map(row).join("") : "";
+  const body = sec("Overdue", late) + sec("Scheduled", timed) + sec("This day, any time", loose) + sec("Due this day", due);
+  return body || '<p class="hd-empty">Nothing planned for this day.<br>Tap ◎ to plan it.</p>'; }
+function hdPaint() { if (!hdOn()) { hdHide(); return; } const day = DP.day || dayKey(); HD.day = day; if (HD.half == null || HD.dayFor !== day) { HD.half = day === dayKey() ? (new Date().getHours() >= 12 ? 1 : 0) : 1; HD.dayFor = day; }
+  let R = document.getElementById("hd"); if (!R) { R = document.createElement("div"); R.id = "hd"; R.className = "hd"; (document.querySelector(".jr") || document.body).appendChild(R); hdWire(R); document.body.classList.add("hd-on"); }
+  const W = window.innerWidth, Hh = Math.max(300, Math.round(Math.min(window.innerHeight - 215, W * 1.75))); const d = new Date(day + "T12:00:00");
+  const mon = pzMon(day); const strip = Array.from({length: 7}, (_, i) => { const k = jpShift(mon, i), dd = new Date(k + "T12:00:00"); let l = 0; try { l = Math.min(1, pzLoad(k) / PZ.cfg.cap); } catch (e) {} return '<button type="button" class="' + (k === day ? "on" : "") + (k === dayKey() ? " today" : "") + '" data-hdday="' + k + '" style="--p:' + l + '"><span>' + dd.toLocaleDateString("en-GB", {weekday: "short"}).toUpperCase() + "</span><b>" + dd.getDate() + "</b></button>"; }).join("");
+  R.innerHTML = '<div class="hd-top"><button type="button" class="hd-back" data-hda="back" aria-label="Back">‹</button><div class="hd-ttl"><h2>' + esc(hdTitle(day, HD.half)) + '</h2><div class="hd-date"><span>' + d.toLocaleDateString("en-GB", {weekday: "short"}).toUpperCase() + "</span><b>" + d.getDate() + '</b></div><span class="hd-ic">' + (HD.half ? "☾" : "☀") + "</span></div>" +
+    '<div class="hd-seg"><button type="button" data-hda="half" data-v="0" aria-pressed="' + !HD.half + '">0–12</button><button type="button" data-hda="half" data-v="1" aria-pressed="' + !!HD.half + '">12–24</button></div></div>' +
+    '<div class="hd-pull" data-hda="list">⌄ <span>Swipe down for the task list</span></div>' +
+    '<div class="hd-dial" style="height:' + Hh + 'px">' + hdSVG(day, HD.half, W, Hh) + "</div>" +
+    '<div class="hd-bot"><div class="hd-strip">' + strip + '</div><button type="button" class="hd-fab" data-hda="plan" aria-label="Planning mode"><i></i><i></i><i></i><i class="f"></i></button></div>' +
+    '<div class="hd-sheet' + (HD.list ? " on" : "") + '" aria-hidden="' + !HD.list + '"><div class="hd-sh"><b>' + esc(d.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"})) + '</b><button type="button" data-hda="classic">Classic view</button><button type="button" class="hd-up" data-hda="list" aria-label="Back to the dial">⌃</button></div><div class="hd-ll">' + hdList(day) + '</div><div class="hd-grab" data-hda="list">⌃ swipe up for the dial</div></div>'; }
+function hdHide() { const R = document.getElementById("hd"); if (R) R.remove(); document.body.classList.remove("hd-on"); }
+function hdWire(R) {
+  R.addEventListener("click", ev => { const t = ev.target; let b;
+    if ((b = t.closest("[data-hdck]"))) { ev.stopPropagation(); const x = J.entries.get(b.dataset.hdck); if (!x) return; x.st = x.st === "done" ? "todo" : "done"; if (x.st === "done") x.dn = Date.now(); try { jtTrack(x); } catch (e) {} jTouch(x); hdPaint(); return; }
+    if ((b = t.closest("[data-hdt]"))) { ev.stopPropagation(); const id = b.dataset.hdt; hdHide(); setTimeout(() => jOpenEntry(id), 20); return; }
+    if ((b = t.closest("[data-hdday]"))) { ev.stopPropagation(); DP.day = b.dataset.hdday; hdPaint(); return; }
+    if (!(b = t.closest("[data-hda]"))) return; ev.stopPropagation(); const a = b.dataset.hda;
+    if (a === "half") { HD.half = +b.dataset.v; hdPaint(); }
+    else if (a === "list") { HD.list = !HD.list; R.querySelector(".hd-sheet").classList.toggle("on", HD.list); }
+    else if (a === "classic") { HD.classic = true; HD.list = false; hdHide(); try { jpRefresh(); } catch (e) {} }
+    else if (a === "plan") { const r = b.getBoundingClientRect(); PZ.origin = [r.left + r.width / 2, r.top + r.height / 2]; pzOpenUI(DP.day || dayKey()); }
+    else if (a === "back") { hdHide(); try { J.f.plan = false; jMain($("#main")); } catch (e) {} } });
+  let sx = 0, sy = 0, st = 0, from = null;
+  R.addEventListener("pointerdown", ev => { sx = ev.clientX; sy = ev.clientY; st = Date.now(); from = ev.target.closest(".hd-sheet") ? (ev.target.closest(".hd-ll") && R.querySelector(".hd-ll").scrollTop > 0 ? "scroll" : "sheet") : ev.target.closest(".hd-strip") ? null : "dial"; });
+  R.addEventListener("pointerup", ev => { if (!from || Date.now() - st > 900) return; const dx = ev.clientX - sx, dy = ev.clientY - sy;
+    if (from === "dial" && !HD.list) { if (dy > 60 && Math.abs(dx) < 70) { HD.list = true; R.querySelector(".hd-sheet").classList.add("on"); }
+      else if (Math.abs(dx) > 70 && Math.abs(dy) < 60) { if (dx < 0) { if (HD.half) { DP.day = jpShift(DP.day || dayKey(), 1); HD.dayFor = DP.day; HD.half = 0; } else HD.half = 1; } else { if (!HD.half) { DP.day = jpShift(DP.day || dayKey(), -1); HD.dayFor = DP.day; HD.half = 1; } else HD.half = 0; } hdPaint(); } }
+    else if (from === "sheet" && HD.list && dy < -60 && Math.abs(dx) < 70) { HD.list = false; R.querySelector(".hd-sheet").classList.remove("on"); } });
+  R.addEventListener("touchmove", ev => { if (from === "dial") ev.preventDefault(); }, {passive: false});
+}
+{ const _jp = jpPaint; jpPaint = function (el) { const r = _jp.apply(this, arguments); try { if (hdOn()) hdPaint(); else hdHide(); } catch (e) { console.error(e); } return r; }; }
+{ const _jo = jpOpen; jpOpen = function () { HD.classic = false; HD.list = false; return _jo.apply(this, arguments); }; }
+/* leaving the Day page closes the dial */
+setInterval(() => { if (document.getElementById("hd") && !hdOn()) hdHide(); }, 700);
+window.addEventListener("resize", () => { if (document.getElementById("hd")) hdPaint(); });
+setInterval(() => { if (document.getElementById("hd") && !HD.list && !PZ.open) hdPaint(); }, 60e3);
+/* the classic Day page on a phone offers the dial back */
+new MutationObserver(() => { try { if (window.innerWidth >= 760 || !(jDos() || document.body.classList.contains("jr-orb"))) return; const m = document.querySelector("#jr-doc .dp-mode"); if (m && HD.classic && !m.querySelector("[data-hddial]")) { const b = document.createElement("button"); b.type = "button"; b.dataset.hddial = "1"; b.className = "pz-open"; b.textContent = "◐ Dial"; m.appendChild(b); } } catch (e) {} }).observe(document.documentElement, {childList: true, subtree: true});
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-hddial]"); if (!b) return; ev.stopPropagation(); HD.classic = false; hdPaint(); }, true);
+/* Planning mode opens with a theme-matched circular reveal from where you tapped (Dossier / Orbit) */
+var HD_LP = null; document.addEventListener("pointerdown", ev => { HD_LP = [ev.clientX, ev.clientY]; }, true);
+{ const _po = pzOpenUI; pzOpenUI = function () { const was = document.getElementById("pz"); const r = _po.apply(this, arguments);
+  try { if (!was && (jDos() || document.body.classList.contains("jr-orb"))) { const R = document.getElementById("pz"); const o = PZ.origin || HD_LP || [innerWidth * .9, innerHeight * .9]; PZ.origin = null;
+    R.style.setProperty("--ox", o[0] + "px"); R.style.setProperty("--oy", o[1] + "px"); R.classList.add("pz-rev"); setTimeout(() => R.classList.remove("pz-rev"), 700);
+    const ring = document.createElement("div"); ring.className = "pz-ring"; ring.style.setProperty("--ox", o[0] + "px"); ring.style.setProperty("--oy", o[1] + "px"); document.body.appendChild(ring); setTimeout(() => ring.remove(), 750); } } catch (e) {}
+  return r; }; }
+{ const _pc = pzClose; pzClose = function () { const r = _pc.apply(this, arguments); try { if (hdOn()) hdPaint(); } catch (e) {} return r; }; }
 
 /* the floating way back from any page to the wheel */
 function orbBackBtn(show) {
